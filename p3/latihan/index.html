@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Pertemuan 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE quick timed drill for SMK murid: brisk, calm, adult
+   IDEA a field quiz against the clock: one photo, one question, a draining time bar
+   PICTURE the photo card, large, answer buttons under it, a thin countdown bar above
+   COLOUR white, mangrove green #1E4D3A, mud brown #7A5233, correct green, wrong amber
+   TYPE Plus Jakarta Sans 800 / 400
+   LAYOUT start screen, play screen in a 600px column, end screen with review list */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--sf:light-dark(#F5F3EE,#1B231F);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--line:light-dark(#DDD8CE,#2E3A33);--g:light-dark(#1E4D3A,#7DBB98);--gb:#1E4D3A;--b:light-dark(#7A5233,#D3A47C);--ok:light-dark(#2F7A4F,#7DCB9A);--no:light-dark(#A1561F,#E8A06C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.w{max-width:600px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0;color:var(--g);font-weight:800}
+.sub{color:var(--soft);margin:4px 0 18px;font-size:15px}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:var(--soft);font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.sect{color:var(--b)}
+.time{height:8px;background:var(--sf);border-radius:9px;overflow:hidden;margin-bottom:14px}.time i{display:block;height:100%;background:var(--gb);width:100%}
+.time.low i{background:#C8862A}
+.card{background:var(--sf);border-radius:16px;padding:14px 14px 18px;text-align:center;border:2px solid transparent}
+.card .q{font-size:clamp(18px,3.2vw,22px);font-weight:700;line-height:1.35}
+.card .h{font-size:14px;color:var(--soft);margin-top:4px}
+.card.ok{border-color:var(--ok)}.card.no{border-color:var(--no)}
+.ph{margin:0 auto 12px;max-width:380px}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.opts.five button:last-child{grid-column:1/-1}
+.opts button,.btn{font:inherit;font-weight:700;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--g);cursor:pointer;font-size:16px}
+.opts button:hover:not(:disabled){border-color:var(--g)}
+.opts button:disabled{opacity:.5;cursor:default}
+.opts button.right{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.btn{background:var(--gb);color:#fff;border:0;padding:10px 22px}
+button:focus-visible{outline:3px solid #C8862A;outline-offset:2px}
+.fb{min-height:50px;margin:14px 0 10px;font-size:15px}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--no)}
+.intro{background:var(--sf);border-radius:16px;padding:18px 20px}
+.intro ul{margin:8px 0 16px;padding-left:20px}
+.end{display:none}
+.big{font-size:56px;font-weight:800;color:var(--g);line-height:1;font-variant-numeric:tabular-nums}
+.rev{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.rev li{background:var(--sf);border-radius:10px;padding:10px 12px;font-size:15px}
+.rev li span{font-weight:700}.rev .x{color:var(--no)}.rev .v{color:var(--ok)}
+.cr{margin-top:22px;font-size:13px;color:var(--soft)}.cr summary{cursor:pointer;font-weight:600}.cr ul{padding-left:18px;margin:6px 0}.cr a{color:var(--g)}
+@media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}.opts.five button:last-child{grid-column:auto}.ph img{aspect-ratio:3/2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Kuis kilat: komponen dan interaksi</h1>
+<p class="sub">Latihan Pertemuan 3 · 14 foto, 20 detik per soal. Tidak dinilai, boleh diulang.</p>
+<div class="intro" id="intro">
+<b>Dua babak</b>
+<ul><li><b>Babak 1, komponen ekosistem:</b> pilih Abiotik, atau peran makhluk hidup itu (produsen, konsumen, pengurai).</li><li><b>Babak 2, bentuk interaksi:</b> pilih predasi, kompetisi, mutualisme, komensalisme, atau parasitisme.</li></ul>
+<p style="margin:0 0 14px;font-size:15px;color:var(--soft)">Jawaban benar bernilai 10, ditambah sisa detik sebagai bonus kecepatan. Jika waktu habis, soal dianggap belum tepat.</p>
+<button class="btn" id="go" type="button">Mulai</button>
+</div>
+<div id="play" hidden>
+<div class="top"><span><span class="sect" id="sect"></span> · <span id="cnt"></span></span><span id="tl">20 detik</span><span id="sc">Skor 0</span></div>
+<div class="time" id="time"><i id="tb"></i></div>
+<div class="card" id="card"><div class="ph"><img id="img" alt=""></div><div class="q" id="q"></div><div class="h" id="h"></div></div>
+<div class="opts" id="opts" role="group" aria-label="Pilihan jawaban"></div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<button class="btn" id="nx" type="button" hidden>Berikutnya</button>
+</div>
+<div class="end" id="end">
+<div class="big" id="fin"></div>
+<p id="finT" style="font-weight:600"></p>
+<ul class="rev" id="rev"></ul>
+<button class="btn" id="again" type="button">Ulangi dengan urutan baru</button>
+</div>
+<details class="cr"><summary>Sumber foto</summary><ul><li>Lumpur di pesisir saat surut: W.carter, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Lugworm_casts_on_Gullmarsviken_mudflats_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Air laut: Thavapalan Thuruvan Thuvarakan, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Sea_Waves_in_a_Sea_shore.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Pohon bakau: Hans Hillewaert, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Rhizophora_mangle_(prop_roots).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Rumput laut: Md. Simul Bhuyan, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Kappaphycus_alvarezii_in_the_St._Martin%27s_Island.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kepiting bakau: OpenCage, CC BY-SA 2.5, <a href="https://commons.wikimedia.org/wiki/File:Scylla_serrata_by_OpenCage.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ikan glodok: pengunggah Wikimedia Commons, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Periophthalmus_argentilineatus.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Jamur kayu pada batang lapuk: User:Fir0002, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Fungus_on_log.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Burung kuntul menangkap ikan: Trikansh sharma, CC0, <a href="https://commons.wikimedia.org/wiki/File:Egret_catching_fishes.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Lebah mengisap nektar bunga: FlyingBatt, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Apis_cerana_(Asian_honeybee)_in_flowers,_Beijing,_China.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Anggrek menempel di batang pohon: Bschandrasgr, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Rhynchostylis_spec._growing_epiphytically_on_a_tree_trunk_near_Sagar,_Karnataka,_India.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Benalu tumbuh pada dahan pohon: Aris riyanto, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:%22%2Barya%2B%22_Dendrophthoe_pentandra_-_benalu_tumbuhan_-_%EA%A6%A7%EA%A6%BC%EA%A6%A4%EA%A6%AD%EA%A6%B8_%EA%A6%A0%EA%A6%B8%EA%A6%AE%EA%A6%B8%EA%A6%B2%EA%A6%A4%EA%A7%80_pilang_kramat_2019_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ikan remora berenang menempel di bawah hiu paus: Nicholas Lindell Reynolds, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Whale_shark_and_remora_2.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Tali putri melilit tumbuhan lain: Robert Flogaus-Faust, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Cuscuta_europaea_RF.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ayam dan merpati berebut makanan yang sama: Santana Lazer, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Ground_of_play_for_the_Pigeons_and_chicken.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li></ul></details>
+</div>
+<script>
+{
+const ITEMS=[["Lumpur di pesisir saat surut", "Abiotik", "Lumpur adalah komponen tak hidup.", "lumpur", "k"], ["Air laut", "Abiotik", "Air laut dan kadar garamnya (salinitas) adalah komponen tak hidup.", "airlaut", "k"], ["Pohon bakau", "Produsen", "Bakau berfotosintesis membuat makanan sendiri.", "bakau", "k"], ["Rumput laut", "Produsen", "Rumput laut adalah alga yang berfotosintesis.", "rumputlaut", "k"], ["Kepiting bakau", "Konsumen", "Kepiting memakan makhluk hidup lain atau sisanya.", "kepiting", "k"], ["Ikan glodok", "Konsumen", "Glodok memakan serangga kecil, cacing, dan udang kecil di lumpur.", "glodok", "k"], ["Jamur kayu pada batang lapuk", "Pengurai", "Jamur tidak berfotosintesis; jamur menguraikan kayu yang mati.", "jamur", "k"], ["Burung kuntul menangkap ikan", "Predasi", "Kuntul (pemangsa) untung, ikan (mangsa) mati: +/−.", "bangau", "i"], ["Lebah mengisap nektar bunga", "Mutualisme", "Lebah mendapat nektar, bunga terbantu penyerbukannya: +/+.", "lebah", "i"], ["Anggrek menempel di batang pohon", "Komensalisme", "Anggrek mendapat cahaya, pohon tidak dirugikan: +/0.", "anggrek", "i"], ["Benalu tumbuh pada dahan pohon", "Parasitisme", "Akar benalu menembus dahan dan mengambil air serta zat hara inang: +/−.", "benalu", "i"], ["Ikan remora berenang menempel di bawah hiu paus", "Komensalisme", "Remora mendapat sisa makanan dan tumpangan, hiu tidak dirugikan: +/0.", "remora", "i"], ["Tali putri melilit tumbuhan lain", "Parasitisme", "Tali putri tidak berdaun hijau dan mengisap makanan dari tumbuhan inangnya: +/−.", "taliputri", "i"], ["Ayam dan merpati berebut makanan yang sama", "Kompetisi", "Keduanya memperebutkan sumber daya yang sama: −/−.", "kompetisi", "i"]];
+const OPT={k:['Abiotik','Produsen','Konsumen','Pengurai'],i:['Predasi','Kompetisi','Mutualisme','Komensalisme','Parasitisme']};
+const SECT={k:'Babak 1: komponen',i:'Babak 2: interaksi'};
+const HINT={k:'Tak hidup, atau apa perannya?',i:'Bentuk interaksinya?'};
+const T=20;
+const $=id=>document.getElementById(id);
+let order=[],i=0,ok=0,score=0,log=[],left=T,tm=null,done=false;
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+ITEMS.forEach(it=>{const im=new Image();im.src='img/'+it[3]+'.jpg'});
+const tick=()=>{left-=.1;if(left<=0){left=0;answer(null)}$('tb').style.width=(left/T*100)+'%';$('time').className='time'+(left<6?' low':'');$('tl').textContent=Math.ceil(left)+' detik'};
+const show=()=>{const it=ITEMS[order[i]];done=false;$('sect').textContent=SECT[it[4]];$('cnt').textContent=(i+1)+' / '+ITEMS.length;$('q').textContent=it[0];$('h').textContent=HINT[it[4]];$('img').src='img/'+it[3]+'.jpg';$('img').alt=it[0];$('card').className='card';$('fb').innerHTML='';$('nx').hidden=true;
+const o=$('opts');o.className='opts'+(OPT[it[4]].length===5?' five':'');o.innerHTML='';OPT[it[4]].forEach((l,n)=>{const b=document.createElement('button');b.type='button';b.textContent=(n+1)+'. '+l;b.dataset.l=l;b.addEventListener('click',()=>answer(l));o.append(b)});
+left=T;clearInterval(tm);tm=setInterval(tick,100);tick()};
+function answer(l){if(done)return;done=true;clearInterval(tm);const it=ITEMS[order[i]];const r=l===it[1];const bonus=r?Math.round(left):0;if(r){ok++;score+=10+bonus}log.push([it,l,r]);
+$('card').className='card '+(r?'ok':'no');[...$('opts').children].forEach(b=>{b.disabled=true;if(b.dataset.l===it[1])b.classList.add('right')});
+const s=document.createElement('b');s.className=r?'ok':'no';s.textContent=r?'Tepat (+'+(10+bonus)+'). ':(l===null?'Waktu habis. Jawabannya '+it[1]+'. ':'Belum tepat, jawabannya '+it[1]+'. ');$('fb').innerHTML='';$('fb').append(s,document.createTextNode(it[2]));$('sc').textContent='Skor '+score;$('nx').hidden=false;$('nx').focus()}
+const start=()=>{const k=ITEMS.map((x,n)=>n).filter(n=>ITEMS[n][4]==='k'),m=ITEMS.map((x,n)=>n).filter(n=>ITEMS[n][4]==='i');order=[...shuffle(k),...shuffle(m)];i=0;ok=0;score=0;log=[];$('intro').hidden=true;$('play').hidden=false;$('end').style.display='none';$('sc').textContent='Skor 0';show()};
+$('go').addEventListener('click',start);
+$('nx').addEventListener('click',()=>{i++;if(i<ITEMS.length){show();return}
+$('play').hidden=true;$('end').style.display='block';$('fin').textContent=ok+' / '+ITEMS.length;
+$('finT').textContent='Skor '+score+'. '+(ok===ITEMS.length?'Semua tepat. Kamu siap mengerjakan kuis formatif.':ok>=11?'Hampir semua tepat. Periksa yang keliru di bawah.':'Baca ulang halaman 4–9 flipbook Pertemuan 3, lalu coba lagi.');
+$('rev').innerHTML='';log.forEach(([it,p,r])=>{const li=document.createElement('li');const s=document.createElement('span');s.className=r?'v':'x';s.textContent=(r?'✓ ':'✗ ')+it[0];li.append(s,document.createTextNode(' — '+it[1]+(r?'':(p===null?' (waktu habis)':' (kamu memilih '+p+')'))));$('rev').append(li)})});
+$('again').addEventListener('click',start);
+document.addEventListener('keydown',e=>{if($('play').hidden)return;const n=parseInt(e.key,10);const bs=[...$('opts').children];if(n>=1&&n<=bs.length&&!bs[n-1].disabled)bs[n-1].click()});
+}
+</script>
+</body>
+</html>
