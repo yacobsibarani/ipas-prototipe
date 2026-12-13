@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-LKM Pertemuan 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for SMK murid: plain, calm, adult; nothing decorative
+   IDEA a clean field-report form a coastal survey team fills in, one column, numbered PBL phases
+   PICTURE the form itself; a thin line drawing of the coast in the header band only
+   COLOUR white page, mangrove green #1E4D3A for structure and buttons, mud brown #7A5233 for case boxes, mango #C8862A only for focus
+   TYPE Plus Jakarta Sans 800 titles, 400/500 text
+   LAYOUT header band with title and progress, sticky phase links, sections in one 760px column; table rows become cards on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#121815);--sf:light-dark(#F5F3EE,#1B231F);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--line:light-dark(#DDD8CE,#2E3A33);--g:light-dark(#1E4D3A,#7DBB98);--gb:#1E4D3A;--b:light-dark(#7A5233,#D3A47C);--case:light-dark(#F4ECE1,#2A231C);--m:#C8862A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-weight:800;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.w{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--m) 60%,transparent);outline-offset:1px;border-color:var(--m)}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 5px}
+button{font:inherit;font-weight:700;min-height:44px;border-radius:10px;border:0;padding:10px 18px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--gb);color:#fff;padding:22px 0 20px;position:relative;overflow:hidden}
+.top svg{position:absolute;right:0;bottom:0;width:min(46vw,380px);height:auto;opacity:.5}
+.top .k{color:#BFDCCB;font-weight:600;font-size:14px}
+.top h1{font-size:clamp(28px,4.4vw,38px);margin:6px 0 8px;color:#fff;max-width:20ch}
+.top p{margin:0;color:#DCEBE1;max-width:56ch;font-size:15px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:#DCEBE1;position:relative}
+.prog .bar{flex:0 1 220px;height:8px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:#E9C77F;transition:width .3s}
+</style>
+<header class="top">
+<svg viewBox="0 0 380 120" aria-hidden="true"><g fill="none" stroke="#BFDCCB" stroke-width="2"><path d="M0 86 C60 80 110 84 160 92 C220 100 300 104 380 102"/><path d="M200 112 H380 M240 120 H380"/><path d="M40 84 V60 M40 66 L30 86 M40 66 L50 86 M90 82 V54 M90 62 L78 84 M90 62 L102 84"/><ellipse cx="40" cy="50" rx="24" ry="13"/><ellipse cx="90" cy="44" rx="26" ry="14"/></g></svg>
+<div class="w">
+<div class="k">IPAS · Pertemuan 5 · Problem Based Learning</div>
+<h1>Lembar Kerja: Karbon di Bawah Lumpur</h1>
+<p>Tujuan: menjelaskan daur karbon, daur air, dan daur nitrogen serta peran makhluk hidup di dalamnya, dengan konteks hutan mangrove Batam sebagai penyimpan karbon.</p>
+<div class="prog"><span id="pt">0 dari 0 isian terisi</span><div class="bar"><i id="pb"></i></div></div>
+</div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--soft);font-weight:600;font-size:14px;padding:7px 11px;border-radius:8px;white-space:nowrap}
+.nav a.on{background:var(--sf);color:var(--g)}
+.sec{padding:30px 0 6px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.sec h2{font-size:24px;color:var(--g);display:flex;gap:10px;align-items:baseline}
+.sec h2 span{font-size:14px;font-weight:700;color:var(--b);white-space:nowrap}
+.when{font-size:14px;color:var(--soft);margin:4px 0 14px}
+.case{background:var(--case);border-radius:12px;padding:16px 18px;margin:12px 0}
+.case b{color:var(--b)}
+.q{border-left:4px solid var(--g);padding:4px 0 4px 14px;font-weight:700;font-size:17px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{margin-bottom:16px}
+.hint{font-size:14px;color:var(--soft);margin:-2px 0 6px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="nav" aria-label="Bagian lembar kerja"><div class="w">
+<a href="#identitas">Identitas</a><a href="#fase-1">1 Masalah</a><a href="#fase-2">2 Peran</a><a href="#fase-3">3 Penyelidikan</a><a href="#fase-4">4 Rekomendasi</a><a href="#fase-5">5 Evaluasi</a><a href="#kirim">Kirim</a>
+</div></nav>
+
+<main class="w">
+<section class="sec" id="identitas">
+<h2>Identitas kelompok</h2>
+<p class="when">Isi sebelum mulai. Kelompok terdiri atas 4–5 murid.</p>
+<div class="grid2">
+<div class="f"><label for="kelas">Kelas</label><select id="kelas"><option value="">Pilih kelas</option><option>X A LK</option><option>X D TJKT</option></select></div>
+<div class="f"><label for="kelompok">Nama kelompok</label><input id="kelompok" placeholder="Contoh: Kelompok 3"></div>
+</div>
+<div class="f"><label for="anggota">Nama anggota</label><textarea id="anggota" style="min-height:70px" placeholder="Satu nama per baris"></textarea></div>
+</section>
+
+<section class="sec" id="fase-1">
+<h2>Orientasi pada masalah <span>Fase 1</span></h2>
+<p class="when">10 menit · baca bersama, lalu diskusikan</p>
+<div class="case"><b>Situasi.</b> Sebuah pengembang mengajukan izin menimbun <b>5 hektare hutan mangrove</b> di pesisir Batam untuk kawasan pergudangan. Pengembang berjanji menanam pohon peneduh di sekitar gudang sebagai pengganti. Warga pesisir khawatir: kampung mereka makin sering tergenang saat hujan deras dan air pasang.</div>
+<div class="case"><b>Tugas kalian.</b> Kalian diminta menjadi tim penilai lingkungan. Jelaskan apa yang terjadi pada <b>daur karbon, daur air, dan daur nitrogen</b> jika mangrove itu ditimbun, lalu beri rekomendasi.</div>
+<p class="q">Apakah menanam pohon peneduh di sekitar gudang cukup untuk menggantikan 5 hektare mangrove? Mengapa?</p>
+</section>
+
+<section class="sec" id="fase-2">
+<h2>Mengorganisasi kelompok <span>Fase 2</span></h2>
+<p class="when">5 menit · bagi peran, satu orang boleh memegang dua peran</p>
+<div class="grid2">
+<div class="f"><label for="r1">Ketua (mengatur waktu dan diskusi)</label><input id="r1"></div>
+<div class="f"><label for="r2">Ahli daur karbon</label><input id="r2"></div>
+<div class="f"><label for="r3">Ahli daur air dan nitrogen</label><input id="r3"></div>
+<div class="f"><label for="r4">Juru bicara</label><input id="r4"></div>
+</div>
+</section>
+<style>
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--sf);color:var(--g);text-align:left;padding:10px 8px;font-weight:700;font-size:14px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td:first-child{width:28px;color:var(--soft);font-weight:700;padding-top:18px}
+td textarea{min-height:58px}
+td input,td select,td textarea{padding:8px 10px}
+@media(max-width:680px){thead{display:none}tr{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:0;width:auto!important}td:first-child{padding:0;color:var(--g)}td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:3px}}
+</style>
+
+<section class="sec" id="fase-3">
+<h2>Penyelidikan kelompok <span>Fase 3</span></h2>
+<p class="when">60 menit · gunakan flipbook Pertemuan 5 halaman 4–10</p>
+<p><b>Langkah 1. Telusuri daur karbon.</b> Ke mana setiap proses memindahkan karbon?</p>
+<div class="tbl"><table>
+<thead><tr><th>No</th><th>Proses</th><th>Arah karbon</th><th>Contoh di mangrove</th></tr></thead>
+<tbody id="proses"></tbody>
+</table></div>
+
+<p style="margin-top:18px"><b>Langkah 2. Hitung karbon yang berisiko lepas.</b> Penelitian di Indonesia memperkirakan hutan mangrove menyimpan rata-rata <b>sekitar 1.000 ton karbon per hektare</b>, sebagian besar di lumpur. Gunakan angka ini sebagai perkiraan.</p>
+<div class="grid2">
+<div class="f"><label for="k1">Karbon tersimpan di 5 hektare (ton)</label><input id="k1" inputmode="numeric"></div>
+<div class="f"><label for="k2">Di bagian mana sebagian besar karbon itu tersimpan?</label><select id="k2"><option value="">Pilih</option><option>Di daun</option><option>Di batang dan akar</option><option>Di lumpur</option><option>Di air laut</option></select></div>
+</div>
+<div class="f"><label for="k3">Mengapa karbon di lumpur mangrove bisa tersimpan sangat lama, dan apa yang terjadi padanya jika lumpur ditimbun dan dikeringkan?</label><textarea id="k3"></textarea></div>
+
+<p style="margin-top:18px"><b>Langkah 3. Hubungkan dengan daur air dan daur nitrogen.</b></p>
+<div class="f"><label for="a1">a. Jika mangrove diganti gudang beton, apa yang berubah pada daur air (penguapan, peresapan, aliran permukaan)? Kaitkan dengan genangan di kampung warga.</label><textarea id="a1"></textarea></div>
+<div class="f"><label for="a2">b. Lumpur mangrove penuh bakteri pengurai. Apa akibatnya bagi daur nitrogen dan kesuburan perairan pesisir jika lumpur itu hilang?</label><textarea id="a2"></textarea></div>
+<div class="f"><label for="a3">c. Apakah pohon peneduh di sekitar gudang dapat menggantikan peran mangrove? Bandingkan simpanan karbon dan fungsinya.</label><textarea id="a3"></textarea></div>
+<div class="f"><label for="bk" id="bkl">Kaitan dengan bidang keahlian</label><p class="hint" id="bkh">Pilih kelas di bagian Identitas untuk melihat pertanyaannya.</p><textarea id="bk"></textarea></div>
+</section>
+
+<section class="sec" id="fase-4">
+<h2>Menyajikan hasil <span>Fase 4</span></h2>
+<p class="when">20 menit · juru bicara menyampaikan 3 menit di depan kelas</p>
+<div class="f"><label for="keputusan">Rekomendasi tim penilai</label><select id="keputusan"><option value="">Pilih</option><option>Izin ditolak, mangrove dipertahankan</option><option>Gudang dipindah ke lahan yang sudah terbuka</option><option>Izin diberikan dengan syarat rehabilitasi mangrove di tempat lain</option><option>Izin diberikan seperti usulan pengembang</option></select></div>
+<div class="f"><label for="rk1">Alasan ilmiah (minimal 2 kalimat, sebutkan minimal dua daur)</label><textarea id="rk1"></textarea></div>
+<div class="f"><label for="rk2">Satu usulan agar kebutuhan pergudangan dan lingkungan sama-sama terpenuhi</label><textarea id="rk2"></textarea></div>
+</section>
+
+<section class="sec" id="fase-5">
+<h2>Analisis dan evaluasi <span>Fase 5</span></h2>
+<p class="when">10 menit · setelah semua kelompok presentasi</p>
+<div class="f"><label for="ev1">Bandingkan rekomendasi kalian dengan satu kelompok lain. Mana yang alasannya lebih kuat, dan mengapa?</label><textarea id="ev1"></textarea></div>
+<div class="f"><label for="ev2">Bagian mana dari jawaban kalian yang perlu diperbaiki, dan bagaimana perbaikannya?</label><textarea id="ev2"></textarea></div>
+</section>
+<style>
+.send{background:var(--sf);border-radius:14px;padding:20px;margin:26px 0 40px}
+.send h2{font-size:22px;color:var(--g);margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.pri{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:10px;background:var(--gb);color:#fff;text-decoration:none;font-weight:700}
+.sec2{background:transparent;color:var(--g);border:1.5px solid var(--line)}
+.msg{margin:10px 0 0;font-weight:600;min-height:1.5em}
+.msg.err{color:light-dark(#9A4E1C,#E8A06C)}
+.small{font-size:14px;color:var(--soft)}
+#out{display:none;margin-top:12px;min-height:150px}
+</style>
+<section class="send" id="kirim">
+<h2>Kirim ke guru</h2>
+<p style="margin:0">Cukup <b>satu anggota</b> yang mengirim. Tekan tombol di bawah, Google Form akan terbuka dengan jawaban kelompok sudah terisi, lalu tekan <b>Kirim</b> di bagian bawah Form.</p>
+<div class="acts"><a class="pri" id="kirimBtn" href="#" target="_blank" rel="noopener">Kirim ke Guru</a><button class="sec2" id="salin" type="button">Salin jawaban</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<p class="small" id="st">Jawaban tersimpan otomatis di perangkat ini.</p>
+<textarea id="out" readonly aria-label="Teks jawaban"></textarea>
+</section>
+</main>
+
+<script>
+{
+/* Link pra-isi Google Form E-LKM P5. Kode: KELAS, KELOMPOK, ANGGOTA, PERAN, DAUR, KARBON, ANALISIS, KEAHLIAN, REKOMENDASI, EVALUASI, KODE */
+const PREFILL='https://docs.google.com/forms/d/e/1FAIpQLSd7qKes6BVmsLROzLcH-NDMRGI8AoAc9iajlLOXSuZw4GJNvw/viewform?usp=pp_url&entry.1605096644=KELAS&entry.2032550359=KELOMPOK&entry.1233624291=ANGGOTA&entry.1501106290=PERAN&entry.773073076=DAUR&entry.772202610=KARBON&entry.898125357=ANALISIS&entry.147639518=KEAHLIAN&entry.579351385=REKOMENDASI&entry.1630965507=EVALUASI&entry.1927389456=KODE';
+const KEY='elkm-p5-v1';
+const $=id=>document.getElementById(id);
+const PROC=['Fotosintesis','Respirasi','Penguraian sisa daun dan akar','Pembakaran bahan bakar fosil','Penimbunan lumpur sehingga lumpur kering'];
+const ARAH=['Dari udara ke makhluk hidup','Dari makhluk hidup ke udara','Dari lumpur ke udara','Tersimpan di lumpur'];
+const BK={'X A LK':'Layanan Kesehatan: genangan setelah hujan dan pasang dapat memicu penyakit. Sebutkan dua penyakit yang mungkin meningkat di kampung pesisir yang sering tergenang dan bagaimana mencegahnya.','X D TJKT':'TJKT: rancang secara singkat sistem peringatan genangan untuk kampung pesisir (misalnya sensor ketinggian air yang mengirim pesan ke ponsel warga). Sebutkan perangkat dan alur datanya.'};
+const opt=a=>'<option value="">Pilih</option>'+a.map(x=>`<option>${x}</option>`).join('');
+$('proses').innerHTML=PROC.map((n,i)=>`<tr><td>${i+1}</td><td data-l="Proses"><b>${n}</b></td><td data-l="Arah karbon"><select id="p${i}" aria-label="Arah karbon ${n}">${opt(ARAH)}</select></td><td data-l="Contoh di mangrove"><input id="c${i}" aria-label="Contoh ${n}"></td></tr>`).join('');
+const fields=[...document.querySelectorAll('main input[id],main select[id],main textarea[id]')].filter(x=>x.id!=='out');
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const prog=()=>{const n=fields.filter(x=>x.value.trim()).length;$('pt').textContent=n+' dari '+fields.length+' isian terisi';$('pb').style.width=Math.round(n/fields.length*100)+'%'};
+const setBK=()=>{const k=$('kelas').value;$('bkh').textContent=BK[k]||'Pilih kelas di bagian Identitas untuk melihat pertanyaannya.'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));$('st').textContent='Tersimpan otomatis pukul '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}catch(e){$('st').textContent='Tidak dapat menyimpan di perangkat ini. Kirim atau salin jawaban sebelum menutup halaman.'}};
+fields.forEach(x=>{if(st[x.id]!==undefined)x.value=st[x.id];const h=()=>{st[x.id]=x.value;if(x.id==='kelas')setBK();prog();save()};x.addEventListener('input',h);x.addEventListener('change',h)});
+setBK();prog();
+const v=id=>($(id).value||'').trim()||'-';
+const peran=()=>'Ketua: '+v('r1')+'; Ahli karbon: '+v('r2')+'; Ahli air dan nitrogen: '+v('r3')+'; Juru bicara: '+v('r4');
+const daur=()=>PROC.map((n,i)=>(i+1)+'. '+n+' | '+v('p'+i)+' | '+v('c'+i)).join('\n');
+const karbon=()=>'Karbon 5 ha: '+v('k1')+' ton | Tersimpan terbanyak: '+v('k2')+'\nPenjelasan: '+v('k3');
+const anal=()=>'a. '+v('a1')+'\nb. '+v('a2')+'\nc. '+v('a3');
+const rekom=()=>'Rekomendasi: '+v('keputusan')+'\nAlasan: '+v('rk1')+'\nUsulan: '+v('rk2');
+const evaluasi=()=>'Perbandingan: '+v('ev1')+'\nPerbaikan: '+v('ev2');
+const CODES={KELAS:()=>v('kelas'),KELOMPOK:()=>v('kelompok'),ANGGOTA:()=>v('anggota'),PERAN:peran,DAUR:daur,KARBON:karbon,ANALISIS:anal,KEAHLIAN:()=>v('bk'),REKOMENDASI:rekom,EVALUASI:evaluasi,KODE:()=>'ELKM-P5-'+Date.now().toString(36)};
+const link=()=>{let u;try{u=new URL(PREFILL)}catch(e){return''}const p=new URLSearchParams();p.set('usp','pp_url');for(const [k,val] of u.searchParams){if(!k.startsWith('entry.'))continue;const f=CODES[val.trim().toUpperCase()];p.append(k,f?f():val)}return u.origin+u.pathname.replace(/\/viewform.*$/,'/viewform')+'?'+p.toString()};
+const msg=(t,e)=>{$('msg').textContent=t;$('msg').className='msg'+(e?' err':'')};
+$('kirimBtn').addEventListener('click',e=>{
+if(!$('kelas').value||!$('kelompok').value.trim()){e.preventDefault();msg('Pilih kelas dan isi nama kelompok di bagian Identitas dulu.',1);$('identitas').scrollIntoView();return}
+const filled=PROC.filter((n,i)=>$('p'+i).value).length;
+if(filled<PROC.length||!$('k1').value.trim()){e.preventDefault();msg('Lengkapi arah karbon di Langkah 1 dan hitungan di Langkah 2 sebelum mengirim.',1);$('fase-3').scrollIntoView();return}
+if(!PREFILL){e.preventDefault();msg('Form belum dipasang guru. Tekan "Salin jawaban" lalu tempel di Tugas Classroom.',1);return}
+const h=link();if(!h||h.length>7800){e.preventDefault();msg('Jawaban terlalu panjang untuk dikirim otomatis. Tekan "Salin jawaban" lalu tempel di Tugas Classroom.',1);return}
+$('kirimBtn').href=h;msg('Form terbuka di tab baru. Periksa, lalu tekan Kirim di bagian bawah Form.')});
+$('salin').addEventListener('click',async()=>{
+const t=['E-LKM Pertemuan 5 · Karbon di Bawah Lumpur','Kelas: '+v('kelas')+' | Kelompok: '+v('kelompok'),'Anggota: '+v('anggota').replace(/\n/g,', '),'Peran: '+peran(),'','Daur karbon:',daur(),'','Karbon:',karbon(),'','Analisis:',anal(),'','Bidang keahlian: '+v('bk'),'',rekom(),'',evaluasi()].join('\n');
+const o=$('out');o.value=t;o.style.display='block';
+try{await navigator.clipboard.writeText(t);msg('Jawaban disalin. Tempel di komentar pribadi Tugas Classroom.')}catch(e){o.focus();o.select();msg('Tekan dan tahan teks di bawah, lalu pilih Salin.')}});
+const links=[...document.querySelectorAll('.nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-35% 0px -60% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&io.observe(s)});
+}
+</script>
+</body>
+</html>

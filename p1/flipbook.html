@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipbook Pertemuan 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 15–16-year-old SMK murid: calm, adult, clear
+   IDEA a printed field booklet about Batam's coast, bound like a real book with turning pages
+   PICTURE the open book itself; inside, flat line-and-fill diagrams (rings, coast section, table), no cartoons
+   COLOUR paper #FBF8F2, mangrove green #1E4D3A, mud brown #7A5233, one mango accent #C8862A
+   TYPE Plus Jakarta Sans 800 for titles, 400/500 for text
+   LAYOUT slim toolbar on top, book centred and as large as the screen allows, page controls under it; single page on phones */
+:root{color-scheme:light dark;--bg:light-dark(#E9E4DA,#151B17);--bar:light-dark(#ffffff,#1D2621);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--g:#1E4D3A;--b:#7A5233;--m:#C8862A;--paper:#FBF8F2;--pink:#1B241F;--line:#E2DACB}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body.pf{height:100dvh;overflow:hidden;overscroll-behavior:none}
+body.pf #book{touch-action:pan-y}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:var(--bar);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar b{font-weight:800;color:light-dark(var(--g),#8FC6A8)}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t span{color:var(--soft);font-size:14px}
+.bar select{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bar);color:var(--ink);max-width:46vw}
+.stage{flex:1;display:grid;place-items:center;padding:14px 10px 6px;min-height:0;overflow:hidden}
+#book{margin:0 auto}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 14px 14px}
+.ctrl button{min-width:48px;min-height:44px;border-radius:999px;border:0;background:var(--g);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl button:focus-visible,.bar select:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.ctrl .n{font-weight:600;color:var(--soft);min-width:9ch;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar .t span{display:none}}
+.ctrl button{white-space:nowrap}
+@media(max-width:430px){.ctrl{gap:8px;padding:8px 10px 12px}.ctrl button{padding:0 14px;font-size:15px}.ctrl .n{min-width:6ch}}
+</style>
+<header class="bar">
+<div class="t"><b>IPAS · Pertemuan 1</b> <span>Tingkat Keanekaragaman Hayati</span></div>
+<label for="toc" style="position:absolute;left:-9999px">Pilih halaman</label>
+<select id="toc" aria-label="Daftar isi"></select>
+</header>
+<div class="stage"><div id="book">
+
+<style>
+.page{background:var(--paper);color:var(--pink);overflow:hidden;container-type:size}
+.pc{height:100%;display:flex;flex-direction:column;padding:6.5cqw 7cqw 5cqw;font-size:3.45cqw;line-height:1.5;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+.hd{display:flex;justify-content:space-between;font-size:2.7cqw;color:#7C857F;border-bottom:1px solid var(--line);padding-bottom:1.6cqw;margin-bottom:4cqw;font-weight:500}
+.ft{margin-top:auto;padding-top:2cqw;font-size:2.7cqw;color:#7C857F;text-align:right}
+.page h2{font-size:6.6cqw;line-height:1.12;margin:0 0 3cqw;color:var(--g);font-weight:800;letter-spacing:-.01em}
+.page h3{font-size:4cqw;margin:3cqw 0 1.5cqw;color:var(--b);font-weight:700}
+.page p{margin:0 0 2.6cqw}
+.page em{font-style:normal;font-weight:700;color:var(--g)}
+.warn{border-left:1.2cqw solid var(--m);background:#F6EBDA;padding:2.6cqw 3.4cqw;border-radius:0 2cqw 2cqw 0;margin:2.4cqw 0}
+.warn strong{display:block;color:var(--b);font-size:3.2cqw;margin-bottom:.6cqw}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:2cqw;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:2.4cqw;padding:2.6cqw 4.4cqw;font-size:3.4cqw;border:0;cursor:pointer;min-height:44px}
+.pg-btn.alt{background:#EFE7D9;color:var(--b)}
+.pg-btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.fig{margin:2cqw 0 3cqw}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:2.8cqw;color:#6C756F;margin-top:1.4cqw}
+.meta{display:flex;gap:3cqw;flex-wrap:wrap;font-size:3cqw;color:var(--b);font-weight:600;margin-bottom:3cqw}
+.meta span{background:#EFE7D9;border-radius:99px;padding:1cqw 3cqw}
+</style>
+
+<!-- 1 Sampul -->
+<section class="page" data-density="hard" data-title="Sampul">
+<div class="pc" style="padding:0;background:var(--g);color:#fff">
+<svg viewBox="0 0 420 330" style="width:100%;height:auto;display:block" aria-hidden="true">
+<rect width="420" height="330" fill="#2C6A50"/>
+<circle cx="330" cy="92" r="34" fill="#E9C77F" opacity=".9"/>
+<rect y="196" width="420" height="134" fill="#245C46"/>
+<path d="M0 196 H420" stroke="#5E9A7E" stroke-width="2"/>
+<g fill="#183F30">
+<path d="M0 200 C40 150 70 140 110 150 C140 120 190 118 220 150 C250 136 280 140 300 168 L300 206 L0 206Z"/>
+</g>
+<g stroke="#5B3A22" stroke-width="3" fill="none">
+<path d="M60 205 L48 240 M60 205 L66 242 M60 205 L80 236"/>
+<path d="M150 205 L138 244 M150 205 L158 246 M150 205 L172 238"/>
+<path d="M240 205 L228 240 M240 205 L248 242 M240 205 L262 236"/>
+</g>
+<g stroke="#9EC4B0" stroke-width="2" opacity=".55">
+<path d="M310 230 H400 M290 256 H380 M330 282 H410"/>
+</g>
+<path d="M330 214 L380 214 L372 226 L338 226 Z" fill="#E9DCC6"/>
+<path d="M354 214 V190 L372 210 Z" fill="#E9DCC6"/>
+</svg>
+<div style="padding:7cqw 8cqw;display:flex;flex-direction:column;flex:1">
+<div style="font-size:3.2cqw;letter-spacing:.02em;color:#BFDCCB;font-weight:600">IPAS · Makhluk Hidup dan Lingkungannya</div>
+<h1 style="font-size:10cqw;line-height:1.04;margin:2.5cqw 0 3cqw;font-weight:800;letter-spacing:-.02em">Satu Pulau, Banyak Kehidupan</h1>
+<div style="font-size:4cqw;color:#E9DCC6;font-weight:600">Pertemuan 1 · Tingkat Keanekaragaman Hayati</div>
+<div style="margin-top:auto;font-size:3cqw;color:#BFDCCB">Kelas X SMK · SMK Negeri 8 Batam</div>
+</div>
+</div>
+</section>
+
+<!-- 2 Tujuan -->
+<section class="page" data-title="Tujuan dan peta konsep"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Tujuan</span></div>
+<h2>Tujuan dan peta konsep</h2>
+<div class="meta"><span>Waktu baca ±25 menit</span><span>14 halaman</span></div>
+<p>Setelah membaca flipbook ini, kamu dapat <em>membedakan keanekaragaman hayati tingkat gen, jenis, dan ekosistem</em>, lalu memberi contohnya dari lingkunganmu di Batam.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 230" role="img" aria-label="Peta konsep: keanekaragaman hayati bercabang menjadi tingkat gen, jenis, dan ekosistem">
+<rect x="95" y="6" width="170" height="44" rx="10" fill="#1E4D3A"/>
+<text x="180" y="33" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Keanekaragaman hayati</text>
+<path d="M180 50 V74 M60 74 H300 M60 74 V96 M180 74 V96 M300 74 V96" stroke="#7A5233" stroke-width="2" fill="none"/>
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="8" y="96" width="104" height="40" rx="9" fill="#EFE7D9"/><text x="60" y="121" font-size="14" font-weight="700" fill="#7A5233">Gen</text>
+<rect x="128" y="96" width="104" height="40" rx="9" fill="#EFE7D9"/><text x="180" y="121" font-size="14" font-weight="700" fill="#7A5233">Jenis</text>
+<rect x="248" y="96" width="104" height="40" rx="9" fill="#EFE7D9"/><text x="300" y="121" font-size="14" font-weight="700" fill="#7A5233">Ekosistem</text>
+<text x="60" y="158" font-size="11.5" fill="#3A443E">variasi dalam</text><text x="60" y="174" font-size="11.5" fill="#3A443E">satu jenis</text>
+<text x="180" y="158" font-size="11.5" fill="#3A443E">variasi</text><text x="180" y="174" font-size="11.5" fill="#3A443E">antarjenis</text>
+<text x="300" y="158" font-size="11.5" fill="#3A443E">variasi tempat hidup</text><text x="300" y="174" font-size="11.5" fill="#3A443E">dan penghuninya</text>
+<text x="60" y="208" font-size="11" fill="#7C857F">mangga harum</text><text x="60" y="222" font-size="11" fill="#7C857F">manis – golek</text>
+<text x="180" y="208" font-size="11" fill="#7C857F">bakau –</text><text x="180" y="222" font-size="11" fill="#7C857F">api-api</text>
+<text x="300" y="208" font-size="11" fill="#7C857F">mangrove – lamun</text><text x="300" y="222" font-size="11" fill="#7C857F">– terumbu karang</text>
+</g>
+</svg>
+</figure>
+<p style="font-size:3.1cqw;color:#5A645E">Cara membaca: geser atau tekan tombol panah untuk membalik halaman. Kerjakan setiap Cek Diri sebelum melihat kuncinya.</p>
+<div class="ft">2</div>
+</div></section>
+
+<!-- 3 Pemantik -->
+<section class="page" data-title="Pertanyaan pemantik"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Pemantik</span></div>
+<h2>Coba pikirkan dulu</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="Tiga mangga berbeda bentuk di samping sebuah kelapa">
+<rect width="360" height="150" rx="12" fill="#F1EADF"/>
+<path d="M20 118 H340" stroke="#D8CDBB" stroke-width="2"/>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#5A645E" text-anchor="middle">
+<ellipse cx="62" cy="86" rx="26" ry="31" fill="#D9A23A"/><path d="M62 55 q6 -10 14 -10" stroke="#5B3A22" stroke-width="3" fill="none"/><text x="62" y="138">harum manis</text>
+<ellipse cx="140" cy="88" rx="19" ry="33" fill="#9FB64A" transform="rotate(-8 140 88)"/><path d="M142 55 q6 -10 14 -10" stroke="#5B3A22" stroke-width="3" fill="none"/><text x="140" y="138">golek</text>
+<path d="M212 62 c22 -6 34 14 30 34 c-4 20 -26 26 -38 14 c-12 -12 -12 -42 8 -48z" fill="#E0B53C"/><path d="M216 60 q4 -12 14 -12" stroke="#5B3A22" stroke-width="3" fill="none"/><text x="218" y="138">indramayu</text>
+<circle cx="300" cy="84" r="32" fill="#7A5233"/><circle cx="300" cy="84" r="32" fill="none" stroke="#5B3A22" stroke-width="3"/><circle cx="292" cy="76" r="3" fill="#3B2615"/><circle cx="304" cy="74" r="3" fill="#3B2615"/><circle cx="298" cy="86" r="3" fill="#3B2615"/><text x="300" y="138">kelapa</text>
+</g>
+</svg>
+</figure>
+<p>Di pasar dekat rumahmu ada mangga harum manis, mangga golek, dan mangga indramayu. Di sebelahnya ada kelapa.</p>
+<p><em>Apakah perbedaan antara ketiga mangga itu sama dengan perbedaan antara mangga dan kelapa? Jelaskan alasanmu.</em></p>
+<p style="font-size:3.1cqw;color:#5A645E">Jawab dengan jujur sesuai pemahamanmu sekarang. Jawabanmu tidak dinilai benar atau salah.</p>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Kirim jawaban di Google Classroom</a></div>
+<div class="ft">3</div>
+</div></section>
+
+<!-- 4 Pengertian -->
+<section class="page" data-title="Apa itu keanekaragaman hayati?"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Konsep dasar</span></div>
+<h2>Apa itu keanekaragaman hayati?</h2>
+<p><em>Keanekaragaman hayati</em> (biodiversitas) adalah keberagaman makhluk hidup di bumi. Keberagaman ini tidak hanya soal banyaknya jenis hewan dan tumbuhan, tetapi juga perbedaan di dalam satu jenis dan perbedaan tempat hidupnya.</p>
+<p>Karena itu, keanekaragaman hayati dibedakan menjadi tiga tingkat: <em>gen</em>, <em>jenis</em>, dan <em>ekosistem</em>.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 200" role="img" aria-label="Tiga lingkaran bertingkat: gen di dalam jenis, jenis di dalam ekosistem">
+<g font-family="Plus Jakarta Sans,sans-serif" font-weight="700" text-anchor="middle">
+<circle cx="180" cy="100" r="96" fill="#DCE8E0"/>
+<circle cx="180" cy="118" r="64" fill="#A9C9B6"/>
+<circle cx="180" cy="134" r="34" fill="#1E4D3A"/>
+<text x="180" y="30" font-size="14" fill="#1E4D3A">Ekosistem</text>
+<text x="180" y="78" font-size="14" fill="#1E4D3A">Jenis</text>
+<text x="180" y="139" font-size="14" fill="#fff">Gen</text>
+</g>
+</svg>
+<figcaption>Dari yang paling sempit (gen) sampai yang paling luas (ekosistem).</figcaption>
+</figure>
+<div class="ft">4</div>
+</div></section>
+
+<!-- 5 Gen -->
+<section class="page" data-title="Tingkat gen"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Tingkat gen</span></div>
+<h2>Tingkat gen</h2>
+<p>Keanekaragaman tingkat gen adalah <em>variasi sifat di antara individu dalam satu jenis</em> yang sama.</p>
+<p>Mangga harum manis, golek, dan indramayu berbeda bentuk, warna, dan rasa, tetapi semuanya tetap satu jenis, yaitu <i>Mangifera indica</i>. Perbedaan itu muncul karena susunan gen yang berbeda, ditambah pengaruh lingkungan tempat tumbuhnya.</p>
+<p>Contoh lain: warna kulit dan bentuk rambut manusia, atau ayam kampung, ayam broiler, dan ayam kate.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Mangga harum manis dan mangga golek bukan dua jenis yang berbeda. Keduanya satu jenis; yang berbeda adalah variasinya (varietas).</div>
+<div class="ft">5</div>
+</div></section>
+
+<!-- 6 Jenis -->
+<section class="page" data-title="Tingkat jenis"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Tingkat jenis</span></div>
+<h2>Tingkat jenis</h2>
+<p>Keanekaragaman tingkat jenis adalah <em>variasi di antara jenis-jenis yang berbeda</em>. Dua makhluk hidup termasuk satu jenis jika dapat kawin secara alami dan menghasilkan keturunan yang subur.</p>
+<p>Di hutan mangrove Batam ada beberapa jenis tumbuhan, seperti <i>Rhizophora</i> (bakau) dan <i>Avicennia</i> (api-api), serta hewan seperti kepiting bakau, ikan glodok, dan burung raja udang.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 120" role="img" aria-label="Perbandingan akar bakau yang melengkung dan akar napas api-api yang mencuat dari lumpur">
+<rect width="360" height="120" rx="12" fill="#F1EADF"/>
+<rect y="82" width="360" height="38" fill="#B89A78" opacity=".55"/>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" font-weight="700" fill="#1E4D3A" text-anchor="middle">
+<rect x="82" y="18" width="12" height="44" fill="#5B3A22"/><ellipse cx="88" cy="18" rx="40" ry="14" fill="#2F6B4F"/>
+<path d="M88 60 C70 62 62 76 56 92 M88 60 C80 70 78 82 78 94 M88 60 C100 68 104 80 108 94 M88 60 C108 62 118 76 122 92" stroke="#5B3A22" stroke-width="3" fill="none"/>
+<text x="88" y="112" fill="#fff">bakau: akar tunjang</text>
+<rect x="266" y="20" width="12" height="62" fill="#5B3A22"/><ellipse cx="272" cy="20" rx="40" ry="14" fill="#4E8A66"/>
+<g stroke="#5B3A22" stroke-width="3"><path d="M236 92 V76 M250 92 V72 M296 92 V74 M310 92 V78 M224 92 V80"/></g>
+<text x="272" y="112" fill="#fff">api-api: akar napas</text>
+</g>
+</svg>
+</figure>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Kemiripan bentuk tidak selalu berarti satu jenis. Kucing rumah dan harimau sama-sama berkumis dan bercakar, tetapi keduanya jenis yang berbeda.</div>
+<div class="ft">6</div>
+</div></section>
+
+<style>
+.ck{display:grid;gap:2.4cqw;margin:2cqw 0}
+.ck .it{background:#F1EADF;border-radius:2.4cqw;padding:2.6cqw 3cqw}
+.ck .q{font-weight:600;margin-bottom:1.6cqw}
+.ck .op{display:flex;gap:1.6cqw;flex-wrap:wrap}
+.ck button{border:1.5px solid #CDBFA8;background:#fff;color:#3A443E;border-radius:99px;padding:1.4cqw 3.4cqw;font-size:3.1cqw;font-weight:600;cursor:pointer;min-height:36px}
+.ck button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ck .fb{font-size:3cqw;margin-top:1.4cqw;font-weight:600;display:none}
+.ck .it.ok .fb{display:block;color:#2F6B4F}
+.ck .it.no .fb{display:block;color:#9A4E1C}
+.key{background:#EAF1EC;border-radius:2.4cqw;padding:2.8cqw 3.4cqw;margin-bottom:3cqw}
+.key b{color:var(--g)}
+</style>
+
+<!-- 7 Cek Diri 1 -->
+<section class="page" data-title="Cek Diri 1"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Cek Diri 1</span></div>
+<h2>Cek Diri 1</h2>
+<p>Tentukan tingkat keanekaragaman setiap pasangan, lalu tekan <b>Periksa</b>.</p>
+<div class="ck" id="ck1"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ckgo" type="button">Periksa</button><button class="pg-btn alt" id="ckre" type="button">Ulangi</button></div>
+<p id="cksc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">7</div>
+</div></section>
+
+<!-- 8 Kunci + ekosistem -->
+<section class="page" data-title="Tingkat ekosistem"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Tingkat ekosistem</span></div>
+<div class="key"><b>Pembahasan Cek Diri 1.</b> (a) Kelapa gading dan kelapa hijau: tingkat gen, karena satu jenis kelapa. (b) Kelapa dan pinang: tingkat jenis. (c) Kepiting bakau dan ikan glodok: tingkat jenis, karena dua hewan berbeda jenis yang hidup di ekosistem yang sama.</div>
+<h2>Tingkat ekosistem</h2>
+<p>Keanekaragaman tingkat ekosistem adalah <em>variasi tempat hidup beserta seluruh makhluk hidup dan komponen tak hidup di dalamnya</em>.</p>
+<p>Setiap ekosistem punya kondisi yang khas, seperti jenis tanah, kadar garam air, cahaya, dan suhu. Karena kondisinya berbeda, penghuninya pun berbeda.</p>
+<div class="ft">8</div>
+</div></section>
+
+<!-- 9 Ekosistem pesisir -->
+<section class="page" data-title="Tiga ekosistem pesisir Batam"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Contoh Batam</span></div>
+<h2>Tiga ekosistem pesisir Batam</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="Penampang pantai dari darat ke laut: hutan mangrove, padang lamun, terumbu karang">
+<rect width="360" height="150" fill="#EAF2EF"/>
+<rect x="100" y="56" width="260" height="94" fill="#7DB3B0"/>
+<rect x="230" y="56" width="130" height="94" fill="#4F8E9B"/>
+<path d="M0 70 C60 70 90 80 120 96 C180 118 240 128 360 136 V150 H0Z" fill="#9C7A55"/>
+<g fill="#2F6B4F"><ellipse cx="30" cy="40" rx="28" ry="16"/><ellipse cx="78" cy="46" rx="26" ry="15"/></g>
+<g stroke="#5B3A22" stroke-width="3" fill="none"><path d="M30 54 V68 M30 60 L18 74 M30 60 L42 74 M78 58 V76 M78 64 L66 82 M78 64 L90 82"/></g>
+<g stroke="#3E8A5A" stroke-width="3"><path d="M140 104 V90 M148 106 V88 M156 108 V92 M164 110 V90 M172 112 V94 M180 113 V92"/></g>
+<g fill="#D9826B"><circle cx="270" cy="128" r="9"/><circle cx="290" cy="124" r="7"/></g><path d="M310 130 q6 -18 0 -26 M318 130 q8 -14 4 -22" stroke="#C9A04A" stroke-width="4" fill="none"/>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1B241F">
+<text x="55" y="16">Mangrove</text><text x="165" y="48">Padang lamun</text><text x="295" y="48">Terumbu karang</text>
+</g>
+</svg>
+</figure>
+<p><em>Hutan mangrove</em> tumbuh di lumpur yang tergenang air payau, dihuni kepiting bakau dan ikan glodok. <em>Padang lamun</em> berada di perairan dangkal berpasir, tempat makan duyung dan penyu hijau. <em>Terumbu karang</em> tumbuh di laut jernih, rumah ikan badut dan ikan kakatua.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Ekosistem bukan hanya kumpulan hewan dan tumbuhan. Air, tanah, cahaya, dan suhu juga bagian dari ekosistem.</div>
+<div class="ft">9</div>
+</div></section>
+
+<!-- 10 Cek Diri 2 -->
+<section class="page" data-title="Cek Diri 2"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Cek Diri 2</span></div>
+<h2>Cek Diri 2</h2>
+<p>Sekolahmu membuat <em>taman sekolah</em>, <em>kolam ikan</em>, dan <em>kebun sayur</em>. Apakah ketiganya termasuk keanekaragaman tingkat ekosistem? Mengapa?</p>
+<p style="font-size:3.1cqw;color:#5A645E">Pikirkan jawabanmu dulu, minimal satu alasan, baru buka kuncinya.</p>
+<button class="pg-btn alt" id="k2b" type="button" aria-expanded="false" aria-controls="k2">Tampilkan kunci</button>
+<div class="key" id="k2" hidden style="margin-top:3cqw"><b>Kunci.</b> Ya. Ketiganya memiliki kondisi lingkungan dan penghuni yang berbeda. Kolam berisi air dan ikan, kebun berisi tanah gembur dan sayuran, sedangkan taman berisi rumput, bunga, dan serangga penyerbuk.</div>
+<div class="ft">10</div>
+</div></section>
+
+<!-- 11 Video -->
+<section class="page" data-title="Video"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Video</span></div>
+<h2>Tonton videonya</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 170" role="img" aria-label="Bingkai pemutar video">
+<rect width="360" height="170" rx="14" fill="#1E4D3A"/>
+<circle cx="180" cy="80" r="30" fill="#FBF8F2"/><path d="M171 64 L198 80 L171 96Z" fill="#1E4D3A"/>
+<rect x="24" y="142" width="312" height="5" rx="3" fill="#2F6B4F"/><rect x="24" y="142" width="96" height="5" rx="3" fill="#C8862A"/>
+</svg>
+</figure>
+<p>Video ±10 menit tentang tiga tingkat keanekaragaman hayati: gen, spesies, dan ekosistem.</p>
+<p><em>Saat menonton, catat satu contoh baru untuk setiap tingkat:</em> gen, jenis, dan ekosistem.</p>
+<div id="vid"></div>
+<div class="ft">11</div>
+</div></section>
+
+<!-- 12 Rangkuman -->
+<section class="page" data-title="Rangkuman"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Rangkuman</span></div>
+<h2>Rangkuman</h2>
+<style>.rt{width:100%;border-collapse:collapse;font-size:3.1cqw}.rt th{background:var(--g);color:#fff;text-align:left;padding:2cqw;font-weight:700}.rt td{padding:2.2cqw 2cqw;border-bottom:1px solid var(--line);vertical-align:top}.rt td:first-child{font-weight:800;color:var(--b)}</style>
+<table class="rt">
+<thead><tr><th>Tingkat</th><th>Yang dibandingkan</th><th>Contoh Batam</th></tr></thead>
+<tbody>
+<tr><td>Gen</td><td>Variasi dalam satu jenis</td><td>Mangga harum manis dan golek</td></tr>
+<tr><td>Jenis</td><td>Variasi antarjenis</td><td>Bakau dan api-api</td></tr>
+<tr><td>Ekosistem</td><td>Variasi tempat hidup dan penghuninya</td><td>Mangrove, padang lamun, terumbu karang</td></tr>
+</tbody>
+</table>
+<h3>Cara cepat membedakan</h3>
+<p>Tanyakan dua hal. Apakah keduanya satu jenis? Jika ya, itu tingkat <em>gen</em>. Jika tidak, apakah yang dibandingkan makhluk hidupnya atau tempat hidupnya? Makhluk hidup berbeda jenis berarti tingkat <em>jenis</em>; tempat hidup berbeda berarti tingkat <em>ekosistem</em>.</p>
+<div class="ft">12</div>
+</div></section>
+
+<!-- 13 Glosarium -->
+<section class="page" data-title="Glosarium"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Glosarium</span></div>
+<h2>Glosarium</h2>
+<style>.gl{margin:0}.gl dt{font-weight:800;color:var(--g);margin-top:2.4cqw}.gl dd{margin:.4cqw 0 0}</style>
+<dl class="gl">
+<dt>Air payau</dt><dd>Campuran air tawar dan air laut.</dd>
+<dt>Ekosistem</dt><dd>Kesatuan makhluk hidup dan lingkungan tak hidupnya yang saling memengaruhi.</dd>
+<dt>Gen</dt><dd>Bagian materi genetik yang menentukan sifat makhluk hidup.</dd>
+<dt>Jenis (spesies)</dt><dd>Kelompok makhluk hidup yang dapat kawin secara alami dan menghasilkan keturunan yang subur.</dd>
+<dt>Varietas</dt><dd>Variasi di dalam satu jenis.</dd>
+</dl>
+<div class="ft">13</div>
+</div></section>
+
+<!-- 14 Refleksi -->
+<section class="page" data-density="hard" data-title="Refleksi Diri"><div class="pc">
+<div class="hd"><span>Pertemuan 1</span><span>Refleksi Diri</span></div>
+<h2>Refleksi Diri</h2>
+<p style="font-size:3.2cqw">Jawab di fitur Pertanyaan Google Classroom paling lambat <b>pukul 23.59</b> hari ini.</p>
+<ol style="padding-left:5cqw;margin:0 0 3cqw;font-size:3.2cqw">
+<li>Seberapa yakin kamu memahami tujuan pembelajaran hari ini (1–4)? Apa buktinya?</li>
+<li>Bagian atau konsep mana yang masih membingungkanmu? Tuliskan secara spesifik.</li>
+<li>Bandingkan jawabanmu tentang mangga dan kelapa sebelum kelas dengan pemahamanmu sekarang. Apa yang berubah atau ternyata keliru?</li>
+<li>Cara belajar mana yang paling membantumu hari ini (flipbook, video, aktivitas, atau diskusi)? Mengapa?</li>
+<li>Apa yang akan kamu lakukan sebelum pertemuan berikutnya untuk memperbaiki bagian yang belum kamu pahami?</li>
+</ol>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Buka Google Classroom</a></div>
+<div class="ft">14</div>
+</div></section>
+
+</div></div>
+<nav class="ctrl" aria-label="Navigasi halaman">
+<button id="prev" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+<span class="n" id="num" aria-live="polite">1 / 14</span>
+<button id="next" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+/* Tautan video dari guru. Kosongkan bila video dilampirkan langsung di Materi Classroom. */
+const VIDEO_URL='https://www.youtube.com/watch?v=hM4VdZVXKgQ';
+const KEY='flip-p1-page';
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.page')];
+const N=pages.length;
+
+/* Cek Diri 1 */
+const CK=[{q:'(a) Kelapa gading dan kelapa hijau',a:'gen',w:'Keduanya satu jenis kelapa; yang berbeda varietasnya.'},{q:'(b) Kelapa dan pinang',a:'jenis',w:'Dua jenis tumbuhan yang berbeda.'},{q:'(c) Kepiting bakau dan ikan glodok di hutan mangrove',a:'jenis',w:'Dua hewan berbeda jenis; tempat hidupnya sama, jadi bukan tingkat ekosistem.'}];
+const L=['gen','jenis','ekosistem'];
+const pick={};
+$('ck1').innerHTML=CK.map((c,i)=>`<div class="it" id="ci${i}"><div class="q">${c.q}</div><div class="op" role="group" aria-label="${c.q}">${L.map(l=>`<button type="button" data-i="${i}" data-l="${l}" aria-pressed="false">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div><div class="fb" id="cf${i}"></div></div>`).join('');
+$('ck1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.i]=b.dataset.l;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('ci'+b.dataset.i).className='it'});
+$('ckgo').addEventListener('click',()=>{let ok=0;CK.forEach((c,i)=>{const p=pick[i];const r=p===c.a;ok+=r;$('ci'+i).className='it '+(r?'ok':'no');$('cf'+i).textContent=!p?'Belum dipilih.':r?'Tepat. '+c.w:'Belum tepat. Apakah keduanya satu jenis? Jika bukan, yang berbeda makhluk hidupnya atau tempat hidupnya?'});$('cksc').textContent=ok+' dari 3 tepat'});
+$('ckre').addEventListener('click',()=>{for(const k in pick)delete pick[k];CK.forEach((c,i)=>{$('ci'+i).className='it'});document.querySelectorAll('#ck1 button').forEach(x=>x.setAttribute('aria-pressed','false'));$('cksc').textContent=''});
+$('k2b').addEventListener('click',()=>{const k=$('k2');k.hidden=!k.hidden;$('k2b').setAttribute('aria-expanded',String(!k.hidden));$('k2b').textContent=k.hidden?'Tampilkan kunci':'Sembunyikan kunci'});
+
+/* Video */
+$('vid').innerHTML=VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)?`<a class="pg-btn" href="${VIDEO_URL.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">Putar video di YouTube</a>`:'<p style="font-size:3.1cqw;color:#5A645E">Video dilampirkan guru di Materi Pertemuan 1 pada Google Classroom.</p>';
+{const fg=document.querySelector('svg[aria-label="Bingkai pemutar video"]');if(fg&&VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)){const a=document.createElement('a');a.href=VIDEO_URL;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Putar video di YouTube');a.style.display='block';fg.parentNode.insertBefore(a,fg);a.appendChild(fg)}}
+
+/* Daftar isi */
+$('toc').innerHTML=pages.map((p,i)=>`<option value="${i}">${i+1}. ${p.dataset.title}</option>`).join('');
+
+/* Buku */
+let start=0;try{start=Math.min(N-1,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){}
+const book=$('book');const stage=document.querySelector('.stage');
+const dims=()=>{const W=stage.clientWidth-20,H=window.innerHeight-document.querySelector('.bar').offsetHeight-document.querySelector('.ctrl').offsetHeight-34;const single=W<760;let w=Math.min(single?W:W/2,H*420/620,560);w=Math.max(240,Math.floor(w));return{w,h:Math.floor(w*620/420),single}};
+const D=dims();book.style.width=(D.single?D.w:D.w*2)+'px';book.style.height=D.h+'px';
+let pf=null;
+const sync=i=>{$('num').textContent=(i+1)+' / '+N;$('toc').value=String(i);$('prev').disabled=i<=0;$('next').disabled=i>=N-1;try{localStorage.setItem(KEY,String(i))}catch(e){}};
+if(window.St&&St.PageFlip){
+const touch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+document.body.classList.add('pf');
+pf=new St.PageFlip(book,{width:D.w,height:D.h,size:'fixed',showCover:true,usePortrait:true,autoSize:false,maxShadowOpacity:.35,mobileScrollSupport:false,disableFlipByClick:true,flippingTime:touch?550:700,startPage:start,useMouseEvents:!touch});
+if(touch){let sx=0,sy=0,on=false;
+book.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,select,input,textarea,a')){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?pf.flipNext():back()}},{passive:true});}
+pf.loadFromHTML(pages);pf.on('flip',e=>sync(e.data));sync(pf.getCurrentPageIndex());
+}else{book.style.width='min(560px,100%)';pages.forEach(p=>{p.style.aspectRatio='420/620';p.style.marginBottom='12px'});$('prev').hidden=$('next').hidden=true}
+const back=()=>{if(!pf)return;if(pf.getCurrentPageIndex()<=0)return;try{if(pf.getOrientation()==='portrait'){const r=pf.getRender().getRect();pf.flipController.flip({x:r.left+10,y:1})}else pf.flipPrev()}catch(e){pf.turnToPage(pf.getCurrentPageIndex()-1);sync(pf.getCurrentPageIndex())}};
+$('prev').addEventListener('click',back);
+$('next').addEventListener('click',()=>pf&&pf.flipNext());
+$('toc').addEventListener('change',()=>{const i=+$('toc').value;if(pf){pf.turnToPage(i);sync(i)}else pages[i].scrollIntoView()});
+document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.key==='ArrowRight'&&pf)pf.flipNext();if(e.key==='ArrowLeft')back()});
+const W0=window.innerWidth;let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(window.innerWidth-W0)>60)location.reload()},500)});
+}
+</script>
+</body>
+</html>

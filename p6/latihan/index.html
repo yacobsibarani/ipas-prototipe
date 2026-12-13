@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Pertemuan 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--sf:light-dark(#F5F3EE,#1B231F);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--line:light-dark(#DDD8CE,#2E3A33);--g:light-dark(#1E4D3A,#7DBB98);--gb:#1E4D3A;--b:light-dark(#7A5233,#D3A47C);--ok:light-dark(#2F7A4F,#7DCB9A);--no:light-dark(#A1561F,#E8A06C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0;color:var(--g);font-weight:800}
+.sub{color:var(--soft);margin:4px 0 18px;font-size:15px}
+.intro{background:var(--sf);border-radius:16px;padding:18px 20px}.intro ol{margin:8px 0 16px;padding-left:20px}
+.top{display:flex;justify-content:space-between;font-weight:700;color:var(--soft);font-size:14px;margin-bottom:10px}
+.btn{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:0;background:var(--gb);color:#fff;padding:10px 22px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--g);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #C8862A;outline-offset:2px}
+.end{display:none}.big{font-size:56px;font-weight:800;color:var(--g);line-height:1}
+.rev{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}.rev li{background:var(--sf);border-radius:10px;padding:10px 12px;font-size:15px}
+.rev li b.ok{color:var(--ok)}.rev li b.no{color:var(--no)}
+.cr{margin-top:22px;font-size:13px;color:var(--soft)}.cr summary{cursor:pointer;font-weight:600}.cr ul{padding-left:18px;margin:6px 0}.cr a{color:var(--g)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.card{background:var(--sf);border-radius:16px;overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#ddd}
+.card .cap{padding:12px 14px;font-weight:700;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.opt{font:inherit;font-weight:800;font-size:16px;min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--g);cursor:pointer}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.no{background:var(--no);border-color:var(--no);color:#fff}
+.fb{margin-top:12px;background:var(--sf);border-radius:12px;padding:12px 14px;font-size:15px;display:none}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--no)}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-size:13px;color:var(--soft);text-align:center}
+.tally div{background:var(--sf);border-radius:10px;padding:6px}
+.tally b{display:block;font-size:18px;color:var(--g)}
+#game{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Kelompokkan jenis pencemarannya</h1>
+<p class="sub">Latihan Pertemuan 6 · 12 foto. Tidak dinilai, boleh diulang.</p>
+<div class="intro" id="intro">
+<b>Cara bermain</b>
+<ol><li>Perhatikan foto dan keterangannya.</li><li>Tentukan jenis pencemaran utamanya: <b>Air</b>, <b>Tanah</b>, atau <b>Udara</b>.</li><li>Baca penjelasannya, lalu lanjut ke foto berikutnya.</li></ol>
+<button class="btn" id="go" type="button">Mulai</button>
+</div>
+<div id="game">
+<div class="top"><span id="cnt">Foto 1 dari 12</span><span id="sc">Benar 0</span></div>
+<div class="card"><img id="im" alt=""><div class="cap" id="cap"></div></div>
+<div class="opts" role="group" aria-label="Jenis pencemaran"><button class="opt" type="button" data-v="Air">Air</button><button class="opt" type="button" data-v="Tanah">Tanah</button><button class="opt" type="button" data-v="Udara">Udara</button></div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<div style="margin-top:12px"><button class="btn" id="nx" type="button" disabled>Berikutnya</button></div>
+<div class="tally"><div><b id="tA">0</b>Air</div><div><b id="tT">0</b>Tanah</div><div><b id="tU">0</b>Udara</div></div>
+</div>
+<div class="end" id="end">
+<p style="margin:0;color:var(--soft);font-weight:700">Skor kamu</p>
+<div class="big" id="fin">0/12</div>
+<p id="msg"></p>
+<ul class="rev" id="rev"></ul>
+<button class="btn" id="again" type="button">Main lagi</button>
+</div>
+<details class="cr"><summary>Sumber foto</summary><ul><li>Burung laut terkena tumpahan minyak: Marine Photobank, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Oiled_Bird_-_Black_Sea_Oil_Spill_111207.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kolam tertutup alga hijau: Oxymoron, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Pond_on_the_Nottingham_Canal_-_geograph.org.uk_-_981955.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Sungai di Bali penuh sampah plastik: DayakSibiriak, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Bali_river_waste.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Busa limbah detergen menumpuk di sungai: Lamiot, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:AccumulationMoussePollutionDe%C3%BBleEcluseGrandCarr%C3%A9Juillet2019a_01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Penyemprotan pestisida di lahan pertanian: Dineshvdh, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Pesticide_Spraying.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Gunungan sampah di TPA Bantargebang: 22Kartika, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Mountain_of_garbage_in_Bantar_Gebang_with_some_excavator.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Televisi bekas dibuang di tanah: Apdency, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Television_dumped.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Gelas plastik tertinggal di tanah: Goldenwabbit, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Plastic_cup.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Asap dari knalpot sepeda motor: Marek Ślusarczyk (Tupungato) Photo portfolio, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:013_Air_pollution_in_Cuba_-_fumes_from_old_faulty_motorcycle_in_Cienfuegos_town,_Cuba.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Asap dari cerobong pabrik: Alireza Shakernia, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Smoke_factory_-_panoramio.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Sampah dibakar di pinggir jalan: Sumaira Abdulali, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:A_burning_roadside_garbage_dump_at_Panvel_Naka_near_Mumbai.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kabut asap kebakaran hutan di Berau, Kalimantan Timur: Mesa Kala, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Forest_Fire_Haze_in_Berau.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li></ul></details>
+</div>
+<script>
+{
+const C=[{"k": "minyak", "c": "Burung laut terkena tumpahan minyak", "a": "Air", "w": "Minyak dari kapal menutupi permukaan laut dan melekat pada bulu burung."}, {"k": "pestisida", "c": "Penyemprotan pestisida di lahan pertanian", "a": "Tanah", "w": "Pestisida berlebih meresap ke tanah dan meracuni organisme tanah."}, {"k": "knalpot", "c": "Asap dari knalpot sepeda motor", "a": "Udara", "w": "Asap kendaraan mengandung CO, NOₓ, dan debu halus."}, {"k": "sungai", "c": "Sungai di Bali penuh sampah plastik", "a": "Air", "w": "Sampah rumah tangga yang dibuang ke sungai akan terbawa ke laut."}, {"k": "tpa", "c": "Gunungan sampah di TPA Bantargebang", "a": "Tanah", "w": "Sampah yang sulit terurai menumpuk dan mencemari tanah di sekitarnya."}, {"k": "pabrik", "c": "Asap dari cerobong pabrik", "a": "Udara", "w": "Asap pabrik dapat mengandung SO₂ dan NOₓ penyebab hujan asam."}, {"k": "busa", "c": "Busa limbah detergen menumpuk di sungai", "a": "Air", "w": "Detergen dari limbah rumah tangga mencemari air dan menurunkan kadar oksigen."}, {"k": "tv", "c": "Televisi bekas dibuang di tanah", "a": "Tanah", "w": "Limbah elektronik mengandung logam berat yang dapat meresap ke tanah."}, {"k": "bakar", "c": "Sampah dibakar di pinggir jalan", "a": "Udara", "w": "Pembakaran sampah menghasilkan asap dan gas berbahaya bagi pernapasan."}, {"k": "alga", "c": "Kolam tertutup alga hijau", "a": "Air", "w": "Ledakan alga (eutrofikasi) terjadi karena zat hara berlebih masuk ke perairan."}, {"k": "gelas", "c": "Gelas plastik tertinggal di tanah", "a": "Tanah", "w": "Plastik tidak terurai dan menurunkan kualitas tanah."}, {"k": "haze", "c": "Kabut asap kebakaran hutan di Berau, Kalimantan Timur", "a": "Udara", "w": "Kebakaran hutan menghasilkan asap, debu halus, dan CO₂."}];
+const $=id=>document.getElementById(id);
+let order=[],i=0,score=0,done=false,log=[];
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+const show=()=>{const c=order[i];done=false;$('im').src='img/'+c.k+'.jpg';$('im').alt=c.c;$('cap').textContent=c.c;$('cnt').textContent='Foto '+(i+1)+' dari '+order.length;$('fb').style.display='none';$('nx').disabled=true;document.querySelectorAll('.opt').forEach(b=>{b.className='opt';b.disabled=false})};
+const start=()=>{order=shuf(C);i=0;score=0;log=[];$('intro').style.display='none';$('end').style.display='none';$('game').style.display='block';$('sc').textContent='Benar 0';['tA','tT','tU'].forEach(x=>$(x).textContent='0');show()};
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(done)return;done=true;const c=order[i];const ok=b.dataset.v===c.a;if(ok)score++;log.push({c,p:b.dataset.v,ok});
+document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.v===c.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+$('fb').innerHTML=(ok?'<b class="ok">Tepat.</b> ':'<b class="no">Belum tepat.</b> Jawabannya <b>'+c.a+'</b>. ')+c.w;$('fb').style.display='block';$('sc').textContent='Benar '+score;
+const t={Air:'tA',Tanah:'tT',Udara:'tU'}[c.a];$(t).textContent=+$(t).textContent+1;$('nx').disabled=false;$('nx').focus()}));
+$('nx').addEventListener('click',()=>{i++;if(i<order.length)show();else{ $('game').style.display='none';$('end').style.display='block';$('fin').textContent=score+'/'+order.length;
+$('msg').textContent=score===order.length?'Sempurna. Kamu sudah bisa membedakan pencemaran air, tanah, dan udara.':score>=8?'Bagus. Baca lagi penjelasan foto yang belum tepat.':'Buka lagi flipbook halaman 5–8, lalu coba sekali lagi.';
+$('rev').innerHTML=log.map(l=>'<li><b class="'+(l.ok?'ok':'no')+'">'+(l.ok?'✓':'✗')+'</b> '+l.c.c+' → <b>'+l.c.a+'</b>'+(l.ok?'':' (kamu: '+l.p+')')+'</li>').join('')}});
+$('go').addEventListener('click',start);$('again').addEventListener('click',start);
+
+}
+</script>
+</body>
+</html>

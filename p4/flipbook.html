@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipbook Pertemuan 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 15–16-year-old SMK murid: calm, adult, clear
+   IDEA a printed field booklet about Batam's coast, bound like a real book with turning pages
+   PICTURE the open book itself; inside, flat line-and-fill diagrams (rings, coast section, table), no cartoons
+   COLOUR paper #FBF8F2, mangrove green #1E4D3A, mud brown #7A5233, one mango accent #C8862A
+   TYPE Plus Jakarta Sans 800 for titles, 400/500 for text
+   LAYOUT slim toolbar on top, book centred and as large as the screen allows, page controls under it; single page on phones */
+:root{color-scheme:light dark;--bg:light-dark(#E9E4DA,#151B17);--bar:light-dark(#ffffff,#1D2621);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--g:#1E4D3A;--b:#7A5233;--m:#C8862A;--paper:#FBF8F2;--pink:#1B241F;--line:#E2DACB}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body.pf{height:100dvh;overflow:hidden;overscroll-behavior:none}
+body.pf #book{touch-action:pan-y}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:var(--bar);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar b{font-weight:800;color:light-dark(var(--g),#8FC6A8)}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t span{color:var(--soft);font-size:14px}
+.bar select{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bar);color:var(--ink);max-width:46vw}
+.stage{flex:1;display:grid;place-items:center;padding:14px 10px 6px;min-height:0;overflow:hidden}
+#book{margin:0 auto}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 14px 14px}
+.ctrl button{min-width:48px;min-height:44px;border-radius:999px;border:0;background:var(--g);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl button:focus-visible,.bar select:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.ctrl .n{font-weight:600;color:var(--soft);min-width:9ch;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar .t span{display:none}}
+.ctrl button{white-space:nowrap}
+@media(max-width:430px){.ctrl{gap:8px;padding:8px 10px 12px}.ctrl button{padding:0 14px;font-size:15px}.ctrl .n{min-width:6ch}}
+</style>
+<header class="bar">
+<div class="t"><b>IPAS · Pertemuan 4</b> <span>Jaring Makanan dan Aliran Energi</span></div>
+<label for="toc" style="position:absolute;left:-9999px">Pilih halaman</label>
+<select id="toc" aria-label="Daftar isi"></select>
+</header>
+<div class="stage"><div id="book">
+
+<style>
+.page{background:var(--paper);color:var(--pink);overflow:hidden;container-type:size}
+.pc{height:100%;display:flex;flex-direction:column;padding:6.5cqw 7cqw 5cqw;font-size:3.45cqw;line-height:1.5;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+.hd{display:flex;justify-content:space-between;font-size:2.7cqw;color:#7C857F;border-bottom:1px solid var(--line);padding-bottom:1.6cqw;margin-bottom:4cqw;font-weight:500}
+.ft{margin-top:auto;padding-top:2cqw;font-size:2.7cqw;color:#7C857F;text-align:right}
+.page h2{font-size:6.6cqw;line-height:1.12;margin:0 0 3cqw;color:var(--g);font-weight:800;letter-spacing:-.01em}
+.page h3{font-size:4cqw;margin:3cqw 0 1.5cqw;color:var(--b);font-weight:700}
+.page p{margin:0 0 2.6cqw}
+.page em{font-style:normal;font-weight:700;color:var(--g)}
+.warn{border-left:1.2cqw solid var(--m);background:#F6EBDA;padding:2.6cqw 3.4cqw;border-radius:0 2cqw 2cqw 0;margin:2.4cqw 0}
+.warn strong{display:block;color:var(--b);font-size:3.2cqw;margin-bottom:.6cqw}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:2cqw;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:2.4cqw;padding:2.6cqw 4.4cqw;font-size:3.4cqw;border:0;cursor:pointer;min-height:44px}
+.pg-btn.alt{background:#EFE7D9;color:var(--b)}
+.pg-btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.fig{margin:2cqw 0 3cqw}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:2.8cqw;color:#6C756F;margin-top:1.4cqw}
+.meta{display:flex;gap:3cqw;flex-wrap:wrap;font-size:3cqw;color:var(--b);font-weight:600;margin-bottom:3cqw}
+.meta span{background:#EFE7D9;border-radius:99px;padding:1cqw 3cqw}
+</style>
+
+<style>
+.ck{display:grid;gap:2.4cqw;margin:2cqw 0}
+.ck .it{background:#F1EADF;border-radius:2.4cqw;padding:2.6cqw 3cqw}
+.ck .q{font-weight:600;margin-bottom:1.6cqw}
+.ck .op{display:flex;gap:1.6cqw;flex-wrap:wrap}
+.ck button{border:1.5px solid #CDBFA8;background:#fff;color:#3A443E;border-radius:99px;padding:1.4cqw 3.4cqw;font-size:3.1cqw;font-weight:600;cursor:pointer;min-height:36px}
+.ck button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ck .fb{font-size:3cqw;margin-top:1.4cqw;font-weight:600;display:none}
+.ck .it.ok .fb{display:block;color:#2F6B4F}
+.ck .it.no .fb{display:block;color:#9A4E1C}
+.key{background:#EAF1EC;border-radius:2.4cqw;padding:2.8cqw 3.4cqw;margin-bottom:3cqw}
+.key b{color:var(--g)}
+</style>
+<!-- 1 Sampul -->
+<section class="page" data-density="hard" data-title="Sampul">
+<div class="pc" style="padding:0;background:var(--g);color:#fff">
+<div style="padding:7cqw 6cqw 0">
+<svg viewBox="0 0 600 260" role="img" aria-label="Burung bangau menangkap ikan di perairan hutan mangrove">
+<rect width="600" height="260" rx="14" fill="#E7F0F2"/>
+<rect y="168" width="600" height="92" fill="#8FBDB8"/>
+<path d="M0 222 Q150 210 300 222 T600 222 V260 H0Z" fill="#7AA9A4"/>
+<g fill="#2F6B4F"><ellipse cx="90" cy="70" rx="80" ry="40"/><ellipse cx="200" cy="58" rx="66" ry="32"/><ellipse cx="30" cy="96" rx="44" ry="24"/></g>
+<g stroke="#5B3A22" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M90 104 V168 M90 122 Q62 150 54 196 M90 122 Q118 150 126 196 M90 142 Q78 170 76 196"/>
+<path d="M200 88 V164 M200 108 Q178 146 172 196 M200 108 Q226 146 232 196"/>
+</g>
+<g stroke="#3A443E" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M420 214 L414 150 M432 214 L430 150"/></g>
+<path d="M392 148 Q398 112 430 110 Q458 112 454 142 Q444 156 418 154Z" fill="#fff" stroke="#3A443E" stroke-width="2"/>
+<path d="M446 118 Q456 86 474 76 Q484 72 488 80 Q492 92 498 118" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<path d="M496 118 L520 150" stroke="#C8862A" stroke-width="3.5" stroke-linecap="round"/>
+<g transform="translate(522 156) rotate(35)"><ellipse rx="14" ry="5.5" fill="#6E8C9C"/><path d="M12 0 l8 -6 v12z" fill="#6E8C9C"/></g>
+<g fill="none" stroke="#fff" stroke-width="2" opacity=".8"><path d="M500 196 q14 -8 28 0 M300 200 q12 -6 24 0"/></g>
+</svg>
+</div>
+<div style="padding:6cqw 8cqw;display:flex;flex-direction:column;flex:1">
+<div style="font-size:3.2cqw;letter-spacing:.02em;color:#BFDCCB;font-weight:600">IPAS · Makhluk Hidup dan Lingkungannya</div>
+<h1 style="font-size:10cqw;line-height:1.04;margin:2.5cqw 0 3cqw;font-weight:800;letter-spacing:-.02em">Energi Berpindah dari Daun ke Bangau</h1>
+<div style="font-size:4cqw;color:#E9DCC6;font-weight:600">Pertemuan 4 · Jaring Makanan dan Aliran Energi</div>
+<div style="margin-top:auto;font-size:3cqw;color:#BFDCCB">Kelas X SMK · SMK Negeri 8 Batam</div>
+</div>
+</div>
+</section>
+
+<!-- 2 Tujuan -->
+<section class="page" data-title="Tujuan dan peta konsep"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Tujuan</span></div>
+<h2>Tujuan dan peta konsep</h2>
+<div class="meta"><span>Waktu baca ±25 menit</span><span>14 halaman</span></div>
+<p>Setelah membaca flipbook ini, kamu dapat:</p>
+<ol style="margin:0 0 3cqw;padding-left:5cqw">
+<li>menyusun <em>rantai makanan</em>,</li>
+<li>menentukan <em>tingkat trofik</em> dalam jaring makanan, dan</li>
+<li>menjelaskan mengapa <em>energi berkurang</em> di setiap tingkat trofik.</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 360 200" role="img" aria-label="Peta konsep: matahari ke produsen, konsumen I, II, III; pengurai menguraikan semua tingkat; rantai makanan, jaring makanan, piramida ekologi">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" font-size="11">
+<circle cx="24" cy="34" r="14" fill="#E0A13A"/><text x="24" y="62" fill="#7A5233" font-weight="700" font-size="10">Matahari</text>
+<g fill="#DCE8E0"><rect x="52" y="20" width="66" height="28" rx="8"/><rect x="128" y="20" width="66" height="28" rx="8"/><rect x="204" y="20" width="66" height="28" rx="8"/><rect x="280" y="20" width="74" height="28" rx="8"/></g>
+<g fill="#1E4D3A" font-weight="700"><text x="85" y="38">Produsen</text><text x="161" y="38">Konsumen I</text><text x="237" y="38">Konsumen II</text><text x="317" y="38">Konsumen III</text></g>
+<g stroke="#7A5233" stroke-width="2"><path d="M40 34 H50 M118 34 H126 M194 34 H202 M270 34 H278"/></g>
+<rect x="52" y="70" width="302" height="26" rx="8" fill="#EFE7D9"/><text x="203" y="87" fill="#7A5233" font-weight="700">Pengurai menguraikan sisa dari semua tingkat</text>
+<g fill="#1E4D3A"><rect x="20" y="130" width="96" height="40" rx="10"/><rect x="132" y="130" width="96" height="40" rx="10"/><rect x="244" y="130" width="96" height="40" rx="10"/></g>
+<g fill="#fff" font-weight="700" font-size="11.5"><text x="68" y="155">Rantai makanan</text><text x="180" y="155">Jaring makanan</text><text x="292" y="155">Piramida ekologi</text></g>
+<g stroke="#7A5233" stroke-width="2"><path d="M116 150 H130 M228 150 H242"/></g>
+<text x="180" y="190" fill="#5A645E" font-size="10">urutan makan → gabungan rantai → jumlah energi tiap tingkat</text>
+</g>
+</svg>
+</figure>
+<div class="ft">2</div>
+</div></section>
+
+<!-- 3 Pemantik -->
+<section class="page" data-title="Pertanyaan pemantik"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Pemantik</span></div>
+<h2>Coba pikirkan dulu</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 120" role="img" aria-label="Daun bakau, kepiting, ikan, dan burung bangau dihubungkan dengan panah">
+<rect width="360" height="120" rx="12" fill="#EEF3EF"/>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" text-anchor="middle" fill="#3A443E" font-weight="700">
+<g transform="translate(46 52)"><path d="M-22 6 Q0 -26 22 -6 Q0 18 -22 6Z" fill="#4E8A5A"/><path d="M-20 6 Q0 -4 20 -6" stroke="#2F6B4F" stroke-width="1.5" fill="none"/></g><text x="46" y="96">daun bakau</text>
+<g transform="translate(136 54)"><ellipse rx="20" ry="12" fill="#B4472E"/><path d="M-18 -4 l-10 -8 M-18 4 l-12 2 M18 -4 l10 -8 M18 4 l12 2" stroke="#B4472E" stroke-width="3"/><circle cx="-6" cy="-10" r="2.5" fill="#1B241F"/><circle cx="6" cy="-10" r="2.5" fill="#1B241F"/></g><text x="136" y="96">kepiting</text>
+<g transform="translate(226 54)"><ellipse rx="24" ry="10" fill="#6E8C9C"/><path d="M22 0 l12 -9 v18z" fill="#6E8C9C"/><circle cx="-14" cy="-2" r="2" fill="#1B241F"/></g><text x="226" y="96">ikan</text>
+<g transform="translate(314 50)"><path d="M-18 10 Q-14 -10 4 -10 Q20 -8 16 8 Q8 16 -6 14Z" fill="#fff" stroke="#3A443E" stroke-width="1.5"/><path d="M10 -8 Q14 -26 24 -30" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 -30 l12 8" stroke="#C8862A" stroke-width="2.5"/><path d="M-4 14 V30 M4 14 V30" stroke="#3A443E" stroke-width="2"/></g><text x="314" y="96">bangau</text>
+<g stroke="#7A5233" stroke-width="2.5"><path d="M74 52 H104 M164 52 H194 M258 52 H284"/></g><g fill="#7A5233"><path d="M106 52 l-8 -5 v10z M196 52 l-8 -5 v10z M286 52 l-8 -5 v10z"/></g>
+</g>
+</svg>
+</figure>
+<p>Daun bakau dimakan kepiting, kepiting dimakan ikan, dan ikan dimakan burung bangau.</p>
+<p><em>Menurutmu, apakah energi yang diterima burung bangau sama besarnya dengan energi yang tersimpan di daun bakau? Mengapa?</em></p>
+<p style="font-size:3.1cqw;color:#5A645E">Jawab dengan jujur sesuai pemahamanmu sekarang. Jawabanmu tidak dinilai benar atau salah.</p>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Kirim jawaban di Google Classroom</a></div>
+<div class="ft">3</div>
+</div></section>
+
+<!-- 4 Rantai makanan -->
+<section class="page" data-title="Rantai makanan"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Rantai makanan</span></div>
+<h2>Rantai makanan</h2>
+<p><em>Rantai makanan</em> adalah peristiwa makan dan dimakan dengan urutan tertentu.</p>
+<style>.ch{display:grid;gap:1.4cqw;margin:2cqw 0 3cqw}.ch div{display:flex;align-items:center;gap:2.4cqw;background:#F1EADF;border-radius:2.2cqw;padding:2cqw 3cqw;font-size:3.2cqw}.ch b{color:var(--g);min-width:22cqw}.ch i{font-style:normal;color:#5A645E;font-size:2.9cqw}.ch .ar{background:none;padding:0 0 0 7cqw;color:var(--b);font-weight:800;font-size:3.6cqw}</style>
+<div class="ch" aria-label="Contoh rantai makanan di hutan mangrove">
+<div><b>Daun bakau</b><i>produsen</i></div><div class="ar">↓ energi</div>
+<div><b>Kepiting bakau</b><i>memakan daun</i></div><div class="ar">↓ energi</div>
+<div><b>Ikan kakap</b><i>memakan kepiting</i></div><div class="ar">↓ energi</div>
+<div><b>Burung bangau</b><i>memakan ikan</i></div>
+</div>
+<p>Arah panah menunjukkan arah <em>perpindahan energi</em>, yaitu dari yang dimakan ke yang memakan.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Panah dalam rantai makanan bukan berarti "memakan". Panah daun → kepiting berarti energi berpindah dari daun ke kepiting, bukan daun memakan kepiting.</div>
+<div class="ft">4</div>
+</div></section>
+
+<!-- 5 Tingkat trofik -->
+<section class="page" data-title="Tingkat trofik"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Tingkat trofik</span></div>
+<h2>Tingkat trofik</h2>
+<p><em>Tingkat trofik</em> adalah posisi makhluk hidup dalam rantai makanan.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 190" role="img" aria-label="Tangga tingkat trofik: trofik I produsen daun bakau dan alga, trofik II konsumen I kepiting dan siput, trofik III konsumen II ikan kecil, trofik IV konsumen III burung bangau dan ular bakau">
+<g font-family="Plus Jakarta Sans,sans-serif">
+<rect x="10" y="146" width="340" height="38" rx="8" fill="#DCE8E0"/>
+<rect x="60" y="102" width="290" height="38" rx="8" fill="#E5EDE0"/>
+<rect x="110" y="58" width="240" height="38" rx="8" fill="#F1EADF"/>
+<rect x="160" y="14" width="190" height="38" rx="8" fill="#F6E1D6"/>
+<g font-size="11.5" font-weight="800" fill="#1E4D3A"><text x="20" y="170">Trofik I</text><text x="70" y="126">Trofik II</text><text x="120" y="82">Trofik III</text><text x="170" y="38">Trofik IV</text></g>
+<g font-size="10.5" fill="#3A443E"><text x="86" y="170">produsen: daun bakau, alga</text><text x="138" y="126">konsumen I: kepiting, siput</text><text x="192" y="82">konsumen II: ikan kecil</text><text x="240" y="32">konsumen III:</text><text x="240" y="45">bangau, ular bakau</text></g>
+</g>
+</svg>
+</figure>
+<p style="font-size:3.1cqw">Konsumen I disebut juga <em>herbivor</em> karena memakan tumbuhan. <em>Pengurai</em>, seperti bakteri dan jamur, menguraikan sisa makhluk hidup dari semua tingkat dan mengembalikan zat hara ke tanah.</p>
+<div class="ft">5</div>
+</div></section>
+
+<!-- 6 Cek Diri 1 -->
+<section class="page" data-title="Cek Diri 1"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Cek Diri 1</span></div>
+<h2>Cek Diri 1</h2>
+<div class="key" style="margin-bottom:2cqw"><b>Rantai makanan:</b> alga → udang kecil → ikan glodok → burung raja udang</div>
+<p style="margin-bottom:1.6cqw">Jawab ketiga pertanyaan, lalu tekan Periksa.</p>
+<div class="ck" id="ck1"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ckgo" type="button">Periksa</button><button class="pg-btn alt" id="ckre" type="button">Ulangi</button></div>
+<p id="cksc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">6</div>
+</div></section>
+
+<!-- 7 Kunci + jaring makanan -->
+<section class="page" data-title="Jaring makanan"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Jaring makanan</span></div>
+<div class="key"><b>Pembahasan Cek Diri 1.</b> (a) Produsen: alga. (b) Konsumen II: ikan glodok. (c) Burung raja udang: trofik IV.</div>
+<h2>Jaring makanan</h2>
+<p style="font-size:3.1cqw">Baca dari bawah ke atas. Satu makhluk hidup biasanya memakan lebih dari satu jenis makanan dan dimakan oleh lebih dari satu pemangsa. Gabungan beberapa rantai makanan yang saling berhubungan disebut <em>jaring makanan</em>.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 200" role="img" aria-label="Jaring makanan mangrove dibaca dari bawah ke atas: daun bakau dimakan kepiting dan siput; alga dimakan siput dan udang; kepiting dan udang dimakan ikan glodok dan ikan kakap; ikan glodok dimakan bangau dan ular bakau; ikan kakap dimakan bangau, ular bakau, dan biawak; pengurai di semua tingkat">
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+<g stroke="#9C8A73" stroke-width="1.4" fill="none">
+<path d="M90 148 L60 130 M90 148 L180 130 M270 148 L180 130 M270 148 L300 130"/>
+<path d="M60 108 L110 70 M60 108 L250 70 M300 108 L110 70 M300 108 L250 70"/>
+<path d="M110 48 L60 34 M110 48 L180 34 M250 48 L180 34 M250 48 L60 34 M250 48 L300 34"/>
+</g>
+<g fill="#DCE8E0"><rect x="50" y="148" width="80" height="22" rx="6"/><rect x="230" y="148" width="80" height="22" rx="6"/></g>
+<g fill="#1E4D3A"><text x="90" y="163">Daun bakau</text><text x="270" y="163">Alga</text></g>
+<g fill="#F1EADF"><rect x="28" y="108" width="64" height="22" rx="6"/><rect x="148" y="108" width="64" height="22" rx="6"/><rect x="268" y="108" width="64" height="22" rx="6"/></g>
+<g fill="#7A5233"><text x="60" y="123">Kepiting</text><text x="180" y="123">Siput</text><text x="300" y="123">Udang</text></g>
+<g fill="#E3EEF0"><rect x="72" y="48" width="76" height="22" rx="6"/><rect x="212" y="48" width="76" height="22" rx="6"/></g>
+<g fill="#2F6B74"><text x="110" y="63">Ikan glodok</text><text x="250" y="63">Ikan kakap</text></g>
+<g fill="#F6E1D6"><rect x="22" y="12" width="76" height="22" rx="6"/><rect x="142" y="12" width="76" height="22" rx="6"/><rect x="262" y="12" width="76" height="22" rx="6"/></g>
+<g fill="#9A4E1C"><text x="60" y="27">Bangau</text><text x="180" y="27">Ular bakau</text><text x="300" y="27">Biawak</text></g>
+<rect x="40" y="180" width="280" height="18" rx="6" fill="#EFE7D9"/><text x="180" y="193" fill="#5A645E" font-weight="600">pengurai (bakteri, jamur) di semua tingkat</text>
+</g>
+</svg>
+</figure>
+<div class="ft">7</div>
+</div></section>
+
+<!-- 8 Membaca jaring makanan -->
+<section class="page" data-title="Membaca jaring makanan"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Jaring makanan</span></div>
+<h2>Membaca jaring makanan</h2>
+<p>Dalam jaring makanan, satu hewan dapat menempati <em>lebih dari satu tingkat trofik</em>.</p>
+<style>.tw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2cqw;font-size:3cqw;margin-bottom:3cqw}.tw div{background:#F1EADF;border-radius:2cqw;padding:2.4cqw 2.8cqw}.tw b{display:block;color:var(--g);font-size:3.4cqw;margin-bottom:.6cqw}</style>
+<div class="tw">
+<div><b>Bangau di trofik III</b>alga → udang → bangau</div>
+<div><b>Bangau di trofik IV</b>daun → kepiting → ikan → bangau</div>
+</div>
+<p style="font-size:3.1cqw">Jika satu jenis hilang, jenis lain ikut terpengaruh. Bila kepiting berkurang karena diburu berlebihan, daun gugur lebih lambat terurai dan ikan pemakan kepiting kekurangan makanan.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Pengurai bukan hanya pemakan makhluk hidup yang membusuk di ujung rantai. Pengurai bekerja di setiap tingkat trofik dan mengembalikan zat hara agar produsen dapat tumbuh lagi.</div>
+<div class="ft">8</div>
+</div></section>
+
+<!-- 9 Aliran energi -->
+<section class="page" data-title="Aliran energi"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Aliran energi</span></div>
+<h2>Aliran energi dan piramida ekologi</h2>
+<figure class="fig" style="margin:1cqw 0 2cqw">
+<svg viewBox="0 0 360 150" role="img" aria-label="Piramida energi: produsen 10.000 kJ, konsumen I 1.000 kJ, konsumen II 100 kJ, konsumen III 10 kJ">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" font-weight="700">
+<rect x="20" y="112" width="320" height="32" rx="6" fill="#DCE8E0"/><rect x="70" y="76" width="220" height="32" rx="6" fill="#E5EDE0"/><rect x="115" y="40" width="130" height="32" rx="6" fill="#F1EADF"/><rect x="150" y="6" width="60" height="30" rx="6" fill="#F6E1D6"/>
+<g font-size="11"><text x="180" y="132" fill="#1E4D3A">Produsen · 10.000 kJ</text><text x="180" y="96" fill="#1E4D3A">Konsumen I · 1.000 kJ</text><text x="180" y="60" fill="#7A5233">Konsumen II · 100 kJ</text><text x="180" y="25" fill="#9A4E1C" font-size="10">10 kJ</text></g>
+<g font-size="9.5" fill="#5A645E" font-weight="600"><text x="322" y="96">±10%</text><text x="285" y="60">±10%</text><text x="240" y="25">±10%</text></g>
+</g>
+</svg>
+</figure>
+<p style="font-size:3.05cqw">Energi berasal dari cahaya matahari yang diubah produsen menjadi energi kimia dalam makanan. Ke tingkat berikutnya, hanya sekitar <em>10%</em> energi yang tersimpan sebagai tubuh pemangsa. Sisanya dipakai untuk bernapas, bergerak, dan menjaga suhu tubuh, lalu lepas sebagai panas. Karena itu, jumlah hewan di tingkat atas biasanya lebih sedikit.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Energi tidak didaur ulang. Zat-zat kimia dapat beredar kembali melalui pengurai, tetapi energi mengalir satu arah dari matahari dan akhirnya lepas sebagai panas.</div>
+<div class="ft">9</div>
+</div></section>
+
+<!-- 10 Cek Diri 2 -->
+<section class="page" data-title="Cek Diri 2"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Cek Diri 2</span></div>
+<h2>Cek Diri 2</h2>
+<p>Produsen di hutan mangrove menyimpan <b>20.000 kJ</b> energi. Gunakan aturan 10%, lalu tekan Periksa.</p>
+<div class="ck" id="ck2"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ck2go" type="button">Periksa</button><button class="pg-btn alt" id="ck2re" type="button">Ulangi</button></div>
+<p id="ck2sc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">10</div>
+</div></section>
+
+<!-- 11 Video -->
+<section class="page" data-title="Video"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Video</span></div>
+<h2>Tonton videonya</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 170" role="img" aria-label="Bingkai pemutar video">
+<rect width="360" height="170" rx="14" fill="#1E4D3A"/>
+<circle cx="180" cy="80" r="30" fill="#FBF8F2"/><path d="M171 64 L198 80 L171 96Z" fill="#1E4D3A"/>
+<rect x="24" y="142" width="312" height="5" rx="3" fill="#2F6B4F"/><rect x="24" y="142" width="96" height="5" rx="3" fill="#C8862A"/>
+</svg>
+</figure>
+<p>Video ±5 menit tentang rantai makanan, jaring-jaring makanan, dan piramida ekologi.</p>
+<p><em>Saat menonton, perhatikan ke mana energi "hilang" di setiap tingkat.</em></p>
+<div id="vid"></div>
+<div class="ft">11</div>
+</div></section>
+
+<!-- 12 Rangkuman -->
+<section class="page" data-title="Rangkuman"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Rangkuman</span></div>
+<h2>Rangkuman</h2>
+<style>.rs4{display:grid;gap:2cqw;font-size:3.1cqw}.rs4 div{border-radius:2cqw;padding:2.4cqw 2.8cqw;background:#F1EADF}.rs4 b{color:var(--g)}
+.tb{width:100%;border-collapse:collapse;font-size:3.05cqw;margin-top:3cqw}.tb th,.tb td{text-align:left;padding:1.4cqw 2cqw;border-bottom:1px solid #E2D8C8}.tb th{color:var(--b);font-weight:700}.tb td:first-child{font-weight:800;color:var(--g);white-space:nowrap}</style>
+<div class="rs4">
+<div><b>Rantai makanan:</b> urutan makan dan dimakan; panah = arah energi.</div>
+<div><b>Jaring makanan:</b> gabungan beberapa rantai makanan.</div>
+<div><b>Energi:</b> mengalir satu arah dan berkurang ±90% di setiap tingkat.</div>
+</div>
+<table class="tb"><thead><tr><th>Trofik</th><th>Peran</th></tr></thead><tbody>
+<tr><td>I</td><td>Produsen</td></tr><tr><td>II</td><td>Konsumen I (herbivor)</td></tr><tr><td>III</td><td>Konsumen II</td></tr><tr><td>IV</td><td>Konsumen III</td></tr>
+</tbody></table>
+<div class="ft">12</div>
+</div></section>
+
+<!-- 13 Glosarium -->
+<section class="page" data-title="Glosarium"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Glosarium</span></div>
+<h2>Glosarium</h2>
+<style>.gl{margin:0}.gl dt{font-weight:800;color:var(--g);margin-top:2cqw}.gl dd{margin:.4cqw 0 0}</style>
+<dl class="gl">
+<dt>Detritivor</dt><dd>Hewan pemakan sisa makhluk hidup, misalnya cacing dan kepiting tertentu.</dd>
+<dt>Herbivor</dt><dd>Pemakan tumbuhan.</dd>
+<dt>Karnivor</dt><dd>Pemakan hewan.</dd>
+<dt>Omnivor</dt><dd>Pemakan tumbuhan dan hewan.</dd>
+<dt>Piramida ekologi</dt><dd>Gambaran jumlah, biomassa, atau energi di setiap tingkat trofik.</dd>
+<dt>Tingkat trofik</dt><dd>Posisi makhluk hidup dalam rantai makanan.</dd>
+</dl>
+<div class="ft">13</div>
+</div></section>
+
+<!-- 14 Refleksi -->
+<section class="page" data-density="hard" data-title="Refleksi Diri"><div class="pc">
+<div class="hd"><span>Pertemuan 4</span><span>Refleksi Diri</span></div>
+<h2>Refleksi Diri</h2>
+<p style="font-size:3.2cqw">Jawab di fitur Pertanyaan Google Classroom paling lambat <b>pukul 23.59</b> hari ini.</p>
+<ol style="padding-left:5cqw;margin:0 0 3cqw;font-size:3.2cqw">
+<li>Seberapa yakin kamu memahami tujuan pembelajaran hari ini (1–4)? Apa buktinya?</li>
+<li>Bagian atau konsep mana yang masih membingungkanmu? Tuliskan secara spesifik.</li>
+<li>Bandingkan jawabanmu tentang energi daun bakau dan burung bangau sebelum kelas dengan pemahamanmu sekarang. Apa yang berubah atau ternyata keliru?</li>
+<li>Cara belajar mana yang paling membantumu hari ini (flipbook, video, aktivitas, atau diskusi)? Mengapa?</li>
+<li>Apa yang akan kamu lakukan sebelum pertemuan berikutnya untuk memperbaiki bagian yang belum kamu pahami?</li>
+</ol>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Buka Google Classroom</a></div>
+<div class="ft">14</div>
+</div></section>
+
+</div></div>
+<nav class="ctrl" aria-label="Navigasi halaman">
+<button id="prev" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+<span class="n" id="num" aria-live="polite">1 / 14</span>
+<button id="next" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+/* Tautan video dari guru. Kosongkan bila video dilampirkan langsung di Materi Classroom. */
+const VIDEO_URL='https://www.youtube.com/watch?v=50BZrvI6uMw';
+const KEY='flip-p4-page';
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.page')];
+const N=pages.length;
+
+/* Cek Diri */
+const mk=(box,go,re,sc,CK,L,hint)=>{const pick={};
+$(box).innerHTML=CK.map((c,i)=>`<div class="it" id="${box}i${i}"><div class="q">${c.q}</div><div class="op" role="group" aria-label="${c.q}">${L.map(l=>`<button type="button" data-i="${i}" data-l="${l}" aria-pressed="false">${l}</button>`).join('')}</div><div class="fb" id="${box}f${i}"></div></div>`).join('');
+$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.i]=b.dataset.l;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$(box+'i'+b.dataset.i).className='it'});
+$(go).addEventListener('click',()=>{let ok=0;CK.forEach((c,i)=>{const p=pick[i];const r=p===c.a;ok+=r;$(box+'i'+i).className='it '+(r?'ok':'no');$(box+'f'+i).textContent=!p?'Belum dipilih.':r?'Tepat. '+c.w:'Belum tepat. '+hint});$(sc).textContent=ok+' dari '+CK.length+' tepat'});
+$(re).addEventListener('click',()=>{for(const k in pick)delete pick[k];CK.forEach((c,i)=>{$(box+'i'+i).className='it'});$(box).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));$(sc).textContent=''})};
+mk('ck1','ckgo','ckre','cksc',[{q:'(a) Siapa produsennya?',a:'Alga',w:'Alga berfotosintesis, jadi berada di trofik I.'},{q:'(b) Siapa konsumen II?',a:'Ikan glodok',w:'Glodok memakan udang (konsumen I), jadi ia konsumen II.'},{q:'(c) Siapa yang berada di trofik IV?',a:'Raja udang',w:'Burung raja udang adalah konsumen III, yaitu trofik IV.'}],['Alga','Udang kecil','Ikan glodok','Raja udang'],'Hitung dari produsen: trofik I, II, III, lalu IV.');
+mk('ck2','ck2go','ck2re','ck2sc',[{q:'(a) Energi yang sampai ke konsumen I',a:'2.000 kJ',w:'10% dari 20.000 kJ = 2.000 kJ.'},{q:'(b) Energi yang sampai ke konsumen II',a:'200 kJ',w:'10% dari 2.000 kJ = 200 kJ.'},{q:'(c) Energi yang sampai ke konsumen III',a:'20 kJ',w:'10% dari 200 kJ = 20 kJ.'}],['20.000 kJ','2.000 kJ','200 kJ','20 kJ'],'Setiap naik satu tingkat, kalikan dengan 10%.');
+/* Video */
+$('vid').innerHTML=VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)?`<a class="pg-btn" href="${VIDEO_URL.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">Putar video di YouTube</a>`:'<p style="font-size:3.1cqw;color:#5A645E">Video dilampirkan guru di Materi Pertemuan 4 pada Google Classroom.</p>';
+{const fg=document.querySelector('svg[aria-label="Bingkai pemutar video"]');if(fg&&VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)){const a=document.createElement('a');a.href=VIDEO_URL;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Putar video di YouTube');a.style.display='block';fg.parentNode.insertBefore(a,fg);a.appendChild(fg)}}
+
+/* Daftar isi */
+$('toc').innerHTML=pages.map((p,i)=>`<option value="${i}">${i+1}. ${p.dataset.title}</option>`).join('');
+
+/* Buku */
+let start=0;try{start=Math.min(N-1,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){}
+const book=$('book');const stage=document.querySelector('.stage');
+const dims=()=>{const W=stage.clientWidth-20,H=window.innerHeight-document.querySelector('.bar').offsetHeight-document.querySelector('.ctrl').offsetHeight-34;const single=W<760;let w=Math.min(single?W:W/2,H*420/620,560);w=Math.max(240,Math.floor(w));return{w,h:Math.floor(w*620/420),single}};
+const D=dims();book.style.width=(D.single?D.w:D.w*2)+'px';book.style.height=D.h+'px';
+let pf=null;
+const sync=i=>{$('num').textContent=(i+1)+' / '+N;$('toc').value=String(i);$('prev').disabled=i<=0;$('next').disabled=i>=N-1;try{localStorage.setItem(KEY,String(i))}catch(e){}};
+if(window.St&&St.PageFlip){
+const touch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+document.body.classList.add('pf');
+pf=new St.PageFlip(book,{width:D.w,height:D.h,size:'fixed',showCover:true,usePortrait:true,autoSize:false,maxShadowOpacity:.35,mobileScrollSupport:false,disableFlipByClick:true,flippingTime:touch?550:700,startPage:start,useMouseEvents:!touch});
+if(touch){let sx=0,sy=0,on=false;
+book.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,select,input,textarea,a')){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?pf.flipNext():back()}},{passive:true});}
+pf.loadFromHTML(pages);pf.on('flip',e=>sync(e.data));sync(pf.getCurrentPageIndex());
+}else{book.style.width='min(560px,100%)';pages.forEach(p=>{p.style.aspectRatio='420/620';p.style.marginBottom='12px'});$('prev').hidden=$('next').hidden=true}
+const back=()=>{if(!pf)return;if(pf.getCurrentPageIndex()<=0)return;try{if(pf.getOrientation()==='portrait'){const r=pf.getRender().getRect();pf.flipController.flip({x:r.left+10,y:1})}else pf.flipPrev()}catch(e){pf.turnToPage(pf.getCurrentPageIndex()-1);sync(pf.getCurrentPageIndex())}};
+$('prev').addEventListener('click',back);
+$('next').addEventListener('click',()=>pf&&pf.flipNext());
+$('toc').addEventListener('change',()=>{const i=+$('toc').value;if(pf){pf.turnToPage(i);sync(i)}else pages[i].scrollIntoView()});
+document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.key==='ArrowRight'&&pf)pf.flipNext();if(e.key==='ArrowLeft')back()});
+const W0=window.innerWidth;let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(window.innerWidth-W0)>60)location.reload()},500)});
+}
+</script>
+</body>
+</html>

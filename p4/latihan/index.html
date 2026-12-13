@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Pertemuan 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm practice for SMK murid
+   IDEA put four photos in order from producer to top consumer
+   PICTURE 2x2 photo cards, tap order shows a numbered badge, result shows the chain with trophic labels
+   COLOUR white, mangrove green #1E4D3A, mud brown #7A5233, correct green, wrong amber
+   TYPE Plus Jakarta Sans 800 / 400
+   LAYOUT 640px column; start card, play, end review */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--sf:light-dark(#F5F3EE,#1B231F);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--line:light-dark(#DDD8CE,#2E3A33);--g:light-dark(#1E4D3A,#7DBB98);--gb:#1E4D3A;--b:light-dark(#7A5233,#D3A47C);--ok:light-dark(#2F7A4F,#7DCB9A);--no:light-dark(#A1561F,#E8A06C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0;color:var(--g);font-weight:800}
+.sub{color:var(--soft);margin:4px 0 18px;font-size:15px}
+.intro{background:var(--sf);border-radius:16px;padding:18px 20px}
+.intro ol{margin:8px 0 16px;padding-left:20px}
+.top{display:flex;justify-content:space-between;font-weight:700;color:var(--soft);font-size:14px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.q{font-weight:700;font-size:18px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{position:relative;border:2px solid var(--line);border-radius:14px;background:var(--sf);padding:8px 8px 10px;cursor:pointer;text-align:center;font:inherit;color:inherit}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;display:block;background:var(--line)}
+.card span{display:block;font-weight:700;margin-top:6px;font-size:15px}
+.card[aria-pressed=true]{border-color:var(--g)}
+.card .n{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;background:var(--gb);color:#fff;font-weight:800;display:none;align-items:center;justify-content:center;font-size:17px}
+.card[aria-pressed=true] .n{display:flex}
+.card.ok{border-color:var(--ok)}.card.no{border-color:var(--no)}
+.card:disabled{cursor:default}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:0;background:var(--gb);color:#fff;padding:10px 22px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--g);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #C8862A;outline-offset:2px}
+.fb{margin-top:14px;background:var(--sf);border-radius:12px;padding:12px 14px;font-size:15px;display:none}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--no)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;font-weight:700}
+.chain i{font-style:normal;color:var(--b)}
+.chain small{display:block;font-weight:600;color:var(--soft);font-size:12px}
+.chain .s{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px;text-align:center}
+.end{display:none}
+.big{font-size:56px;font-weight:800;color:var(--g);line-height:1;font-variant-numeric:tabular-nums}
+.rev{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.rev li{background:var(--sf);border-radius:10px;padding:10px 12px;font-size:15px}
+.rev .x{color:var(--no);font-weight:700}.rev .v{color:var(--ok);font-weight:700}
+.cr{margin-top:22px;font-size:13px;color:var(--soft)}.cr summary{cursor:pointer;font-weight:600}.cr ul{padding-left:18px;margin:6px 0}.cr a{color:var(--g)}
+@media(max-width:380px){.card span{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Susun rantai makanannya</h1>
+<p class="sub">Latihan Pertemuan 4 · 5 rantai makanan. Tidak dinilai, boleh diulang.</p>
+<div class="intro" id="intro">
+<b>Cara bermain</b>
+<ol><li>Lihat empat foto makhluk hidup.</li><li>Ketuk foto sesuai urutan rantai makanan: mulai dari <b>produsen</b> (trofik I) sampai <b>konsumen tertinggi</b> (trofik IV).</li><li>Tekan <b>Periksa</b>. Salah ketuk? Tekan <b>Ulangi urutan</b>.</li></ol>
+<button class="btn" id="go" type="button">Mulai</button>
+</div>
+<div id="play" hidden>
+<div class="top"><span id="cnt"></span><span id="sc">Benar 0</span></div>
+<p class="q">Ketuk dari produsen sampai konsumen tertinggi.</p>
+<div class="grid" id="grid" role="group" aria-label="Foto makhluk hidup"></div>
+<div class="acts"><button class="btn" id="chk" type="button" disabled>Periksa</button><button class="btn alt" id="rst" type="button">Ulangi urutan</button><button class="btn" id="nx" type="button" hidden>Berikutnya</button></div>
+<div class="fb" id="fb" aria-live="polite"></div>
+</div>
+<div class="end" id="end">
+<div class="big" id="fin"></div>
+<p id="finT" style="font-weight:600"></p>
+<ul class="rev" id="rev"></ul>
+<button class="btn" id="again" type="button">Ulangi dengan urutan baru</button>
+</div>
+<details class="cr"><summary>Sumber foto</summary><ul><li>Daun bakau: Forest and Kim Starr, CC BY 3.0 us, <a href="https://commons.wikimedia.org/wiki/File:Starr-130703-5577-Rhizophora_mangle-leaves-Kealia_Pond-Maui_(25219400655).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kepiting bakau: OpenCage, CC BY-SA 2.5, <a href="https://commons.wikimedia.org/wiki/File:Scylla_serrata_by_OpenCage.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ikan kakap: Dr. Raju Kasambe, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Mangrove_Red_Snapper_Lutjanus_argentimaculatus_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Burung bangau: Trikansh sharma, CC0, <a href="https://commons.wikimedia.org/wiki/File:Egret_catching_fishes.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Alga: Coughdrop12, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:More_Green_Spaghetti!.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Udang: self, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Penaeus_monodon.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ikan glodok: pengunggah Wikimedia Commons, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Periophthalmus_argentilineatus.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Burung raja udang: Pangalau, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Todiramphus_chloris_(Brunei)_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Siput bakau: Jan Delsing, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Terebralia_palustris_002.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Biawak: Carlos Delgado, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Varanus_salvator_-_01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ular air bakau: Kingshuk Mondal, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:A_Dog-faced_Water_Snake_on_the_edge_of_water.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Rumput: Forest &amp;amp; Kim Starr, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:Starr_040812-0041_Axonopus_compressus.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Belalang: Bernard DUPONT from FRANCE, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Malaysian_Locust_(Valanga_nigricornis)_(23220865943).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Katak sawah: LiCheng Shih, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Fejervarya_limnocharis_(43659333105).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ular: Christoph Moning, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Ptyas_korros_60531073.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li></ul></details>
+</div>
+<script>
+{
+const CH=[{"c": [["daunbakau", "Daun bakau"], ["kepiting", "Kepiting bakau"], ["kakap", "Ikan kakap"], ["bangau", "Burung bangau"]], "w": "Kepiting memakan daun bakau yang gugur, ikan kakap memangsa kepiting, lalu bangau memangsa ikan."}, {"c": [["alga", "Alga"], ["udang", "Udang"], ["glodok", "Ikan glodok"], ["rajaudang", "Burung raja udang"]], "w": "Alga adalah produsen. Raja udang menyambar ikan kecil seperti glodok, jadi ia berada di trofik IV."}, {"c": [["daunbakau", "Daun bakau"], ["siput", "Siput bakau"], ["kepiting", "Kepiting bakau"], ["biawak", "Biawak"]], "w": "Di rantai ini kepiting memakan siput, jadi kepiting berada di trofik III, bukan II. Satu hewan bisa menempati lebih dari satu tingkat trofik."}, {"c": [["alga", "Alga"], ["udang", "Udang"], ["glodok", "Ikan glodok"], ["ularair", "Ular air bakau"]], "w": "Ular air bakau memangsa ikan di perairan mangrove, sehingga berada di trofik IV."}, {"c": [["rumput", "Rumput"], ["belalang", "Belalang"], ["katak", "Katak sawah"], ["ularsawah", "Ular"]], "w": "Rantai makanan juga ada di kebun sekolah: rumput dimakan belalang, belalang dimakan katak, katak dimangsa ular."}];
+const TR=['Trofik I','Trofik II','Trofik III','Trofik IV'];
+const $=id=>document.getElementById(id);
+let order=[],r=0,ok=0,pick=[],cards=[],log=[],done=false;
+const shuffle=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+CH.forEach(c=>c.c.forEach(([k])=>{const im=new Image();im.src='img/'+k+'.jpg'}));
+const chainHTML=c=>'<div class="chain">'+c.map(([k,n],i)=>`<span class="s">${n}<small>${TR[i]}</small></span>`).join('<i>→</i>')+'</div>';
+const paint=()=>{cards.forEach((b,i)=>{const p=pick.indexOf(i);b.setAttribute('aria-pressed',String(p>=0));b.querySelector('.n').textContent=p>=0?String(p+1):''});$('chk').disabled=pick.length<4};
+const show=()=>{const c=CH[order[r]];done=false;pick=[];$('cnt').textContent='Rantai '+(r+1)+' dari '+CH.length;$('fb').style.display='none';$('nx').hidden=true;$('chk').hidden=false;$('rst').hidden=false;
+let mix=shuffle([0,1,2,3]);while(mix.every((v,i)=>v===i))mix=shuffle([0,1,2,3]);
+$('grid').innerHTML='';cards=mix.map(idx=>{const [k,n]=c.c[idx];const b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=idx;b.setAttribute('aria-pressed','false');b.innerHTML=`<span class="n" aria-hidden="true"></span><img src="img/${k}.jpg" alt="${n}"><span>${n}</span>`;b.addEventListener('click',()=>{if(done)return;const pos=cards.indexOf(b);const p=pick.indexOf(pos);if(p>=0)pick.splice(p,1);else if(pick.length<4)pick.push(pos);paint()});$('grid').append(b);return b});paint()};
+$('chk').addEventListener('click',()=>{if(pick.length<4||done)return;done=true;const c=CH[order[r]];const seq=pick.map(p=>+cards[p].dataset.i);const right=seq.every((v,i)=>v===i);if(right)ok++;log.push([c,right]);
+pick.forEach((p,i)=>{cards[p].classList.add(+cards[p].dataset.i===i?'ok':'no')});cards.forEach(b=>b.disabled=true);
+$('fb').innerHTML=(right?'<b class="ok">Tepat!</b> ':'<b class="no">Belum tepat.</b> Urutan yang benar:')+chainHTML(c.c)+c.w;$('fb').style.display='block';$('sc').textContent='Benar '+ok;$('chk').hidden=true;$('rst').hidden=true;$('nx').hidden=false;$('nx').focus()});
+$('rst').addEventListener('click',()=>{if(done)return;pick=[];paint()});
+$('nx').addEventListener('click',()=>{r++;if(r<CH.length){show();return}
+$('play').hidden=true;$('end').style.display='block';$('fin').textContent=ok+' / '+CH.length;
+$('finT').textContent=ok===CH.length?'Semua rantai tepat. Kamu siap mengerjakan kuis formatif.':ok>=3?'Hampir semua tepat. Lihat lagi rantai yang keliru di bawah.':'Baca ulang halaman 4–8 flipbook Pertemuan 4, lalu coba lagi.';
+$('rev').innerHTML='';log.forEach(([c,rt])=>{const li=document.createElement('li');li.innerHTML=`<span class="${rt?'v':'x'}">${rt?'✓':'✗'}</span> `+c.c.map(x=>x[1]).join(' → ');$('rev').append(li)})});
+const start=()=>{order=shuffle(CH.map((x,i)=>i));r=0;ok=0;log=[];$('intro').hidden=true;$('play').hidden=false;$('end').style.display='none';$('sc').textContent='Benar 0';show()};
+$('go').addEventListener('click',start);$('again').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

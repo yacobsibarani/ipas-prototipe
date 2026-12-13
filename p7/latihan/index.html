@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Pertemuan 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--sf:light-dark(#F5F3EE,#1B231F);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--line:light-dark(#DDD8CE,#2E3A33);--g:light-dark(#1E4D3A,#7DBB98);--gb:#1E4D3A;--b:light-dark(#7A5233,#D3A47C);--ok:light-dark(#2F7A4F,#7DCB9A);--no:light-dark(#A1561F,#E8A06C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0;color:var(--g);font-weight:800}
+.sub{color:var(--soft);margin:4px 0 18px;font-size:15px}
+.intro{background:var(--sf);border-radius:16px;padding:18px 20px}.intro ol{margin:8px 0 16px;padding-left:20px}
+.top{display:flex;justify-content:space-between;font-weight:700;color:var(--soft);font-size:14px;margin-bottom:10px}
+.btn{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:0;background:var(--gb);color:#fff;padding:10px 22px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--g);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #C8862A;outline-offset:2px}
+.end{display:none}.big{font-size:56px;font-weight:800;color:var(--g);line-height:1}
+.rev{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}.rev li{background:var(--sf);border-radius:10px;padding:10px 12px;font-size:15px}
+.rev li b.ok{color:var(--ok)}.rev li b.no{color:var(--no)}
+.cr{margin-top:22px;font-size:13px;color:var(--soft)}.cr summary{cursor:pointer;font-weight:600}.cr ul{padding-left:18px;margin:6px 0}.cr a{color:var(--g)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.map{background:var(--sf);border-radius:14px;padding:8px;margin-bottom:12px}
+.map svg{width:100%;height:auto;display:block}
+.card{background:var(--sf);border-radius:16px;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#ddd}
+.card .q{padding:12px 14px;font-weight:700;font-size:17px}
+.doors{display:grid;gap:8px;margin-top:12px}
+.door{font:inherit;font-weight:700;text-align:left;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:10px 14px;display:flex;gap:12px;align-items:center}
+.door i{font-style:normal;flex:none;width:30px;height:30px;border-radius:8px;background:var(--gb);color:#fff;display:grid;place-items:center;font-weight:800}
+.door.no{border-color:var(--no);opacity:.6}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:15px;display:none}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.fb.no{background:color-mix(in srgb,var(--no) 14%,var(--bg))}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--no)}
+#game{display:none}
+.node{transition:fill .3s}
+#walker{transition:transform .5s ease}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Labirin tanya jawab</h1>
+<p class="sub">Latihan Pertemuan 7 · 9 gerbang menuju pintu keluar. Tidak dinilai, boleh diulang.</p>
+<div class="intro" id="intro">
+<b>Cara bermain</b>
+<ol><li>Di setiap gerbang ada satu pertanyaan bergambar dan tiga pintu.</li><li>Pintu dengan jawaban benar membuka jalan ke gerbang berikutnya.</li><li>Pintu yang salah berujung <b>jalan buntu</b>. Baca petunjuknya, lalu pilih pintu lain.</li><li>Keluar dari labirin dengan jalan buntu sesedikit mungkin.</li></ol>
+<button class="btn" id="go" type="button">Masuk labirin</button>
+</div>
+<div id="game">
+<div class="top"><span id="cnt">Gerbang 1 dari 9</span><span id="dead">Jalan buntu 0</span></div>
+<div class="map"><svg viewBox="0 0 350 180" role="img" aria-label="Peta labirin dengan posisi kamu" id="map"></svg></div>
+<div class="card"><img id="im" alt=""><div class="q" id="q"></div></div>
+<div class="doors" id="doors"></div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<div style="margin-top:12px"><button class="btn" id="nx" type="button" hidden>Lanjut ke gerbang berikutnya</button></div>
+</div>
+<div class="end" id="end">
+<p style="margin:0;color:var(--soft);font-weight:700">Kamu keluar dari labirin</p>
+<div class="big" id="fin">0</div>
+<p style="margin:2px 0 0;color:var(--soft);font-weight:700">jalan buntu</p>
+<p id="msg"></p>
+<ul class="rev" id="rev"></ul>
+<button class="btn" id="again" type="button">Main lagi</button>
+</div>
+<details class="cr"><summary>Sumber foto</summary><ul><li>Botol minum pakai ulang: Worlds Direction, CC0, <a href="https://commons.wikimedia.org/wiki/File:Multiple_reusable_water_bottles.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Toples kaca bekas: State Government Photographer, CC0, <a href="https://commons.wikimedia.org/wiki/File:Four_glass_jars_on_a_ledge(GN11970).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Botol plastik untuk didaur ulang: Radulf del Maresme, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Plastic_bottles_for_recycling.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Tumpukan kompos: Ksd5, CC0, <a href="https://commons.wikimedia.org/wiki/File:Compost_pile.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kotak pengumpul baterai bekas: Ensahequ, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Raccoglitore_pile_usate_presso_Centro_commerciale_Le_Colline,_Reggio_Emilia.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Tempat sampah terpilah: Bushasha, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Waste_sorting_bins.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>TPA Bantargebang: motion2motion (dimas danardana), CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:A_mountain_of_rubbish_at_Bantar_Gebang.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Penanaman mangrove di Indonesia: Tim LindungiHutan, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Penanaman_Mangrove_oleh_LindungiHutan_untuk_menghijaukan_Indonesia.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Gelas plastik sekali pakai: Goldenwabbit, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Plastic_cup.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li></ul></details>
+</div>
+<script>
+{
+const Q=[{"k": "tumbler", "q": "Membawa botol minum sendiri ke sekolah termasuk upaya ...", "o": ["Reduce", "Recycle", "Kompos"], "a": 0, "w": "Membawa botol sendiri mengurangi sampah sejak awal.", "cap": "Botol minum pakai ulang"}, {"k": "toples", "q": "Toples kaca bekas dipakai lagi untuk wadah alat tulis. Ini contoh ...", "o": ["Reuse", "Reduce", "Recycle"], "a": 0, "w": "Barang yang masih layak dipakai kembali tanpa diolah.", "cap": "Toples kaca bekas"}, {"k": "daurulang", "q": "Botol plastik dikumpulkan lalu dilebur menjadi bahan baru. Ini contoh ...", "o": ["Recycle", "Reuse", "Reduce"], "a": 0, "w": "Mengolah sampah menjadi barang baru disebut daur ulang.", "cap": "Botol plastik untuk didaur ulang"}, {"k": "kompos", "q": "Sisa daun dan sayur ditumpuk agar terurai. Hasilnya dapat menjadi ...", "o": ["Kompos", "Sampah B3", "Mikroplastik"], "a": 0, "w": "Sampah organik terurai menjadi kompos yang menyuburkan tanah.", "cap": "Tumpukan kompos"}, {"k": "b3", "q": "Kotak kuning ini khusus untuk baterai bekas. Baterai termasuk sampah ...", "o": ["B3", "Organik", "Anorganik biasa"], "a": 0, "w": "Baterai mengandung bahan berbahaya dan beracun, jadi dipisahkan.", "cap": "Kotak pengumpul baterai bekas"}, {"k": "pilah", "q": "Mengapa sampah perlu dipilah sejak di sumbernya?", "o": ["Agar mudah diolah dan tidak menumpuk di TPA", "Agar tempat sampah cepat penuh", "Agar sampah lebih mudah dibakar"], "a": 0, "w": "Sampah yang bercampur sulit didaur ulang dan akhirnya menumpuk.", "cap": "Tempat sampah terpilah"}, {"k": "tpa", "q": "Dalam pengelolaan sampah, membuang sampah ke TPA adalah ...", "o": ["Pilihan terakhir", "Langkah paling utama", "Sama baiknya dengan reduce"], "a": 0, "w": "Urutannya: reduce, reuse, recycle, pengolahan, lalu TPA sebagai pilihan terakhir.", "cap": "TPA Bantargebang"}, {"k": "tanam", "q": "Agar bibit mangrove yang ditanam bertahan hidup, yang paling penting adalah ...", "o": ["Ditanam di zona pasang surut yang sesuai dan sumber kerusakan dihentikan", "Ditanam sebanyak-banyaknya di mana saja", "Ditanam di tanah kering agar tidak terendam"], "a": 0, "w": "Jenis dan tempat harus sesuai, bibit dirawat, dan penyebab kerusakan dihentikan.", "cap": "Penanaman mangrove di Indonesia"}, {"k": "gelas", "q": "Kantin menghasilkan banyak gelas plastik. Langkah pertama merancang aksi adalah ...", "o": ["Menemukan masalah dan mencatat datanya", "Langsung mengukur hasil aksi", "Membuat jadwal piket"], "a": 0, "w": "Aksi dimulai dari masalah nyata, lalu penyebab, aksi, jadwal, dan ukuran hasil.", "cap": "Gelas plastik sekali pakai"}];
+const N=[[30, 150], [90, 150], [90, 95], [30, 95], [30, 40], [110, 40], [170, 40], [170, 110], [240, 110], [240, 40], [320, 40]];
+const $=id=>document.getElementById(id);
+let i=0,dead=0,miss=[],tried={};
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+const drawMap=()=>{const path=N.map((p,k)=>(k?'L':'M')+p[0]+' '+p[1]).join(' ');
+let s='<rect x="2" y="2" width="346" height="176" rx="12" fill="none" stroke="#C9BCA6" stroke-width="2"/>';
+s+='<g stroke="#D8D0C0" stroke-width="3" stroke-linecap="round"><path d="M60 125 H120 M60 70 V20 M140 70 H200 M200 140 V80 M270 80 V140 M290 70 H340 M120 175 V125 M270 20 H300"/></g>';
+s+='<path d="'+path+'" fill="none" stroke="#E2DACB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>';
+s+='<path id="done" d="" fill="none" stroke="#7DBB98" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>';
+s+='<g font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="800" text-anchor="middle">';
+N.slice(1,10).forEach((p,k)=>{s+='<circle class="node" id="n'+k+'" cx="'+p[0]+'" cy="'+p[1]+'" r="10" fill="#C9BCA6"/><text x="'+p[0]+'" y="'+(p[1]+3.5)+'" fill="#fff">'+(k+1)+'</text>'});
+s+='<text x="'+N[0][0]+'" y="'+(N[0][1]+22)+'" fill="#7A5233">MASUK</text><text x="'+N[10][0]+'" y="'+(N[10][1]-16)+'" fill="#1E4D3A">KELUAR</text></g>';
+s+='<g id="walker"><circle r="7" fill="#C8862A" stroke="#fff" stroke-width="2"/></g>';$('map').innerHTML=s};
+const moveTo=k=>{const p=N[k];$('walker').setAttribute('transform','translate('+p[0]+' '+p[1]+')');$('done').setAttribute('d',N.slice(0,k+1).map((p,j)=>(j?'L':'M')+p[0]+' '+p[1]).join(' '));for(let j=0;j<9;j++){const n=$('n'+j);if(n)n.setAttribute('fill',j<k?'#2F7A4F':j===k-1?'#2F7A4F':'#C9BCA6')}};
+const show=()=>{const c=Q[i];$('im').src='img/'+c.k+'.jpg';$('im').alt=c.cap;$('q').textContent=c.q;$('cnt').textContent='Gerbang '+(i+1)+' dari '+Q.length;$('fb').style.display='none';$('nx').hidden=true;
+const L=['A','B','C'];$('doors').innerHTML=shuf(c.o.map((t,j)=>({t,j}))).map((d,k)=>'<button class="door" type="button" data-j="'+d.j+'"><i>'+L[k]+'</i><span>'+d.t+'</span></button>').join('');$('n'+i).setAttribute('fill','#C8862A')};
+$('doors').addEventListener('click',e=>{const b=e.target.closest('.door');if(!b||b.disabled)return;const c=Q[i];
+if(+b.dataset.j===c.a){$('doors').querySelectorAll('.door').forEach(x=>x.disabled=true);$('fb').className='fb ok';$('fb').innerHTML='<b class="ok">Pintu terbuka.</b> '+c.w;$('fb').style.display='block';moveTo(i+1);$('nx').hidden=false;$('nx').textContent=i===Q.length-1?'Keluar dari labirin':'Lanjut ke gerbang berikutnya';$('nx').focus()}
+else{dead++;if(!miss.includes(i))miss.push(i);b.disabled=true;b.classList.add('no');$('dead').textContent='Jalan buntu '+dead;$('fb').className='fb no';$('fb').innerHTML='<b class="no">Jalan buntu.</b> '+(c.k==='tpa'?'Ingat urutan pengelolaan sampah.':'Baca lagi pertanyaannya dan perhatikan fotonya.')+' Pilih pintu lain.';$('fb').style.display='block'}});
+$('nx').addEventListener('click',()=>{i++;if(i<Q.length)show();else{$('game').style.display='none';$('end').style.display='block';$('fin').textContent=dead;
+$('msg').textContent=dead===0?'Luar biasa, tanpa satu pun jalan buntu.':dead<=3?'Bagus. Perhatikan lagi gerbang yang sempat membuatmu buntu.':'Buka lagi flipbook halaman 5–10, lalu coba sekali lagi.';
+$('rev').innerHTML=Q.map((c,k)=>'<li><b class="'+(miss.includes(k)?'no':'ok')+'">'+(miss.includes(k)?'✗':'✓')+'</b> '+c.q+' <b>'+c.o[c.a]+'</b></li>').join('')}});
+const start=()=>{i=0;dead=0;miss=[];$('intro').style.display='none';$('end').style.display='none';$('game').style.display='block';$('dead').textContent='Jalan buntu 0';drawMap();moveTo(0);show()};
+$('go').addEventListener('click',start);$('again').addEventListener('click',start);
+
+}
+</script>
+</body>
+</html>

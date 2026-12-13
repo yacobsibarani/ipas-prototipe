@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Pertemuan 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE quick practice drill for SMK murid: brisk, calm, adult
+   IDEA a field sorting tray: one specimen card at a time, three labelled trays to drop it into
+   PICTURE the current card, large, with the three tray buttons under it and a running tally
+   COLOUR white, mangrove green #1E4D3A, mud brown #7A5233, correct green, wrong amber
+   TYPE Plus Jakarta Sans 800 / 400
+   LAYOUT title row with score, card centred in a 560px column, three buttons in a row (stacked under 420px), feedback line, end screen with review list */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--sf:light-dark(#F5F3EE,#1B231F);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--line:light-dark(#DDD8CE,#2E3A33);--g:light-dark(#1E4D3A,#7DBB98);--gb:#1E4D3A;--b:light-dark(#7A5233,#D3A47C);--ok:light-dark(#2F7A4F,#7DCB9A);--no:light-dark(#A1561F,#E8A06C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.w{max-width:600px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0;color:var(--g);font-weight:800}
+.sub{color:var(--soft);margin:4px 0 18px;font-size:15px}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:var(--soft);font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.track{height:6px;background:var(--sf);border-radius:9px;overflow:hidden;margin-bottom:16px}.track i{display:block;height:100%;background:var(--gb);width:0;transition:width .3s}
+.card{background:var(--sf);border-radius:16px;padding:16px 16px 20px;text-align:center;min-height:150px;display:grid;place-items:center;border:2px solid transparent}
+.card .q{font-size:clamp(19px,3.4vw,23px);font-weight:700;line-height:1.35}
+.card .h{font-size:14px;color:var(--soft);margin-top:6px}
+.card.ok{border-color:var(--ok)}.card.no{border-color:var(--no)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.bins button,.btn{font:inherit;font-weight:700;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--g);cursor:pointer;font-size:16px}
+.bins button:hover:not(:disabled){border-color:var(--g)}
+.bins button:disabled{opacity:.5;cursor:default}
+.btn{background:var(--gb);color:#fff;border:0;padding:10px 22px}
+button:focus-visible{outline:3px solid #C8862A;outline-offset:2px}
+.fb{min-height:52px;margin:14px 0 10px;font-size:15px}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--no)}
+.end{display:none}
+.big{font-size:56px;font-weight:800;color:var(--g);line-height:1;font-variant-numeric:tabular-nums}
+.rev{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.rev li{background:var(--sf);border-radius:10px;padding:10px 12px;font-size:15px}
+.rev li span{font-weight:700}
+.rev .x{color:var(--no)}.rev .v{color:var(--ok)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:420px){.bins{grid-template-columns:minmax(0,1fr)}}
+.ph{display:grid;gap:8px;margin:0 auto 12px;width:100%;max-width:560px}
+.ph.one{max-width:320px}
+.ph figure{margin:0}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.ph figcaption{font-size:13px;color:var(--soft);margin-top:4px;font-weight:600}
+.card>div{width:100%}
+.cr{margin-top:14px;font-size:13px;color:var(--soft)}.cr summary{cursor:pointer;font-weight:600}.cr ul{padding-left:18px;margin:6px 0}.cr a{color:var(--g)}
+@media(max-width:420px){.ph img{aspect-ratio:3/2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Gen, jenis, atau ekosistem?</h1>
+<p class="sub">Latihan Pertemuan 1 · Pilih tingkat keanekaragaman hayati untuk setiap pasangan. Tidak dinilai, boleh diulang.</p>
+<div id="play">
+<div class="top"><span id="cnt">1 / 12</span><span id="sc">Benar 0</span></div>
+<div class="track"><i id="bar"></i></div>
+<div class="card" id="card"><div><div class="ph" id="ph"></div><div class="q" id="q"></div><div class="h">Pilih salah satu tingkat di bawah</div></div></div>
+<div class="bins" role="group" aria-label="Pilih tingkat">
+<button type="button" data-l="gen">Gen</button><button type="button" data-l="jenis">Jenis</button><button type="button" data-l="ekosistem">Ekosistem</button>
+</div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<button class="btn" id="nx" type="button" hidden>Berikutnya</button>
+</div>
+<div class="end" id="end">
+<div class="big" id="fin"></div>
+<p id="finT" style="font-weight:600"></p>
+<ul class="rev" id="rev"></ul>
+<button class="btn" id="again" type="button">Ulangi dengan urutan baru</button>
+</div>
+<p class="note">Kunci cepat: satu jenis tetapi berbeda sifat berarti tingkat gen. Berbeda jenis berarti tingkat jenis. Berbeda tempat hidup beserta penghuninya berarti tingkat ekosistem.</p>
+<details class="cr"><summary>Sumber foto</summary><ul><li>Api-api: Colin Trainor, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Mature_mangrove_tree_(Avicennia_marina)_at_edge_of_Lake_Be_Malae.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Mangga harum manis: W.A. Djatmiko (Wie146), CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Mangga_arumanis_071215-2670_jbrti.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ayam kampung: Zamwan, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Ayam_kampung_jantan.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ayam kate (serama): Amani Hasan, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:In_Fond_Memory_-_Kokoq.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Bakau: Forest and Kim Starr, CC BY 3.0 us, <a href="https://commons.wikimedia.org/wiki/File:Starr-100120-1471-Rhizophora_mangle-prop_roots-Laie_Kihei-Maui_(24639792209).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Ikan glodok: Heinonlein, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Periophthalmus_argentilineatus_02.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Mangga golek: Alocasia34, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Mangga_Golek.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Harimau sumatra: Monika Betley, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Panthera_tigris_sumatran_subspecies.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Hutan kota: Tdorante10, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Forest_Park_td_(2019-07-31)_325_-_Victory_Field.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kebun sayur: Azimronnie, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Traditional_floating_vegetable_garden_34.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kelapa: Anoopan at Malayalam Wikipedia, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:Coconut_Tree.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kelapa gading: Yercaud-elango, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Cocos_nucifera_yellow-1-jaffna-Sri_Lanka.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kelapa hijau: Kaviya Sakthivel, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Fresh_green_coconuts_on_the_tree.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kepiting bakau: tidak diketahui, CC BY-SA 2.5, <a href="https://commons.wikimedia.org/wiki/File:Scylla_serrata_by_OpenCage.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kolam ikan: Kieronoldham, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Fish_pond_with_filter_Bury_England_8_May_2023.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kucing rumah: درفش کاویانی, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Cat_Iran.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Padang lamun: Ria Tan, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Enhalus_acoroides01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Hutan mangrove: Jakub Hałun, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Mangrove_forest_on_Koabe_Island_in_Komodo_National_Park,_Indonesia,_20250826_1354_3568.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Mawar merah: Rameshng at Malayalam Wikipedia, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:Rose_flower_at_the_Lalbaghgarden_Bangalore.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Mawar putih: Petro Stelte, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:White-Rose-Sitia-Crete-Greece-3.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Pantai berpasir: Maksym Kozlenko, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:2020-12-18_Sandy_Beach,_NSW_18.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Pinang: This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Areca_Palm_Seeds_Forming_Coorg_Feb24_A7C_09499.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Terumbu karang: Rizalubun, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Pulau_Piaynemo,_Raja_Ampat.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li></ul></details>
+</div>
+<script>
+{
+const ITEMS=[["Mangga harum manis dan mangga golek", "gen", "Satu jenis (Mangifera indica), berbeda varietas.", [["arumanis", "Mangga harum manis"], ["golek", "Mangga golek"]]],
+["Kelapa gading dan kelapa hijau", "gen", "Satu jenis kelapa (Cocos nucifera), berbeda warna buah.", [["kelapa_gading", "Kelapa gading"], ["kelapa_hijau", "Kelapa hijau"]]],
+["Mawar merah dan mawar putih", "gen", "Satu jenis mawar; warna bunga berbeda karena perbedaan gen.", [["mawar_merah", "Mawar merah"], ["mawar_putih", "Mawar putih"]]],
+["Ayam kampung dan ayam kate", "gen", "Satu jenis ayam, berbeda ukuran dan bentuk.", [["ayam_kampung", "Ayam kampung"], ["ayam_kate", "Ayam kate (serama)"]]],
+["Bakau (Rhizophora) dan api-api (Avicennia)", "jenis", "Dua jenis tumbuhan mangrove yang berbeda.", [["bakau", "Bakau"], ["apiapi", "Api-api"]]],
+["Kepiting bakau dan ikan glodok", "jenis", "Dua hewan berbeda jenis, walaupun hidup di tempat yang sama.", [["kepiting", "Kepiting bakau"], ["glodok", "Ikan glodok"]]],
+["Kelapa dan pinang", "jenis", "Mirip bentuknya, tetapi jenis yang berbeda.", [["kelapa", "Kelapa"], ["pinang", "Pinang"]]],
+["Kucing rumah dan harimau", "jenis", "Bentuk mirip tidak berarti satu jenis.", [["kucing", "Kucing rumah"], ["harimau", "Harimau sumatra"]]],
+["Hutan mangrove dan padang lamun", "ekosistem", "Berbeda tanah, kadar garam, dan penghuninya.", [["mangrove", "Hutan mangrove"], ["lamun", "Padang lamun"]]],
+["Padang lamun dan terumbu karang", "ekosistem", "Perairan dangkal berpasir berbeda dengan laut jernih berkarang.", [["lamun", "Padang lamun"], ["terumbu", "Terumbu karang"]]],
+["Kolam ikan dan kebun sayur", "ekosistem", "Berbeda komponen tak hidup (air dan tanah) dan penghuninya.", [["kolam", "Kolam ikan"], ["kebun", "Kebun sayur"]]],
+["Hutan kota dan pantai berpasir", "ekosistem", "Kondisi lingkungan dan penghuninya berbeda.", [["hutan_kota", "Hutan kota"], ["pantai", "Pantai berpasir"]]]];
+const $=id=>document.getElementById(id);
+const bins=[...document.querySelectorAll('.bins button')];
+let order=[],i=0,ok=0,log=[];
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const show=()=>{const it=ITEMS[order[i]];$('q').textContent=it[0];const ph=$('ph');ph.innerHTML='';ph.style.gridTemplateColumns='repeat('+it[3].length+',minmax(0,1fr))';ph.className='ph'+(it[3].length===1?' one':'');it[3].forEach(([f,c])=>{const fg=document.createElement('figure');const im=document.createElement('img');im.src='img/'+f+'.jpg';im.alt=c;im.loading='eager';fg.append(im);if(it[3].length>1){const fc=document.createElement('figcaption');fc.textContent=c;fg.append(fc)}ph.append(fg)});$('cnt').textContent=(i+1)+' / '+ITEMS.length;$('sc').textContent='Benar '+ok;$('bar').style.width=(i/ITEMS.length*100)+'%';$('card').className='card';$('fb').textContent='';$('nx').hidden=true;bins.forEach(b=>b.disabled=false);bins[0].focus({preventScroll:true})};
+const start=()=>{order=shuffle([...ITEMS.keys()]);i=0;ok=0;log=[];$('play').style.display='';$('end').style.display='none';show()};
+bins.forEach(b=>b.addEventListener('click',()=>{const it=ITEMS[order[i]];const r=b.dataset.l===it[1];if(r)ok++;log.push([it,b.dataset.l,r]);$('card').className='card '+(r?'ok':'no');$('fb').innerHTML='';const s=document.createElement('b');s.className=r?'ok':'no';s.textContent=r?'Tepat. ':'Belum tepat, jawabannya '+it[1]+'. ';$('fb').append(s,document.createTextNode(it[2]));$('sc').textContent='Benar '+ok;bins.forEach(x=>x.disabled=true);$('nx').hidden=false;$('nx').textContent=i===ITEMS.length-1?'Lihat hasil':'Berikutnya';$('nx').focus({preventScroll:true})}));
+$('nx').addEventListener('click',()=>{i++;if(i<ITEMS.length){show();return}
+$('play').style.display='none';$('end').style.display='block';$('fin').textContent=ok+' / '+ITEMS.length;
+$('finT').textContent=ok===ITEMS.length?'Semua tepat. Kamu siap mengerjakan kuis formatif.':ok>=9?'Hampir semua tepat. Periksa yang keliru di bawah.':'Baca ulang halaman 5–9 flipbook, lalu coba lagi.';
+$('rev').innerHTML='';log.forEach(([it,p,r])=>{const li=document.createElement('li');const s=document.createElement('span');s.className=r?'v':'x';s.textContent=(r?'✓ ':'✗ ')+it[0];li.append(s,document.createTextNode(' — '+it[1]+(r?'':' (kamu memilih '+p+')')));$('rev').append(li)})});
+$('again').addEventListener('click',start);
+document.addEventListener('keydown',e=>{if($('play').style.display==='none')return;const k={'1':0,'2':1,'3':2}[e.key];if(k!==undefined&&!bins[k].disabled)bins[k].click();if(e.key==='Enter'&&!$('nx').hidden&&document.activeElement!==$('nx'))$('nx').click()});
+start();
+}
+</script>
+</body>
+</html>

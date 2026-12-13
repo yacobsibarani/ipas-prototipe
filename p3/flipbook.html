@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipbook Pertemuan 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 15–16-year-old SMK murid: calm, adult, clear
+   IDEA a printed field booklet about Batam's coast, bound like a real book with turning pages
+   PICTURE the open book itself; inside, flat line-and-fill diagrams (rings, coast section, table), no cartoons
+   COLOUR paper #FBF8F2, mangrove green #1E4D3A, mud brown #7A5233, one mango accent #C8862A
+   TYPE Plus Jakarta Sans 800 for titles, 400/500 for text
+   LAYOUT slim toolbar on top, book centred and as large as the screen allows, page controls under it; single page on phones */
+:root{color-scheme:light dark;--bg:light-dark(#E9E4DA,#151B17);--bar:light-dark(#ffffff,#1D2621);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--g:#1E4D3A;--b:#7A5233;--m:#C8862A;--paper:#FBF8F2;--pink:#1B241F;--line:#E2DACB}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body.pf{height:100dvh;overflow:hidden;overscroll-behavior:none}
+body.pf #book{touch-action:pan-y}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:var(--bar);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar b{font-weight:800;color:light-dark(var(--g),#8FC6A8)}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t span{color:var(--soft);font-size:14px}
+.bar select{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bar);color:var(--ink);max-width:46vw}
+.stage{flex:1;display:grid;place-items:center;padding:14px 10px 6px;min-height:0;overflow:hidden}
+#book{margin:0 auto}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 14px 14px}
+.ctrl button{min-width:48px;min-height:44px;border-radius:999px;border:0;background:var(--g);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl button:focus-visible,.bar select:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.ctrl .n{font-weight:600;color:var(--soft);min-width:9ch;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar .t span{display:none}}
+.ctrl button{white-space:nowrap}
+@media(max-width:430px){.ctrl{gap:8px;padding:8px 10px 12px}.ctrl button{padding:0 14px;font-size:15px}.ctrl .n{min-width:6ch}}
+</style>
+<header class="bar">
+<div class="t"><b>IPAS · Pertemuan 3</b> <span>Komponen Ekosistem dan Interaksinya</span></div>
+<label for="toc" style="position:absolute;left:-9999px">Pilih halaman</label>
+<select id="toc" aria-label="Daftar isi"></select>
+</header>
+<div class="stage"><div id="book">
+
+<style>
+.page{background:var(--paper);color:var(--pink);overflow:hidden;container-type:size}
+.pc{height:100%;display:flex;flex-direction:column;padding:6.5cqw 7cqw 5cqw;font-size:3.45cqw;line-height:1.5;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+.hd{display:flex;justify-content:space-between;font-size:2.7cqw;color:#7C857F;border-bottom:1px solid var(--line);padding-bottom:1.6cqw;margin-bottom:4cqw;font-weight:500}
+.ft{margin-top:auto;padding-top:2cqw;font-size:2.7cqw;color:#7C857F;text-align:right}
+.page h2{font-size:6.6cqw;line-height:1.12;margin:0 0 3cqw;color:var(--g);font-weight:800;letter-spacing:-.01em}
+.page h3{font-size:4cqw;margin:3cqw 0 1.5cqw;color:var(--b);font-weight:700}
+.page p{margin:0 0 2.6cqw}
+.page em{font-style:normal;font-weight:700;color:var(--g)}
+.warn{border-left:1.2cqw solid var(--m);background:#F6EBDA;padding:2.6cqw 3.4cqw;border-radius:0 2cqw 2cqw 0;margin:2.4cqw 0}
+.warn strong{display:block;color:var(--b);font-size:3.2cqw;margin-bottom:.6cqw}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:2cqw;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:2.4cqw;padding:2.6cqw 4.4cqw;font-size:3.4cqw;border:0;cursor:pointer;min-height:44px}
+.pg-btn.alt{background:#EFE7D9;color:var(--b)}
+.pg-btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.fig{margin:2cqw 0 3cqw}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:2.8cqw;color:#6C756F;margin-top:1.4cqw}
+.meta{display:flex;gap:3cqw;flex-wrap:wrap;font-size:3cqw;color:var(--b);font-weight:600;margin-bottom:3cqw}
+.meta span{background:#EFE7D9;border-radius:99px;padding:1cqw 3cqw}
+</style>
+
+<style>
+.ck{display:grid;gap:2.4cqw;margin:2cqw 0}
+.ck .it{background:#F1EADF;border-radius:2.4cqw;padding:2.6cqw 3cqw}
+.ck .q{font-weight:600;margin-bottom:1.6cqw}
+.ck .op{display:flex;gap:1.6cqw;flex-wrap:wrap}
+.ck button{border:1.5px solid #CDBFA8;background:#fff;color:#3A443E;border-radius:99px;padding:1.4cqw 3.4cqw;font-size:3.1cqw;font-weight:600;cursor:pointer;min-height:36px}
+.ck button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ck .fb{font-size:3cqw;margin-top:1.4cqw;font-weight:600;display:none}
+.ck .it.ok .fb{display:block;color:#2F6B4F}
+.ck .it.no .fb{display:block;color:#9A4E1C}
+.key{background:#EAF1EC;border-radius:2.4cqw;padding:2.8cqw 3.4cqw;margin-bottom:3cqw}
+.key b{color:var(--g)}
+</style>
+<!-- 1 Sampul -->
+<section class="page" data-density="hard" data-title="Sampul">
+<div class="pc" style="padding:0;background:var(--g);color:#fff">
+<div style="padding:7cqw 6cqw 0">
+<svg viewBox="0 0 600 260" role="img" aria-label="Akar napas bakau di lumpur, kepiting di lumpur, dan burung bangau berdiri di air">
+<rect width="600" height="260" rx="14" fill="#E7F0F2"/>
+<rect y="170" width="600" height="90" fill="#8FBDB8"/>
+<path d="M0 205 Q150 190 300 205 T600 205 V260 H0Z" fill="#9C7D5C"/>
+<g fill="#2F6B4F"><ellipse cx="120" cy="70" rx="80" ry="38"/><ellipse cx="225" cy="60" rx="70" ry="34"/><ellipse cx="60" cy="95" rx="50" ry="26"/></g>
+<g stroke="#5B3A22" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M120 100 V170 M120 120 Q90 150 80 205 M120 120 Q150 150 160 205 M120 140 Q105 170 100 205 M120 140 Q138 170 142 205"/>
+<path d="M225 90 V165 M225 110 Q200 150 192 205 M225 110 Q255 150 262 205 M225 130 Q212 170 210 205"/>
+</g>
+<g stroke="#5B3A22" stroke-width="3" stroke-linecap="round"><path d="M300 205 V186 M316 207 V190 M332 205 V184 M350 206 V191 M366 205 V187"/></g>
+<g fill="#B4472E"><ellipse cx="420" cy="214" rx="17" ry="10"/><path d="M403 210 l-10 -9 M403 214 l-12 -2 M437 210 l10 -9 M437 214 l12 -2" stroke="#B4472E" stroke-width="3"/><circle cx="412" cy="204" r="2.5" fill="#1B241F"/><circle cx="428" cy="204" r="2.5" fill="#1B241F"/></g>
+<g stroke="#3A443E" stroke-width="3" fill="none" stroke-linecap="round"><path d="M520 182 L516 120 M528 182 L524 120"/></g>
+<path d="M500 120 Q505 92 530 92 Q552 94 548 118 Q540 128 520 126Z" fill="#fff" stroke="#3A443E" stroke-width="2"/>
+<path d="M540 98 Q548 70 560 62 Q566 58 570 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<path d="M568 63 L592 70" stroke="#C8862A" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+<div style="padding:6cqw 8cqw;display:flex;flex-direction:column;flex:1">
+<div style="font-size:3.2cqw;letter-spacing:.02em;color:#BFDCCB;font-weight:600">IPAS · Makhluk Hidup dan Lingkungannya</div>
+<h1 style="font-size:10cqw;line-height:1.04;margin:2.5cqw 0 3cqw;font-weight:800;letter-spacing:-.02em">Siapa Bergantung pada Siapa?</h1>
+<div style="font-size:4cqw;color:#E9DCC6;font-weight:600">Pertemuan 3 · Komponen Ekosistem dan Interaksinya</div>
+<div style="margin-top:auto;font-size:3cqw;color:#BFDCCB">Kelas X SMK · SMK Negeri 8 Batam</div>
+</div>
+</div>
+</section>
+
+<!-- 2 Tujuan -->
+<section class="page" data-title="Tujuan dan peta konsep"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Tujuan</span></div>
+<h2>Tujuan dan peta konsep</h2>
+<div class="meta"><span>Waktu baca ±25 menit</span><span>14 halaman</span></div>
+<p>Setelah membaca flipbook ini, kamu dapat:</p>
+<ol style="margin:0 0 3cqw;padding-left:5cqw">
+<li>membedakan komponen <em>biotik</em> dan <em>abiotik</em>,</li>
+<li>menjelaskan <em>hubungan</em> keduanya, dan</li>
+<li>mengidentifikasi <em>bentuk interaksi</em> antarmakhluk hidup.</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 360 210" role="img" aria-label="Peta konsep: ekosistem terdiri atas komponen biotik dan abiotik yang saling berinteraksi">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="110" y="4" width="140" height="38" rx="10" fill="#1E4D3A"/><text x="180" y="28" fill="#fff" font-size="14" font-weight="700">Ekosistem</text>
+<path d="M180 42 V58 M80 58 H280 M80 58 V72 M280 58 V72" stroke="#7A5233" stroke-width="2" fill="none"/>
+<rect x="14" y="72" width="132" height="34" rx="9" fill="#EFE7D9"/><text x="80" y="94" font-size="13" font-weight="700" fill="#7A5233">Biotik (hidup)</text>
+<rect x="214" y="72" width="132" height="34" rx="9" fill="#EFE7D9"/><text x="280" y="94" font-size="13" font-weight="700" fill="#7A5233">Abiotik (tak hidup)</text>
+<g font-size="11" fill="#3A443E"><text x="80" y="124">produsen, konsumen,</text><text x="80" y="139">pengurai</text><text x="280" y="124">cahaya, air, suhu, tanah,</text><text x="280" y="139">udara, salinitas</text></g>
+<path d="M80 146 V160 M280 146 V160 M80 160 H280 M180 160 V170" stroke="#7A5233" stroke-width="2" fill="none"/>
+<rect x="60" y="170" width="240" height="36" rx="9" fill="#DCE8E0"/><text x="180" y="186" font-size="12.5" font-weight="700" fill="#1E4D3A">Interaksi</text><text x="180" y="200" font-size="10.5" fill="#3A443E">biotik–abiotik · predasi · kompetisi · simbiosis</text>
+</g>
+</svg>
+</figure>
+<div class="ft">2</div>
+</div></section>
+
+<!-- 3 Pemantik -->
+<section class="page" data-title="Pertanyaan pemantik"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Pemantik</span></div>
+<h2>Coba pikirkan dulu</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 140" role="img" aria-label="Kiri: halaman sekolah terbuka tanpa pohon, panas. Kanan: sudut sekolah yang rindang dengan pohon">
+<rect width="174" height="140" rx="12" fill="#F6E6CC"/><rect x="186" width="174" height="140" rx="12" fill="#DCE8E0"/>
+<circle cx="40" cy="34" r="16" fill="#E0A13A"/><g stroke="#E0A13A" stroke-width="3" stroke-linecap="round"><path d="M40 8 V2 M40 66 V60 M14 34 H8 M72 34 H66 M22 16 L18 12 M58 52 L62 56 M58 16 L62 12 M22 52 L18 56"/></g>
+<rect y="100" width="174" height="40" fill="#C9AE8A"/><path d="M20 112 l14 6 M70 116 l18 -4 M120 110 l12 8" stroke="#A88D69" stroke-width="2"/>
+<rect x="186" y="100" width="174" height="40" fill="#8A6F52"/><path d="M186 100 Q270 92 360 100 V108 H186Z" fill="#6E9A5E"/>
+<rect x="266" y="56" width="10" height="46" fill="#5B3A22"/><ellipse cx="271" cy="46" rx="56" ry="32" fill="#2F6B4F"/>
+<path d="M220 100 Q271 84 322 100" fill="#3E7A58" opacity=".35"/>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" text-anchor="middle"><text x="110" y="40" fill="#7A5233">terik, panas</text><text x="273" y="128" fill="#fff">teduh, sejuk</text><text x="90" y="128" fill="#5B3A22">tanah kering</text></g>
+</svg>
+</figure>
+<p>Di sekolahmu ada halaman yang panas tanpa pohon dan sudut yang rindang dengan banyak tanaman.</p>
+<p><em>Menurutmu, apakah cahaya matahari, suhu, dan tanah termasuk bagian dari ekosistem? Mengapa?</em></p>
+<p style="font-size:3.1cqw;color:#5A645E">Jawab dengan jujur sesuai pemahamanmu sekarang. Jawabanmu tidak dinilai benar atau salah.</p>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Kirim jawaban di Google Classroom</a></div>
+<div class="ft">3</div>
+</div></section>
+
+<!-- 4 Biotik -->
+<section class="page" data-title="Komponen biotik"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Komponen biotik</span></div>
+<h2>Komponen biotik</h2>
+<p><em>Komponen biotik</em> adalah semua makhluk hidup dalam ekosistem. Berdasarkan perannya, komponen biotik dibedakan menjadi tiga.</p>
+<style>.rl{display:grid;gap:2cqw;font-size:3.15cqw}.rl div{display:grid;grid-template-columns:13cqw 1fr;gap:3cqw;align-items:center;background:#F1EADF;border-radius:2.4cqw;padding:2.2cqw 2.8cqw}.rl svg{width:13cqw;height:13cqw}.rl b{display:block;color:var(--g);font-size:3.5cqw}</style>
+<div class="rl">
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#DCE8E0"/><rect x="18.5" y="20" width="3" height="13" fill="#5B3A22"/><ellipse cx="20" cy="16" rx="11" ry="8" fill="#2F6B4F"/><circle cx="32" cy="8" r="4" fill="#E0A13A"/></svg><span><b>Produsen</b>Membuat makanan sendiri melalui fotosintesis. Contoh: pohon bakau, alga.</span></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F6E1D6"/><ellipse cx="20" cy="23" rx="10" ry="6" fill="#B4472E"/><path d="M10 21 l-5 -5 M10 24 l-6 0 M30 21 l5 -5 M30 24 l6 0" stroke="#B4472E" stroke-width="2"/><circle cx="16" cy="16" r="1.8" fill="#1B241F"/><circle cx="24" cy="16" r="1.8" fill="#1B241F"/></svg><span><b>Konsumen</b>Memperoleh makanan dengan memakan makhluk hidup lain. Contoh: kepiting, ikan, burung.</span></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#EFE7D9"/><rect x="17" y="20" width="6" height="11" rx="2" fill="#E9DCC6" stroke="#7A5233"/><path d="M8 21 Q20 4 32 21Z" fill="#9C6B3F"/><rect x="5" y="31" width="30" height="3" rx="1.5" fill="#7A5233"/></svg><span><b>Pengurai</b>Menguraikan sisa makhluk hidup yang mati. Contoh: bakteri, jamur.</span></div>
+</div>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Jamur bukan produsen. Jamur tidak berfotosintesis; jamur memperoleh makanan dengan menguraikan sisa makhluk hidup.</div>
+<div class="ft">4</div>
+</div></section>
+
+<!-- 5 Abiotik -->
+<section class="page" data-title="Komponen abiotik"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Komponen abiotik</span></div>
+<h2>Komponen abiotik</h2>
+<p><em>Komponen abiotik</em> adalah komponen tak hidup yang memengaruhi makhluk hidup: cahaya matahari, air, suhu, tanah, udara, kelembapan, dan salinitas (kadar garam).</p>
+<figure class="fig" style="margin:1cqw 0 2cqw">
+<svg style="max-width:88%;margin:0 auto" viewBox="0 0 360 150" role="img" aria-label="Penampang hutan mangrove: air laut pasang dan surut, lumpur miskin oksigen, akar napas bakau mencuat di atas lumpur">
+<rect width="360" height="150" rx="12" fill="#E7F0F2"/>
+<path d="M0 70 H360" stroke="#4F8E9B" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M0 100 H360" stroke="#4F8E9B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect y="100" width="360" height="20" fill="#8FBDB8" opacity=".6"/>
+<rect y="118" width="360" height="32" fill="#9C7D5C"/>
+<ellipse cx="90" cy="38" rx="46" ry="22" fill="#2F6B4F"/>
+<g stroke="#5B3A22" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M90 58 V100 M90 72 Q70 95 64 122 M90 72 Q110 95 116 122"/></g>
+<g stroke="#5B3A22" stroke-width="2.5" stroke-linecap="round"><path d="M150 120 V104 M164 121 V107 M178 120 V102 M192 121 V106"/></g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" fill="#1B241F"><text x="250" y="66">pasang naik</text><text x="250" y="96">surut</text><text x="210" y="138" fill="#fff">lumpur miskin oksigen</text><text x="140" y="94" font-weight="700">akar napas</text><text x="12" y="88" fill="#1E4D3A" font-weight="700">air asin</text></g>
+</svg>
+</figure>
+<p>Di hutan mangrove, <em>salinitas</em> dan <em>pasang surut</em> sangat menentukan jenis tumbuhan yang dapat hidup. Bakau memiliki <em>akar napas</em> untuk mengambil oksigen karena lumpur tempatnya tumbuh miskin oksigen.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Komponen abiotik bukan sekadar latar tempat hidup. Perubahan suhu, cahaya, atau kadar garam dapat mengubah jenis makhluk hidup yang mampu bertahan.</div>
+<div class="ft">5</div>
+</div></section>
+
+<!-- 6 Cek Diri 1 -->
+<section class="page" data-title="Cek Diri 1"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Cek Diri 1</span></div>
+<h2>Cek Diri 1</h2>
+<p style="margin-bottom:1.6cqw">Pilih <em>Abiotik</em> untuk komponen tak hidup. Untuk komponen biotik, pilih perannya. Lalu tekan Periksa.</p>
+<div class="ck" id="ck1"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ckgo" type="button">Periksa</button><button class="pg-btn alt" id="ckre" type="button">Ulangi</button></div>
+<p id="cksc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">6</div>
+</div></section>
+
+<!-- 7 Kunci + hubungan -->
+<section class="page" data-title="Hubungan biotik dan abiotik"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Biotik–abiotik</span></div>
+<div class="key"><b>Pembahasan Cek Diri 1.</b> Abiotik: lumpur, sinar matahari, air laut. Biotik: kepiting bakau (konsumen), bakteri pengurai (pengurai), pohon api-api (produsen).</div>
+<h2>Saling memengaruhi</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 120" role="img" aria-label="Pohon membutuhkan cahaya dan air; pohon meneduhkan tanah, menurunkan suhu, dan menahan tanah">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="6" y="20" width="120" height="80" rx="12" fill="#F6E6CC"/><text x="66" y="46" font-size="12.5" font-weight="700" fill="#7A5233">Abiotik</text><text x="66" y="66" font-size="10.5" fill="#3A443E">cahaya, air,</text><text x="66" y="80" font-size="10.5" fill="#3A443E">suhu, tanah</text>
+<rect x="234" y="20" width="120" height="80" rx="12" fill="#DCE8E0"/><text x="294" y="46" font-size="12.5" font-weight="700" fill="#1E4D3A">Biotik</text><text x="294" y="66" font-size="10.5" fill="#3A443E">pohon dan</text><text x="294" y="80" font-size="10.5" fill="#3A443E">makhluk lain</text>
+<path d="M132 44 H226" stroke="#7A5233" stroke-width="2.5"/><path d="M226 44 l-8 -5 v10z" fill="#7A5233"/>
+<path d="M228 78 H134" stroke="#1E4D3A" stroke-width="2.5"/><path d="M134 78 l8 -5 v10z" fill="#1E4D3A"/>
+<text x="180" y="36" font-size="10" fill="#7A5233">dibutuhkan untuk hidup</text><text x="180" y="96" font-size="10" fill="#1E4D3A">mengubah lingkungannya</text>
+</g>
+</svg>
+</figure>
+<p>Pohon membutuhkan cahaya dan air untuk fotosintesis, tetapi pohon juga mengubah lingkungannya: daunnya <em>meneduhkan</em> tanah, <em>menurunkan suhu</em>, dan akarnya <em>menahan tanah</em> dari erosi.</p>
+<p>Itulah sebabnya sudut sekolah yang rindang terasa lebih sejuk.</p>
+<div class="ft">7</div>
+</div></section>
+
+<!-- 8 Interaksi -->
+<section class="page" data-title="Bentuk interaksi"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Interaksi</span></div>
+<h2>Bentuk interaksi antarmakhluk hidup</h2>
+<p style="font-size:3.1cqw;color:#5A645E;margin-bottom:2cqw">Tanda: (+) untung, (−) rugi, (0) tidak untung dan tidak rugi.</p>
+<style>.ia{display:grid;gap:1.7cqw;font-size:3.05cqw}.ia div{display:grid;grid-template-columns:15cqw 1fr;gap:2.6cqw;align-items:center;background:#F1EADF;border-radius:2.2cqw;padding:2cqw 2.6cqw}.ia i{font-style:normal;font-weight:800;text-align:center;border-radius:1.6cqw;padding:1.2cqw 0;font-size:3.4cqw;letter-spacing:.04em}.ia b{color:var(--g)}</style>
+<div class="ia">
+<div><i style="background:#F6D9CC;color:#9A4E1C">+ / −</i><span><b>Predasi.</b> Pemangsa memakan mangsa. Burung bangau memakan ikan glodok.</span></div>
+<div><i style="background:#E5DED3;color:#5A645E">− / −</i><span><b>Kompetisi.</b> Bersaing memperebutkan sumber daya yang sama. Bakau dan api-api berebut cahaya.</span></div>
+<div><i style="background:#DCE8E0;color:#1E4D3A">+ / +</i><span><b>Mutualisme.</b> Keduanya untung. Lebah dan bunga.</span></div>
+<div><i style="background:#E3EEF0;color:#2F6B74">+ / 0</i><span><b>Komensalisme.</b> Satu untung, yang lain tidak dirugikan. Anggrek menempel pada batang pohon.</span></div>
+<div><i style="background:#F6D9CC;color:#9A4E1C">+ / −</i><span><b>Parasitisme.</b> Satu untung, yang lain dirugikan. Benalu pada pohon mangga.</span></div>
+</div>
+<p style="font-size:3.05cqw;margin-top:2.2cqw">Mutualisme, komensalisme, dan parasitisme termasuk <em>simbiosis</em>: hubungan erat dua makhluk hidup berbeda jenis.</p>
+<div class="ft">8</div>
+</div></section>
+
+<!-- 9 Membedakan yang mirip -->
+<section class="page" data-title="Membedakan yang mirip"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Interaksi</span></div>
+<h2>Membedakan yang mirip</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 130" role="img" aria-label="Kiri: anggrek menempel di permukaan batang. Kanan: akar benalu menembus ke dalam batang inang">
+<rect width="174" height="130" rx="12" fill="#E3EEF0"/><rect x="186" width="174" height="130" rx="12" fill="#F6E1D6"/>
+<rect x="70" y="8" width="30" height="96" rx="6" fill="#8A6F52"/>
+<path d="M100 60 q14 -4 22 6 M100 66 q16 4 18 16" stroke="#5E8F6E" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g fill="#B06AB3"><circle cx="126" cy="54" r="6"/><circle cx="136" cy="62" r="5"/></g><ellipse cx="116" cy="74" rx="10" ry="4" fill="#5E8F6E"/>
+<rect x="256" y="8" width="30" height="96" rx="6" fill="#8A6F52"/>
+<path d="M286 60 H300 M276 60 H286" stroke="#E9DCC6" stroke-width="4" stroke-linecap="round"/><path d="M266 60 q4 8 10 0" stroke="#E9DCC6" stroke-width="3" fill="none"/>
+<g fill="#4E7A3A"><ellipse cx="312" cy="54" rx="14" ry="6"/><ellipse cx="316" cy="68" rx="12" ry="5"/></g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" text-anchor="middle"><text x="87" y="125" fill="#2F6B74">anggrek: menempel</text><text x="273" y="125" fill="#9A4E1C">benalu: menembus</text></g>
+</svg>
+</figure>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Anggrek bukan parasit. Anggrek hanya menumpang untuk mendapat cahaya dan membuat makanan sendiri, sehingga pohon tidak dirugikan (komensalisme). Benalu berbeda: akarnya menembus batang dan mengambil air serta zat hara dari pohon inangnya (parasitisme).</div>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Predasi dan parasitisme sama-sama merugikan satu pihak, tetapi pemangsa biasanya membunuh mangsanya secara langsung, sedangkan parasit hidup menumpang dan mengambil makanan dari inangnya dalam waktu lama.</div>
+<div class="ft">9</div>
+</div></section>
+
+<!-- 10 Cek Diri 2 -->
+<section class="page" data-title="Cek Diri 2"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Cek Diri 2</span></div>
+<h2>Cek Diri 2</h2>
+<p>Tentukan bentuk interaksinya, lalu tekan Periksa.</p>
+<div class="ck" id="ck2"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ck2go" type="button">Periksa</button><button class="pg-btn alt" id="ck2re" type="button">Ulangi</button></div>
+<p id="ck2sc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">10</div>
+</div></section>
+
+<!-- 11 Video -->
+<section class="page" data-title="Video"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Video</span></div>
+<h2>Tonton videonya</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 170" role="img" aria-label="Bingkai pemutar video">
+<rect width="360" height="170" rx="14" fill="#1E4D3A"/>
+<circle cx="180" cy="80" r="30" fill="#FBF8F2"/><path d="M171 64 L198 80 L171 96Z" fill="#1E4D3A"/>
+<rect x="24" y="142" width="312" height="5" rx="3" fill="#2F6B4F"/><rect x="24" y="142" width="96" height="5" rx="3" fill="#C8862A"/>
+</svg>
+</figure>
+<p>Video ±12 menit tentang komponen ekosistem, peran produsen, konsumen, dan pengurai, serta bentuk interaksinya.</p>
+<p><em>Saat menonton, catat satu contoh interaksi yang pernah kamu lihat di sekitar rumah atau sekolah.</em></p>
+<div id="vid"></div>
+<div class="ft">11</div>
+</div></section>
+
+<!-- 12 Rangkuman -->
+<section class="page" data-title="Rangkuman"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Rangkuman</span></div>
+<h2>Rangkuman</h2>
+<style>.rs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2cqw;font-size:3.1cqw;margin-bottom:3cqw}.rs div{border-radius:2cqw;padding:2.4cqw 2.8cqw}.rs b{display:block;font-size:3.5cqw;margin-bottom:.6cqw}
+.tb{width:100%;border-collapse:collapse;font-size:3.05cqw}.tb th,.tb td{text-align:left;padding:1.5cqw 2cqw;border-bottom:1px solid #E2D8C8}.tb th{color:var(--b);font-weight:700}.tb td:last-child{font-weight:800;color:var(--g);white-space:nowrap}</style>
+<div class="rs">
+<div style="background:#DCE8E0"><b style="color:#1E4D3A">Biotik</b>produsen, konsumen, pengurai</div>
+<div style="background:#F6E6CC"><b style="color:#7A5233">Abiotik</b>cahaya, air, suhu, tanah, udara, salinitas</div>
+</div>
+<p style="font-size:3.1cqw">Keduanya <em>saling memengaruhi</em> dan membentuk ekosistem.</p>
+<table class="tb"><thead><tr><th>Interaksi</th><th>Tanda</th></tr></thead><tbody>
+<tr><td>Predasi</td><td>+ / −</td></tr><tr><td>Kompetisi</td><td>− / −</td></tr><tr><td>Mutualisme</td><td>+ / +</td></tr><tr><td>Komensalisme</td><td>+ / 0</td></tr><tr><td>Parasitisme</td><td>+ / −</td></tr>
+</tbody></table>
+<div class="ft">12</div>
+</div></section>
+
+<!-- 13 Glosarium -->
+<section class="page" data-title="Glosarium"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Glosarium</span></div>
+<h2>Glosarium</h2>
+<style>.gl{margin:0}.gl dt{font-weight:800;color:var(--g);margin-top:2cqw}.gl dd{margin:.4cqw 0 0}</style>
+<dl class="gl">
+<dt>Abiotik</dt><dd>Komponen tak hidup dalam ekosistem.</dd>
+<dt>Biotik</dt><dd>Komponen hidup dalam ekosistem.</dd>
+<dt>Inang</dt><dd>Makhluk hidup yang ditumpangi parasit.</dd>
+<dt>Pengurai (dekomposer)</dt><dd>Makhluk hidup yang menguraikan sisa makhluk hidup lain.</dd>
+<dt>Produsen</dt><dd>Makhluk hidup yang membuat makanan sendiri.</dd>
+<dt>Salinitas</dt><dd>Kadar garam dalam air.</dd>
+<dt>Simbiosis</dt><dd>Hubungan erat antara dua makhluk hidup yang berbeda jenis.</dd>
+</dl>
+<div class="ft">13</div>
+</div></section>
+
+<!-- 14 Refleksi -->
+<section class="page" data-density="hard" data-title="Refleksi Diri"><div class="pc">
+<div class="hd"><span>Pertemuan 3</span><span>Refleksi Diri</span></div>
+<h2>Refleksi Diri</h2>
+<p style="font-size:3.2cqw">Jawab di fitur Pertanyaan Google Classroom paling lambat <b>pukul 23.59</b> hari ini.</p>
+<ol style="padding-left:5cqw;margin:0 0 3cqw;font-size:3.2cqw">
+<li>Seberapa yakin kamu memahami tujuan pembelajaran hari ini (1–4)? Apa buktinya?</li>
+<li>Bagian atau konsep mana yang masih membingungkanmu? Tuliskan secara spesifik.</li>
+<li>Bandingkan jawabanmu tentang cahaya, suhu, dan tanah sebelum kelas dengan pemahamanmu sekarang. Apa yang berubah atau ternyata keliru?</li>
+<li>Cara belajar mana yang paling membantumu hari ini (flipbook, video, aktivitas, atau diskusi)? Mengapa?</li>
+<li>Apa yang akan kamu lakukan sebelum pertemuan berikutnya untuk memperbaiki bagian yang belum kamu pahami?</li>
+</ol>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Buka Google Classroom</a></div>
+<div class="ft">14</div>
+</div></section>
+
+</div></div>
+<nav class="ctrl" aria-label="Navigasi halaman">
+<button id="prev" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+<span class="n" id="num" aria-live="polite">1 / 14</span>
+<button id="next" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+/* Tautan video dari guru. Kosongkan bila video dilampirkan langsung di Materi Classroom. */
+const VIDEO_URL='https://www.youtube.com/watch?v=IVm9sgRVp-0';
+const KEY='flip-p3-page';
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.page')];
+const N=pages.length;
+
+/* Cek Diri */
+const mk=(box,go,re,sc,CK,L,hint)=>{const pick={};
+$(box).innerHTML=CK.map((c,i)=>`<div class="it" id="${box}i${i}"><div class="q">${c.q}</div><div class="op" role="group" aria-label="${c.q}">${L.map(l=>`<button type="button" data-i="${i}" data-l="${l}" aria-pressed="false">${l}</button>`).join('')}</div><div class="fb" id="${box}f${i}"></div></div>`).join('');
+$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.i]=b.dataset.l;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$(box+'i'+b.dataset.i).className='it'});
+$(go).addEventListener('click',()=>{let ok=0;CK.forEach((c,i)=>{const p=pick[i];const r=p===c.a;ok+=r;$(box+'i'+i).className='it '+(r?'ok':'no');$(box+'f'+i).textContent=!p?'Belum dipilih.':r?'Tepat. '+c.w:'Belum tepat. '+hint});$(sc).textContent=ok+' dari '+CK.length+' tepat'});
+$(re).addEventListener('click',()=>{for(const k in pick)delete pick[k];CK.forEach((c,i)=>{$(box+'i'+i).className='it'});$(box).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));$(sc).textContent=''})};
+mk('ck1','ckgo','ckre','cksc',[{q:'(a) Lumpur',a:'Abiotik',w:'Lumpur adalah komponen tak hidup.'},{q:'(b) Kepiting bakau',a:'Konsumen',w:'Kepiting memakan makhluk hidup lain atau sisanya.'},{q:'(c) Sinar matahari',a:'Abiotik',w:'Cahaya adalah komponen tak hidup yang dibutuhkan produsen.'},{q:'(d) Bakteri pengurai',a:'Pengurai',w:'Bakteri menguraikan sisa makhluk hidup yang mati.'},{q:'(e) Air laut',a:'Abiotik',w:'Air laut dan kadar garamnya adalah komponen tak hidup.'},{q:'(f) Pohon api-api',a:'Produsen',w:'Api-api berfotosintesis membuat makanan sendiri.'}],['Abiotik','Produsen','Konsumen','Pengurai'],'Tanyakan: apakah ia hidup? Jika hidup, bagaimana ia memperoleh makanan?');
+mk('ck2','ck2go','ck2re','ck2sc',[{q:'(a) Ikan remora menempel pada hiu dan memakan sisa makanannya',a:'Komensalisme',w:'Remora untung, hiu tidak dirugikan (+/0).'},{q:'(b) Kutu rambut pada kepala manusia',a:'Parasitisme',w:'Kutu mengisap darah; manusia dirugikan (+/−).'},{q:'(c) Ayam dan burung merpati berebut jagung',a:'Kompetisi',w:'Keduanya memperebutkan makanan yang sama (−/−).'}],['Predasi','Kompetisi','Mutualisme','Komensalisme','Parasitisme'],'Lihat siapa yang untung, rugi, atau tidak terpengaruh.');
+/* Video */
+$('vid').innerHTML=VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)?`<a class="pg-btn" href="${VIDEO_URL.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">Putar video di YouTube</a>`:'<p style="font-size:3.1cqw;color:#5A645E">Video dilampirkan guru di Materi Pertemuan 3 pada Google Classroom.</p>';
+{const fg=document.querySelector('svg[aria-label="Bingkai pemutar video"]');if(fg&&VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)){const a=document.createElement('a');a.href=VIDEO_URL;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Putar video di YouTube');a.style.display='block';fg.parentNode.insertBefore(a,fg);a.appendChild(fg)}}
+
+/* Daftar isi */
+$('toc').innerHTML=pages.map((p,i)=>`<option value="${i}">${i+1}. ${p.dataset.title}</option>`).join('');
+
+/* Buku */
+let start=0;try{start=Math.min(N-1,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){}
+const book=$('book');const stage=document.querySelector('.stage');
+const dims=()=>{const W=stage.clientWidth-20,H=window.innerHeight-document.querySelector('.bar').offsetHeight-document.querySelector('.ctrl').offsetHeight-34;const single=W<760;let w=Math.min(single?W:W/2,H*420/620,560);w=Math.max(240,Math.floor(w));return{w,h:Math.floor(w*620/420),single}};
+const D=dims();book.style.width=(D.single?D.w:D.w*2)+'px';book.style.height=D.h+'px';
+let pf=null;
+const sync=i=>{$('num').textContent=(i+1)+' / '+N;$('toc').value=String(i);$('prev').disabled=i<=0;$('next').disabled=i>=N-1;try{localStorage.setItem(KEY,String(i))}catch(e){}};
+if(window.St&&St.PageFlip){
+const touch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+document.body.classList.add('pf');
+pf=new St.PageFlip(book,{width:D.w,height:D.h,size:'fixed',showCover:true,usePortrait:true,autoSize:false,maxShadowOpacity:.35,mobileScrollSupport:false,disableFlipByClick:true,flippingTime:touch?550:700,startPage:start,useMouseEvents:!touch});
+if(touch){let sx=0,sy=0,on=false;
+book.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,select,input,textarea,a')){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?pf.flipNext():back()}},{passive:true});}
+pf.loadFromHTML(pages);pf.on('flip',e=>sync(e.data));sync(pf.getCurrentPageIndex());
+}else{book.style.width='min(560px,100%)';pages.forEach(p=>{p.style.aspectRatio='420/620';p.style.marginBottom='12px'});$('prev').hidden=$('next').hidden=true}
+const back=()=>{if(!pf)return;if(pf.getCurrentPageIndex()<=0)return;try{if(pf.getOrientation()==='portrait'){const r=pf.getRender().getRect();pf.flipController.flip({x:r.left+10,y:1})}else pf.flipPrev()}catch(e){pf.turnToPage(pf.getCurrentPageIndex()-1);sync(pf.getCurrentPageIndex())}};
+$('prev').addEventListener('click',back);
+$('next').addEventListener('click',()=>pf&&pf.flipNext());
+$('toc').addEventListener('change',()=>{const i=+$('toc').value;if(pf){pf.turnToPage(i);sync(i)}else pages[i].scrollIntoView()});
+document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.key==='ArrowRight'&&pf)pf.flipNext();if(e.key==='ArrowLeft')back()});
+const W0=window.innerWidth;let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(window.innerWidth-W0)>60)location.reload()},500)});
+}
+</script>
+</body>
+</html>

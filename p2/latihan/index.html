@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Pertemuan 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE quick practice drill for SMK murid: brisk, calm, adult
+   IDEA a field sorting tray: one specimen card at a time, three labelled trays to drop it into
+   PICTURE the current card, large, with the three tray buttons under it and a running tally
+   COLOUR white, mangrove green #1E4D3A, mud brown #7A5233, correct green, wrong amber
+   TYPE Plus Jakarta Sans 800 / 400
+   LAYOUT title row with score, card centred in a 560px column, three buttons in a row (stacked under 420px), feedback line, end screen with review list */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--sf:light-dark(#F5F3EE,#1B231F);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--line:light-dark(#DDD8CE,#2E3A33);--g:light-dark(#1E4D3A,#7DBB98);--gb:#1E4D3A;--b:light-dark(#7A5233,#D3A47C);--ok:light-dark(#2F7A4F,#7DCB9A);--no:light-dark(#A1561F,#E8A06C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.w{max-width:600px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0;color:var(--g);font-weight:800}
+.sub{color:var(--soft);margin:4px 0 18px;font-size:15px}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:var(--soft);font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.track{height:6px;background:var(--sf);border-radius:9px;overflow:hidden;margin-bottom:16px}.track i{display:block;height:100%;background:var(--gb);width:0;transition:width .3s}
+.card{background:var(--sf);border-radius:16px;padding:16px 16px 20px;text-align:center;min-height:150px;display:grid;place-items:center;border:2px solid transparent}
+.card .q{font-size:clamp(19px,3.4vw,23px);font-weight:700;line-height:1.35}
+.card .h{font-size:14px;color:var(--soft);margin-top:6px}
+.card.ok{border-color:var(--ok)}.card.no{border-color:var(--no)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.bins button,.btn{font:inherit;font-weight:700;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--g);cursor:pointer;font-size:16px}
+.bins button:hover:not(:disabled){border-color:var(--g)}
+.bins button:disabled{opacity:.5;cursor:default}
+.btn{background:var(--gb);color:#fff;border:0;padding:10px 22px}
+button:focus-visible{outline:3px solid #C8862A;outline-offset:2px}
+.fb{min-height:52px;margin:14px 0 10px;font-size:15px}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--no)}
+.end{display:none}
+.big{font-size:56px;font-weight:800;color:var(--g);line-height:1;font-variant-numeric:tabular-nums}
+.rev{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.rev li{background:var(--sf);border-radius:10px;padding:10px 12px;font-size:15px}
+.rev li span{font-weight:700}
+.rev .x{color:var(--no)}.rev .v{color:var(--ok)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:420px){.bins{grid-template-columns:minmax(0,1fr)}}
+.ph{display:grid;gap:8px;margin:0 auto 12px;width:100%;max-width:560px}
+.ph.one{max-width:320px}
+.ph figure{margin:0}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.ph figcaption{font-size:13px;color:var(--soft);margin-top:4px;font-weight:600}
+.card>div{width:100%}
+.cr{margin-top:14px;font-size:13px;color:var(--soft)}.cr summary{cursor:pointer;font-weight:600}.cr ul{padding-left:18px;margin:6px 0}.cr a{color:var(--g)}
+@media(max-width:420px){.ph img{aspect-ratio:3/2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Asiatis, peralihan, atau Australis?</h1>
+<p class="sub">Latihan Pertemuan 2 · Tentukan wilayah fauna asal setiap hewan. Tidak dinilai, boleh diulang.</p>
+<div id="play">
+<div class="top"><span id="cnt">1 / 12</span><span id="sc">Benar 0</span></div>
+<div class="track"><i id="bar"></i></div>
+<div class="card" id="card"><div><div class="ph" id="ph"></div><div class="q" id="q"></div><div class="h">Pilih wilayah fauna di bawah</div></div></div>
+<div class="bins" role="group" aria-label="Pilih wilayah fauna">
+<button type="button" data-l="Asiatis">Asiatis</button><button type="button" data-l="peralihan">Peralihan</button><button type="button" data-l="Australis">Australis</button>
+</div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<button class="btn" id="nx" type="button" hidden>Berikutnya</button>
+</div>
+<div class="end" id="end">
+<div class="big" id="fin"></div>
+<p id="finT" style="font-weight:600"></p>
+<ul class="rev" id="rev"></ul>
+<button class="btn" id="again" type="button">Ulangi dengan urutan baru</button>
+</div>
+<p class="note">Kunci cepat: Sumatra, Jawa, Kalimantan, dan Bali termasuk Asiatis. Sulawesi, Nusa Tenggara, dan Maluku termasuk peralihan. Papua dan Kepulauan Aru termasuk Australis.</p>
+<details class="cr"><summary>Sumber foto</summary><ul><li>Anoa: The Land, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Lowland_anoa.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Babirusa: NasserHalaweh, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Suidae_Babyrousa_babyrussa_3.1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Badak jawa: T.Dixon. The Zoological Society of London, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Rhinoceros_sondaicus_in_London_Zoo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Burung cendrawasih: Philip Nalangan, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Bird-of-paradise_in_Indonesia.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Gajah sumatra: Hendrapictures, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Mahout_dan_gajah_menyemburkan_air_dari_belalainya_ke_arah_pohon,_CRU_Samponiet.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Harimau sumatra: Monika Betley, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Panthera_tigris_sumatran_subspecies.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kanguru pohon: Calistemon, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Goodfellow%27s_tree-kangaroo_(Dendrolagus_goodfellowi)_in_Caversham_Wildlife_Park,_September_2023_10.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Kasuari: BBC News اردو, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:Cassowary_(1).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Komodo: Jakub Hałun, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Varanus_komodoensis,_Komodo_Island,_Indonesia,_20250822_1332_2808.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Burung maleo: Jean-Paul Boerekamps, CC0, <a href="https://commons.wikimedia.org/wiki/File:Macrocephalon_maleo_241914820.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Landak semut (nokdiak): tidak diketahui, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Zaglossus_bartoni_-_MUSE.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Orang utan: Kor!An (Корзун Андрей), CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Orangutan_(bornean)_02.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li></ul></details>
+</div>
+<script>
+{
+const ITEMS=[["Harimau sumatra", "Asiatis", "Hidup di Sumatra, bagian Paparan Sunda.", [["harimau", "Harimau sumatra"]]],
+["Gajah sumatra", "Asiatis", "Hidup di Sumatra; kerabatnya ada di daratan Asia.", [["gajah", "Gajah sumatra"]]],
+["Badak jawa", "Asiatis", "Hidup di Ujung Kulon, Jawa.", [["badak", "Badak jawa"]]],
+["Orang utan", "Asiatis", "Hidup di Sumatra dan Kalimantan.", [["orangutan", "Orang utan"]]],
+["Anoa", "peralihan", "Hewan endemik Sulawesi.", [["anoa", "Anoa"]]],
+["Babirusa", "peralihan", "Hidup di Sulawesi dan pulau sekitarnya.", [["babirusa", "Babirusa"]]],
+["Komodo", "peralihan", "Hidup di Pulau Komodo dan Flores, Nusa Tenggara.", [["komodo", "Komodo"]]],
+["Burung maleo", "peralihan", "Burung endemik Sulawesi.", [["maleo", "Burung maleo"]]],
+["Kanguru pohon", "Australis", "Hidup di Papua, bagian Paparan Sahul.", [["kanguru_pohon", "Kanguru pohon"]]],
+["Kasuari", "Australis", "Hidup di Papua; kerabatnya ada di Australia.", [["kasuari", "Kasuari"]]],
+["Burung cendrawasih", "Australis", "Hidup di Papua dan Kepulauan Aru.", [["cendrawasih", "Burung cendrawasih"]]],
+["Landak semut (nokdiak)", "Australis", "Mamalia bertelur dari Papua.", [["nokdiak", "Landak semut (nokdiak)"]]]];
+const $=id=>document.getElementById(id);
+const bins=[...document.querySelectorAll('.bins button')];
+let order=[],i=0,ok=0,log=[];
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const show=()=>{const it=ITEMS[order[i]];$('q').textContent=it[0];const ph=$('ph');ph.innerHTML='';ph.style.gridTemplateColumns='repeat('+it[3].length+',minmax(0,1fr))';ph.className='ph'+(it[3].length===1?' one':'');it[3].forEach(([f,c])=>{const fg=document.createElement('figure');const im=document.createElement('img');im.src='img/'+f+'.jpg';im.alt=c;im.loading='eager';fg.append(im);if(it[3].length>1){const fc=document.createElement('figcaption');fc.textContent=c;fg.append(fc)}ph.append(fg)});$('cnt').textContent=(i+1)+' / '+ITEMS.length;$('sc').textContent='Benar '+ok;$('bar').style.width=(i/ITEMS.length*100)+'%';$('card').className='card';$('fb').textContent='';$('nx').hidden=true;bins.forEach(b=>b.disabled=false);bins[0].focus({preventScroll:true})};
+const start=()=>{order=shuffle([...ITEMS.keys()]);i=0;ok=0;log=[];$('play').style.display='';$('end').style.display='none';show()};
+bins.forEach(b=>b.addEventListener('click',()=>{const it=ITEMS[order[i]];const r=b.dataset.l===it[1];if(r)ok++;log.push([it,b.dataset.l,r]);$('card').className='card '+(r?'ok':'no');$('fb').innerHTML='';const s=document.createElement('b');s.className=r?'ok':'no';s.textContent=r?'Tepat. ':'Belum tepat, jawabannya '+it[1]+'. ';$('fb').append(s,document.createTextNode(it[2]));$('sc').textContent='Benar '+ok;bins.forEach(x=>x.disabled=true);$('nx').hidden=false;$('nx').textContent=i===ITEMS.length-1?'Lihat hasil':'Berikutnya';$('nx').focus({preventScroll:true})}));
+$('nx').addEventListener('click',()=>{i++;if(i<ITEMS.length){show();return}
+$('play').style.display='none';$('end').style.display='block';$('fin').textContent=ok+' / '+ITEMS.length;
+$('finT').textContent=ok===ITEMS.length?'Semua tepat. Kamu siap mengerjakan kuis formatif.':ok>=9?'Hampir semua tepat. Periksa yang keliru di bawah.':'Baca ulang halaman 4–5 flipbook Pertemuan 2, lalu coba lagi.';
+$('rev').innerHTML='';log.forEach(([it,p,r])=>{const li=document.createElement('li');const s=document.createElement('span');s.className=r?'v':'x';s.textContent=(r?'✓ ':'✗ ')+it[0];li.append(s,document.createTextNode(' — '+it[1]+(r?'':' (kamu memilih '+p+')')));$('rev').append(li)})});
+$('again').addEventListener('click',start);
+document.addEventListener('keydown',e=>{if($('play').style.display==='none')return;const k={'1':0,'2':1,'3':2}[e.key];if(k!==undefined&&!bins[k].disabled)bins[k].click();if(e.key==='Enter'&&!$('nx').hidden&&document.activeElement!==$('nx'))$('nx').click()});
+start();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Pertemuan 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm practice for SMK murid
+   IDEA label a cycle diagram: pick a label chip, then tap a numbered slot
+   PICTURE real context photo, the cycle diagram with green numbered dots, chips and five slots below
+   COLOUR white, mangrove green #1E4D3A, mud brown #7A5233, correct green, wrong amber
+   TYPE Plus Jakarta Sans 800 / 400
+   LAYOUT 640px column; start card, three rounds, end review */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--sf:light-dark(#F5F3EE,#1B231F);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--line:light-dark(#DDD8CE,#2E3A33);--g:light-dark(#1E4D3A,#7DBB98);--gb:#1E4D3A;--b:light-dark(#7A5233,#D3A47C);--ok:light-dark(#2F7A4F,#7DCB9A);--no:light-dark(#A1561F,#E8A06C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0;color:var(--g);font-weight:800}
+.sub{color:var(--soft);margin:4px 0 18px;font-size:15px}
+.intro{background:var(--sf);border-radius:16px;padding:18px 20px}.intro ol{margin:8px 0 16px;padding-left:20px}
+.top{display:flex;justify-content:space-between;font-weight:700;color:var(--soft);font-size:14px;margin-bottom:10px}
+.hero{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;background:var(--sf);border-radius:14px;padding:10px;margin-bottom:10px}
+.hero img{width:120px;height:90px;object-fit:cover;border-radius:9px;display:block}
+.hero b{display:block;font-size:20px;color:var(--g)}.hero span{font-size:13px;color:var(--soft)}
+.dg{background:#fff;border-radius:14px;border:1px solid var(--line);padding:6px}
+.dg svg{width:100%;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--g);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:42px}
+.chip[aria-pressed=true]{background:var(--gb);color:#fff;border-color:var(--gb)}
+.chip.used{opacity:.4}
+.slots{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:10px;font:inherit;text-align:left;border:1.5px dashed var(--line);background:var(--sf);border-radius:12px;padding:8px 10px;cursor:pointer;min-height:48px;color:var(--ink)}
+.slot i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--gb);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.slot span{font-weight:700}.slot span.e{color:var(--soft);font-weight:500}
+.slot.ok{border:2px solid var(--ok)}.slot.no{border:2px solid var(--no)}
+.slot small{display:block;font-size:13px;color:var(--no);font-weight:600}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:0;background:var(--gb);color:#fff;padding:10px 22px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--g);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #C8862A;outline-offset:2px}
+.fb{margin-top:14px;background:var(--sf);border-radius:12px;padding:12px 14px;font-size:15px;display:none}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--no)}
+.end{display:none}.big{font-size:56px;font-weight:800;color:var(--g);line-height:1}
+.rev{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}.rev li{background:var(--sf);border-radius:10px;padding:10px 12px;font-size:15px}
+.cr{margin-top:22px;font-size:13px;color:var(--soft)}.cr summary{cursor:pointer;font-weight:600}.cr ul{padding-left:18px;margin:6px 0}.cr a{color:var(--g)}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Lengkapi diagram daurnya</h1>
+<p class="sub">Latihan Pertemuan 5 · 3 diagram, 15 label. Tidak dinilai, boleh diulang.</p>
+<div class="intro" id="intro">
+<b>Cara bermain</b>
+<ol><li>Perhatikan nomor 1–5 pada diagram.</li><li>Ketuk satu label, lalu ketuk kotak nomor yang sesuai. Ketuk kotak yang sudah terisi untuk mengosongkannya.</li><li>Setiap diagram punya satu label pengecoh yang tidak dipakai. Tekan <b>Periksa</b> jika semua nomor terisi.</li></ol>
+<button class="btn" id="go" type="button">Mulai</button>
+</div>
+<div id="play" hidden>
+<div class="top"><span id="cnt"></span><span id="sc">Benar 0 dari 0</span></div>
+<div class="hero"><img id="ph" alt=""><div><b id="ttl"></b><span id="cap"></span></div></div>
+<div class="dg" id="dg"></div>
+<div class="chips" id="chips" role="group" aria-label="Label"></div>
+<div class="slots" id="slots"></div>
+<div class="acts"><button class="btn" id="chk" type="button" disabled>Periksa</button><button class="btn" id="nx" type="button" hidden>Berikutnya</button></div>
+<div class="fb" id="fb" aria-live="polite"></div>
+</div>
+<div class="end" id="end">
+<div class="big" id="fin"></div>
+<p id="finT" style="font-weight:600"></p>
+<ul class="rev" id="rev"></ul>
+<button class="btn" id="again" type="button">Ulangi</button>
+</div>
+<details class="cr"><summary>Sumber foto</summary><ul><li>Awan hujan di atas laut: Berit from Redhill/Surrey, UK, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:It_does_happen,_rainclouds_over_Barbados_(6823546215).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Hutan mangrove di Sumatra, penyimpan karbon: M. Wildan Faris, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Hutan_Mangrove_Sumatera.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Bintil akar tanaman kacang berisi bakteri pengikat nitrogen: Terraprima, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Nitrogen-fixing_nodules_in_the_roots_of_legumes..JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li></ul></details>
+</div>
+<script>
+{
+const R=[{"t": "Daur air", "img": "hujan", "cap": "Awan hujan di atas laut", "svg": "<svg viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Diagram daur air dengan nomor 1 sampai 5\"><rect width=\"360\" height=\"190\" rx=\"12\" fill=\"#EEF4F6\"/><circle cx=\"36\" cy=\"30\" r=\"16\" fill=\"#E0A13A\"/><path d=\"M0 140 H150 L170 190 H0Z\" fill=\"#7FB1C2\"/><path d=\"M150 140 Q200 118 360 122 V190 H170Z\" fill=\"#9C7D5C\"/><path d=\"M170 190 L150 140 Q200 118 360 122 V136 Q220 132 176 150Z\" fill=\"#6E9A5E\"/><rect x=\"290\" y=\"96\" width=\"20\" height=\"28\" fill=\"#B9B4AA\"/><rect x=\"314\" y=\"86\" width=\"26\" height=\"38\" fill=\"#A8A398\"/><ellipse cx=\"236\" cy=\"92\" rx=\"26\" ry=\"18\" fill=\"#2F6B4F\"/><rect x=\"233\" y=\"104\" width=\"6\" height=\"22\" fill=\"#5B3A22\"/><g fill=\"#fff\"><ellipse cx=\"250\" cy=\"32\" rx=\"46\" ry=\"16\"/><ellipse cx=\"220\" cy=\"38\" rx=\"26\" ry=\"12\"/><ellipse cx=\"282\" cy=\"38\" rx=\"28\" ry=\"12\"/></g><g stroke=\"#2F6B74\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M70 132 V70\" stroke-dasharray=\"4 4\"/><path d=\"M232 72 Q222 60 216 52\" stroke-dasharray=\"4 4\"/><path d=\"M262 52 L272 72 M278 52 L288 72 M294 52 L304 72\"/><path d=\"M330 140 Q260 150 176 160\"/><path d=\"M260 150 V176\" stroke-dasharray=\"3 3\"/></g><g fill=\"#2F6B74\"><path d=\"M70 64 l-5 9 h10z\"/><path d=\"M214 48 l7 2 l-8 6z\"/><path d=\"M176 160 l9 -6 l1 9z\"/><path d=\"M260 182 l-4 -8 h8z\"/></g><text x=\"12\" y=\"172\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" font-family=\"Plus Jakarta Sans,sans-serif\">laut</text><g class=\"nm\" data-n=\"1\"><circle cx=\"88\" cy=\"100\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"88\" y=\"104\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">1</text></g><g class=\"nm\" data-n=\"2\"><circle cx=\"196\" cy=\"64\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"196\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">2</text></g><g class=\"nm\" data-n=\"3\"><circle cx=\"250\" cy=\"30\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"250\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">3</text></g><g class=\"nm\" data-n=\"4\"><circle cx=\"318\" cy=\"62\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"318\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">4</text></g><g class=\"nm\" data-n=\"5\"><circle cx=\"280\" cy=\"176\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"280\" y=\"180\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">5</text></g></svg>", "ans": ["Evaporasi", "Transpirasi", "Kondensasi", "Presipitasi", "Peresapan"], "ex": "Fotosintesis", "w": "Air laut menguap (evaporasi), air dari daun menguap (transpirasi), uap mengembun menjadi awan (kondensasi), turun sebagai hujan (presipitasi), lalu meresap ke tanah."}, {"t": "Daur karbon", "img": "mangrove", "cap": "Hutan mangrove di Sumatra, penyimpan karbon", "svg": "<svg viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Diagram daur karbon dengan nomor 1 sampai 5\"><g font-family=\"Plus Jakarta Sans,sans-serif\" text-anchor=\"middle\"><rect x=\"120\" y=\"6\" width=\"120\" height=\"32\" rx=\"10\" fill=\"#E3EEF0\"/><text x=\"180\" y=\"27\" font-size=\"13\" font-weight=\"800\" fill=\"#2F6B74\">CO₂ di udara</text><rect x=\"10\" y=\"84\" width=\"88\" height=\"34\" rx=\"9\" fill=\"#DCE8E0\"/><text x=\"54\" y=\"105\" font-size=\"11\" font-weight=\"700\" fill=\"#1E4D3A\">Tumbuhan</text><rect x=\"136\" y=\"84\" width=\"88\" height=\"34\" rx=\"9\" fill=\"#F1EADF\"/><text x=\"180\" y=\"105\" font-size=\"11\" font-weight=\"700\" fill=\"#7A5233\">Hewan</text><rect x=\"262\" y=\"84\" width=\"88\" height=\"34\" rx=\"9\" fill=\"#EFE7D9\"/><text x=\"306\" y=\"105\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7A5233\">Kendaraan, pabrik</text><rect x=\"70\" y=\"150\" width=\"96\" height=\"30\" rx=\"9\" fill=\"#E9E2D4\"/><text x=\"118\" y=\"169\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5A645E\">Pengurai</text><rect x=\"210\" y=\"150\" width=\"120\" height=\"30\" rx=\"9\" fill=\"#E9E2D4\"/><text x=\"270\" y=\"169\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5A645E\">Bahan bakar fosil</text></g><g stroke-width=\"2.2\" fill=\"none\"><path d=\"M128 38 Q60 50 50 82\" stroke=\"#1E4D3A\"/><path d=\"M98 101 H134\" stroke=\"#1E4D3A\"/><path d=\"M190 84 Q196 60 196 40\" stroke=\"#7A5233\" stroke-dasharray=\"4 3\"/><path d=\"M306 84 Q300 50 238 30\" stroke=\"#7A5233\" stroke-dasharray=\"4 3\"/><path d=\"M54 118 Q60 140 80 150\" stroke=\"#5A645E\"/><path d=\"M118 150 Q140 70 168 40\" stroke=\"#7A5233\" stroke-dasharray=\"4 3\"/><path d=\"M270 150 V120\" stroke=\"#5A645E\"/></g><g fill=\"#1E4D3A\"><path d=\"M50 82 l-4 -9 l9 1z\"/><path d=\"M134 101 l-9 -5 v10z\"/></g><g fill=\"#7A5233\"><path d=\"M196 40 l-4 9 h8z\"/><path d=\"M238 30 l9 6 l-10 4z\"/><path d=\"M168 40 l-2 10 l-7 -6z\"/></g><g fill=\"#5A645E\"><path d=\"M80 150 l-10 -1 l6 -7z\"/><path d=\"M270 120 l-4 9 h8z\"/></g><g class=\"nm\" data-n=\"1\"><circle cx=\"64\" cy=\"52\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"64\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">1</text></g><g class=\"nm\" data-n=\"2\"><circle cx=\"116\" cy=\"90\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"116\" y=\"94\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">2</text></g><g class=\"nm\" data-n=\"3\"><circle cx=\"212\" cy=\"62\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"212\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">3</text></g><g class=\"nm\" data-n=\"4\"><circle cx=\"140\" cy=\"110\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">4</text></g><g class=\"nm\" data-n=\"5\"><circle cx=\"290\" cy=\"56\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"290\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">5</text></g></svg>", "ans": ["Fotosintesis", "Dimakan", "Respirasi", "Penguraian", "Pembakaran"], "ex": "Transpirasi", "w": "Fotosintesis menyerap CO₂; karbon berpindah lewat makanan; respirasi, penguraian, dan pembakaran mengembalikan CO₂ ke udara."}, {"t": "Daur nitrogen", "img": "bintil", "cap": "Bintil akar tanaman kacang berisi bakteri pengikat nitrogen", "svg": "<svg viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Diagram daur nitrogen dengan nomor 1 sampai 5\"><g font-family=\"Plus Jakarta Sans,sans-serif\" text-anchor=\"middle\"><rect x=\"120\" y=\"4\" width=\"120\" height=\"30\" rx=\"10\" fill=\"#E3EEF0\"/><text x=\"180\" y=\"24\" font-size=\"12.5\" font-weight=\"800\" fill=\"#2F6B74\">N₂ di udara</text><rect x=\"14\" y=\"80\" width=\"100\" height=\"40\" rx=\"9\" fill=\"#DCE8E0\"/><text x=\"64\" y=\"104\" font-size=\"11\" font-weight=\"700\" fill=\"#1E4D3A\">Tumbuhan</text><rect x=\"14\" y=\"150\" width=\"100\" height=\"40\" rx=\"9\" fill=\"#F1EADF\"/><text x=\"64\" y=\"167\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7A5233\">Sisa makhluk</text><text x=\"64\" y=\"181\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7A5233\">hidup, urine</text><rect x=\"150\" y=\"150\" width=\"88\" height=\"40\" rx=\"9\" fill=\"#EFE7D9\"/><text x=\"194\" y=\"174\" font-size=\"11\" font-weight=\"700\" fill=\"#7A5233\">Amonium</text><rect x=\"262\" y=\"96\" width=\"88\" height=\"40\" rx=\"9\" fill=\"#EFE7D9\"/><text x=\"306\" y=\"120\" font-size=\"11\" font-weight=\"700\" fill=\"#7A5233\">Nitrat</text></g><g stroke-width=\"2.2\" fill=\"none\"><path d=\"M150 30 Q130 90 168 150\" stroke=\"#1E4D3A\"/><path d=\"M238 160 Q270 150 292 138\" stroke=\"#7A5233\"/><path d=\"M262 116 H116\" stroke=\"#1E4D3A\"/><path d=\"M114 170 H150\" stroke=\"#5A645E\"/><path d=\"M314 96 Q300 40 240 22\" stroke=\"#2F6B74\" stroke-dasharray=\"4 3\"/></g><g fill=\"#1E4D3A\"><path d=\"M168 150 l-2 -10 l-6 6z\"/><path d=\"M116 116 l9 -5 v10z\"/></g><path d=\"M292 138 l-10 1 l5 -8z\" fill=\"#7A5233\"/><path d=\"M150 170 l-9 -5 v10z\" fill=\"#5A645E\"/><path d=\"M240 22 l9 7 l-10 3z\" fill=\"#2F6B74\"/><g class=\"nm\" data-n=\"1\"><circle cx=\"132\" cy=\"80\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"132\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">1</text></g><g class=\"nm\" data-n=\"2\"><circle cx=\"270\" cy=\"170\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"270\" y=\"174\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">2</text></g><g class=\"nm\" data-n=\"3\"><circle cx=\"190\" cy=\"116\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"190\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">3</text></g><g class=\"nm\" data-n=\"4\"><circle cx=\"132\" cy=\"186\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"132\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">4</text></g><g class=\"nm\" data-n=\"5\"><circle cx=\"310\" cy=\"54\" r=\"11\" fill=\"#1E4D3A\"/><text x=\"310\" y=\"58\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#fff\">5</text></g></svg>", "ans": ["Fiksasi", "Nitrifikasi", "Diserap akar", "Amonifikasi", "Denitrifikasi"], "ex": "Evaporasi", "w": "Bakteri mengikat N₂ menjadi amonium (fiksasi), amonium diubah menjadi nitrat (nitrifikasi), nitrat diserap akar, sisa makhluk hidup diuraikan menjadi amonium (amonifikasi), dan nitrat dikembalikan menjadi N₂ (denitrifikasi)."}];
+const $=id=>document.getElementById(id);
+let r=0,tot=0,ok=0,fill=[],sel=null,done=false,log=[];
+const shuffle=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const draw=()=>{const R0=R[r];
+$('chips').innerHTML='';$('chips').append(...R0.chipOrder.map(l=>{const b=document.createElement('button');b.type='button';b.className='chip'+(fill.includes(l)?' used':'');b.textContent=l;b.setAttribute('aria-pressed',String(sel===l));b.addEventListener('click',()=>{if(done)return;sel=sel===l?null:l;draw()});return b}));
+$('slots').innerHTML='';$('slots').append(...R0.ans.map((a,i)=>{const b=document.createElement('button');b.type='button';b.className='slot';b.innerHTML=`<i>${i+1}</i><span class="${fill[i]?'':'e'}">${fill[i]||'Ketuk label, lalu ketuk di sini'}</span>`;b.setAttribute('aria-label','Nomor '+(i+1)+': '+(fill[i]||'kosong'));b.addEventListener('click',()=>{if(done)return;if(sel){const j=fill.indexOf(sel);if(j>=0)fill[j]=null;fill[i]=sel;sel=null}else if(fill[i]){fill[i]=null}draw()});return b}));
+$('chk').disabled=fill.filter(Boolean).length<R0.ans.length};
+const show=()=>{const R0=R[r];done=false;sel=null;fill=R0.ans.map(()=>null);R0.chipOrder=shuffle([...R0.ans,R0.ex]);
+$('cnt').textContent='Diagram '+(r+1)+' dari '+R.length;$('ph').src='img/'+R0.img+'.jpg';$('ph').alt=R0.cap;$('ttl').textContent=R0.t;$('cap').textContent=R0.cap;$('dg').innerHTML=R0.svg;$('fb').style.display='none';$('nx').hidden=true;$('chk').hidden=false;draw()};
+$('chk').addEventListener('click',()=>{const R0=R[r];done=true;let k=0;const sl=[...$('slots').children];R0.ans.forEach((a,i)=>{const right=fill[i]===a;k+=right;sl[i].classList.add(right?'ok':'no');if(!right)sl[i].querySelector('span').insertAdjacentHTML('beforeend',`<small>Jawaban: ${a}</small>`)});tot+=R0.ans.length;ok+=k;log.push([R0.t,k,R0.ans.length]);
+$('fb').innerHTML=(k===R0.ans.length?'<b class="ok">Semua tepat!</b> ':`<b class="no">${k} dari ${R0.ans.length} tepat.</b> `)+R0.w+` <i>Label pengecoh: ${R0.ex}.</i>`;$('fb').style.display='block';$('sc').textContent='Benar '+ok+' dari '+tot;$('chk').hidden=true;$('nx').hidden=false;$('nx').focus()});
+$('nx').addEventListener('click',()=>{r++;if(r<R.length){show();return}$('play').hidden=true;$('end').style.display='block';$('fin').textContent=ok+' / '+tot;$('finT').textContent=ok===tot?'Semua label tepat. Kamu siap mengerjakan kuis formatif.':ok>=11?'Hampir semua tepat. Lihat lagi diagram yang keliru.':'Baca ulang halaman 5, 6, dan 9 flipbook Pertemuan 5, lalu coba lagi.';$('rev').innerHTML='';log.forEach(([t,k,n])=>{const li=document.createElement('li');li.textContent=t+': '+k+' dari '+n+' tepat';$('rev').append(li)})});
+const start=()=>{r=0;tot=0;ok=0;log=[];$('intro').hidden=true;$('play').hidden=false;$('end').style.display='none';$('sc').textContent='Benar 0 dari 0';show()};
+$('go').addEventListener('click',start);$('again').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

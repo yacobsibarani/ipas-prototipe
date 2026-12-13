@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipbook Pertemuan 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 15–16-year-old SMK murid: calm, adult, clear
+   IDEA a printed field booklet about Batam's coast, bound like a real book with turning pages
+   PICTURE the open book itself; inside, flat line-and-fill diagrams (rings, coast section, table), no cartoons
+   COLOUR paper #FBF8F2, mangrove green #1E4D3A, mud brown #7A5233, one mango accent #C8862A
+   TYPE Plus Jakarta Sans 800 for titles, 400/500 for text
+   LAYOUT slim toolbar on top, book centred and as large as the screen allows, page controls under it; single page on phones */
+:root{color-scheme:light dark;--bg:light-dark(#E9E4DA,#151B17);--bar:light-dark(#ffffff,#1D2621);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--g:#1E4D3A;--b:#7A5233;--m:#C8862A;--paper:#FBF8F2;--pink:#1B241F;--line:#E2DACB}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body.pf{height:100dvh;overflow:hidden;overscroll-behavior:none}
+body.pf #book{touch-action:pan-y}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:var(--bar);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar b{font-weight:800;color:light-dark(var(--g),#8FC6A8)}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t span{color:var(--soft);font-size:14px}
+.bar select{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bar);color:var(--ink);max-width:46vw}
+.stage{flex:1;display:grid;place-items:center;padding:14px 10px 6px;min-height:0;overflow:hidden}
+#book{margin:0 auto}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 14px 14px}
+.ctrl button{min-width:48px;min-height:44px;border-radius:999px;border:0;background:var(--g);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl button:focus-visible,.bar select:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.ctrl .n{font-weight:600;color:var(--soft);min-width:9ch;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar .t span{display:none}}
+.ctrl button{white-space:nowrap}
+@media(max-width:430px){.ctrl{gap:8px;padding:8px 10px 12px}.ctrl button{padding:0 14px;font-size:15px}.ctrl .n{min-width:6ch}}
+</style>
+<header class="bar">
+<div class="t"><b>IPAS · Pertemuan 7</b> <span>Upaya Mengatasi Kerusakan Lingkungan</span></div>
+<label for="toc" style="position:absolute;left:-9999px">Pilih halaman</label>
+<select id="toc" aria-label="Daftar isi"></select>
+</header>
+<div class="stage"><div id="book">
+
+<style>
+.page{background:var(--paper);color:var(--pink);overflow:hidden;container-type:size}
+.pc{height:100%;display:flex;flex-direction:column;padding:6.5cqw 7cqw 5cqw;font-size:3.45cqw;line-height:1.5;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+.hd{display:flex;justify-content:space-between;font-size:2.7cqw;color:#7C857F;border-bottom:1px solid var(--line);padding-bottom:1.6cqw;margin-bottom:4cqw;font-weight:500}
+.ft{margin-top:auto;padding-top:2cqw;font-size:2.7cqw;color:#7C857F;text-align:right}
+.page h2{font-size:6.6cqw;line-height:1.12;margin:0 0 3cqw;color:var(--g);font-weight:800;letter-spacing:-.01em}
+.page h3{font-size:4cqw;margin:3cqw 0 1.5cqw;color:var(--b);font-weight:700}
+.page p{margin:0 0 2.6cqw}
+.page em{font-style:normal;font-weight:700;color:var(--g)}
+.warn{border-left:1.2cqw solid var(--m);background:#F6EBDA;padding:2.6cqw 3.4cqw;border-radius:0 2cqw 2cqw 0;margin:2.4cqw 0}
+.warn strong{display:block;color:var(--b);font-size:3.2cqw;margin-bottom:.6cqw}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:2cqw;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:2.4cqw;padding:2.6cqw 4.4cqw;font-size:3.4cqw;border:0;cursor:pointer;min-height:44px}
+.pg-btn.alt{background:#EFE7D9;color:var(--b)}
+.pg-btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.fig{margin:2cqw 0 3cqw}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:2.8cqw;color:#6C756F;margin-top:1.4cqw}
+.meta{display:flex;gap:3cqw;flex-wrap:wrap;font-size:3cqw;color:var(--b);font-weight:600;margin-bottom:3cqw}
+.meta span{background:#EFE7D9;border-radius:99px;padding:1cqw 3cqw}
+</style>
+
+<style>
+.ck{display:grid;gap:2.4cqw;margin:2cqw 0}
+.ck .it{background:#F1EADF;border-radius:2.4cqw;padding:2.6cqw 3cqw}
+.ck .q{font-weight:600;margin-bottom:1.6cqw}
+.ck .op{display:flex;gap:1.6cqw;flex-wrap:wrap}
+.ck button{border:1.5px solid #CDBFA8;background:#fff;color:#3A443E;border-radius:99px;padding:1.4cqw 3.4cqw;font-size:3.1cqw;font-weight:600;cursor:pointer;min-height:36px}
+.ck button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ck .fb{font-size:3cqw;margin-top:1.4cqw;font-weight:600;display:none}
+.ck .it.ok .fb{display:block;color:#2F6B4F}
+.ck .it.no .fb{display:block;color:#9A4E1C}
+.key{background:#EAF1EC;border-radius:2.4cqw;padding:2.8cqw 3.4cqw;margin-bottom:3cqw}
+.key b{color:var(--g)}
+</style>
+<!-- 1 Sampul -->
+<section class="page" data-density="hard" data-title="Sampul">
+<div class="pc" style="padding:0;background:var(--g);color:#fff">
+<div style="padding:7cqw 6cqw 0">
+<svg viewBox="0 0 600 260" role="img" aria-label="Deretan bibit bakau baru ditanam di lumpur pesisir dengan ajir penanda, latar laut dan hutan mangrove">
+<rect width="600" height="260" rx="14" fill="#EAF0EC"/>
+<circle cx="500" cy="62" r="28" fill="#E8B866" opacity=".85"/>
+<g fill="#2F6B4F" opacity=".5"><ellipse cx="90" cy="120" rx="120" ry="34"/><ellipse cx="300" cy="126" rx="110" ry="26"/></g>
+<rect y="140" width="600" height="40" fill="#A8C6C0"/>
+<rect y="176" width="600" height="84" fill="#9C7D5C"/>
+<g>
+<g transform="translate(120 0)"><path d="M0 200 V160" stroke="#C9B48A" stroke-width="4"/><path d="M10 204 V172" stroke="#5B3A22" stroke-width="4"/><ellipse cx="4" cy="166" rx="12" ry="6" fill="#4E8A6A"/><ellipse cx="16" cy="168" rx="10" ry="5" fill="#4E8A6A"/></g>
+<g transform="translate(220 0)"><path d="M0 200 V160" stroke="#C9B48A" stroke-width="4"/><path d="M10 204 V170" stroke="#5B3A22" stroke-width="4"/><ellipse cx="4" cy="164" rx="12" ry="6" fill="#4E8A6A"/><ellipse cx="16" cy="166" rx="10" ry="5" fill="#4E8A6A"/></g>
+<g transform="translate(320 0)"><path d="M0 200 V160" stroke="#C9B48A" stroke-width="4"/><path d="M10 204 V168" stroke="#5B3A22" stroke-width="4"/><ellipse cx="4" cy="162" rx="12" ry="6" fill="#4E8A6A"/><ellipse cx="16" cy="164" rx="10" ry="5" fill="#4E8A6A"/></g>
+<g transform="translate(420 0)"><path d="M0 200 V160" stroke="#C9B48A" stroke-width="4"/><path d="M10 204 V172" stroke="#5B3A22" stroke-width="4"/><ellipse cx="4" cy="166" rx="12" ry="6" fill="#4E8A6A"/><ellipse cx="16" cy="168" rx="10" ry="5" fill="#4E8A6A"/></g>
+</g>
+<g fill="#fff" opacity=".6"><rect x="0" y="146" width="600" height="6" rx="3"/></g>
+</svg>
+</div>
+<div style="padding:6cqw 8cqw;display:flex;flex-direction:column;flex:1">
+<div style="font-size:3.2cqw;letter-spacing:.02em;color:#BFDCCB;font-weight:600">IPAS · Makhluk Hidup dan Lingkungannya</div>
+<h1 style="font-size:10cqw;line-height:1.04;margin:2.5cqw 0 3cqw;font-weight:800;letter-spacing:-.02em">Dari Kelas Kita untuk Pesisir Batam</h1>
+<div style="font-size:4cqw;color:#E9DCC6;font-weight:600">Pertemuan 7 · Upaya Mengatasi Kerusakan Lingkungan</div>
+<div style="margin-top:auto;font-size:3cqw;color:#BFDCCB">Kelas X SMK · SMK Negeri 8 Batam</div>
+</div>
+</div>
+</section>
+
+<!-- 2 Tujuan -->
+<section class="page" data-title="Tujuan dan peta konsep"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Tujuan</span></div>
+<h2>Tujuan dan peta konsep</h2>
+<div class="meta"><span>Waktu baca ±25 menit</span><span>14 halaman</span></div>
+<p>Setelah membaca flipbook ini, kamu dapat:</p>
+<ol style="margin:0 0 3cqw;padding-left:5cqw">
+<li>menjelaskan <em>penyebab</em> kerusakan lingkungan,</li>
+<li>menjelaskan <em>upaya mengatasinya</em>, termasuk pengelolaan sampah dan rehabilitasi mangrove, dan</li>
+<li>merancang <em>aksi sederhana</em> di sekolah.</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 360 170" role="img" aria-label="Peta konsep: kerusakan lingkungan punya penyebab alami dan manusia; upayanya pengelolaan sampah 3R, rehabilitasi ekosistem, dan kebijakan; berujung pada aksi sekolah">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="90" y="4" width="180" height="30" rx="10" fill="#1E4D3A"/><text x="180" y="24" font-size="12.5" font-weight="800" fill="#fff">Kerusakan lingkungan</text>
+<path d="M140 34 V46 M220 34 V46" stroke="#7A5233" stroke-width="2"/>
+<rect x="60" y="46" width="110" height="34" rx="9" fill="#EFE7D9"/><text x="115" y="61" font-size="10.5" font-weight="700" fill="#7A5233">Penyebab</text><text x="115" y="74" font-size="8.5" fill="#3A443E">alami · manusia</text>
+<rect x="190" y="46" width="110" height="34" rx="9" fill="#DCE8E0"/><text x="245" y="67" font-size="10.5" font-weight="700" fill="#1E4D3A">Upaya</text>
+<path d="M245 80 V92 M70 92 H330 M70 92 V100 M180 92 V100 M290 92 V100" stroke="#7A5233" stroke-width="2" fill="none"/>
+<rect x="14" y="100" width="112" height="30" rx="9" fill="#E3EEF0"/><text x="70" y="119" font-size="10" font-weight="700" fill="#2F6B74">pengelolaan sampah</text>
+<rect x="132" y="100" width="96" height="30" rx="9" fill="#E3EEF0"/><text x="180" y="119" font-size="10" font-weight="700" fill="#2F6B74">rehabilitasi</text>
+<rect x="234" y="100" width="112" height="30" rx="9" fill="#E3EEF0"/><text x="290" y="119" font-size="10" font-weight="700" fill="#2F6B74">kebijakan</text>
+<path d="M180 130 V140" stroke="#7A5233" stroke-width="2"/>
+<rect x="110" y="140" width="140" height="28" rx="9" fill="#F6E6CC"/><text x="180" y="159" font-size="11" font-weight="800" fill="#7A5233">Aksi di sekolah</text>
+</g>
+</svg>
+</figure>
+<div class="ft">2</div>
+</div></section>
+
+<!-- 3 Pemantik -->
+<section class="page" data-title="Pertanyaan pemantik"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Pemantik</span></div>
+<h2>Coba pikirkan dulu</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="Tempat sampah sekolah yang penuh sampah bercampur, lalu tanda panah ke truk sampah dan tanda tanya: lalu ke mana?">
+<rect width="360" height="150" rx="12" fill="#EEF3EF"/>
+<rect y="124" width="360" height="26" fill="#D8D2C4"/>
+<path d="M60 58 H150 L142 128 H68Z" fill="#5A7A6A"/>
+<rect x="54" y="50" width="102" height="10" rx="3" fill="#466356"/>
+<g><rect x="70" y="34" width="22" height="18" rx="3" fill="#F2E6B8" transform="rotate(-12 81 43)"/><path d="M96 40 q10 -12 22 0 q-6 12 -20 8z" fill="#D9534F"/><rect x="118" y="30" width="12" height="24" rx="4" fill="#E9F1F6" stroke="#8FA9B8"/><path d="M134 44 q8 -10 16 2z" fill="#E8B866"/></g>
+<g fill="#7A5233"><path d="M172 90 H222" stroke="#7A5233" stroke-width="3"/><path d="M228 90 l-10 -6 v12z"/></g>
+<rect x="236" y="74" width="66" height="34" rx="5" fill="#7C857F"/><rect x="302" y="84" width="26" height="24" rx="4" fill="#4A5566"/><circle cx="256" cy="112" r="8" fill="#1B241F"/><circle cx="312" cy="112" r="8" fill="#1B241F"/>
+<g font-family="Plus Jakarta Sans,sans-serif" font-weight="700" text-anchor="middle"><rect x="226" y="20" width="112" height="30" rx="8" fill="#fff" stroke="#C9BCA6"/><text x="282" y="40" font-size="12" fill="#1E4D3A">lalu ke mana?</text></g>
+</svg>
+</figure>
+<p>Sekolahmu menghasilkan banyak sampah setiap hari. Ada yang berpendapat cukup dengan membuang sampah ke tempat sampah, masalah lingkungan sudah selesai.</p>
+<p><em>Apakah kamu setuju? Apa yang sebenarnya terjadi pada sampah itu setelah diangkut dari sekolah?</em></p>
+<p style="font-size:3.1cqw;color:#5A645E">Jawab dengan jujur sesuai pemahamanmu sekarang. Jawabanmu tidak dinilai benar atau salah.</p>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Kirim jawaban di Google Classroom</a></div>
+<div class="ft">3</div>
+</div></section>
+
+<!-- 4 Penyebab -->
+<section class="page" data-title="Penyebab kerusakan lingkungan"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Penyebab</span></div>
+<h2>Penyebab kerusakan lingkungan</h2>
+<style>.two7{display:grid;grid-template-columns:1fr 1.4fr;gap:2.4cqw;margin:1cqw 0 3cqw;font-size:3.1cqw}.two7 div{border-radius:2.4cqw;padding:2.8cqw 3cqw}.two7 b{display:block;font-size:3.6cqw;margin-bottom:1cqw}.two7 ul{margin:0;padding-left:4cqw}</style>
+<div class="two7">
+<div style="background:#EFE7D9"><b style="color:#7A5233">Peristiwa alam</b><ul><li>gempa</li><li>banjir</li><li>letusan gunung api</li></ul></div>
+<div style="background:#DCE8E0"><b style="color:#1E4D3A">Kegiatan manusia</b><ul><li>pembukaan lahan</li><li>penimbunan pantai</li><li>penebangan mangrove</li><li>pembuangan sampah dan limbah</li><li>pembakaran bahan bakar fosil</li></ul></div>
+</div>
+<p>Sebagian besar kerusakan yang terjadi sekarang disebabkan <em>kegiatan manusia</em>.</p>
+<p>Kabar baiknya, kerusakan oleh manusia <em>dapat dikurangi</em>, karena berasal dari pilihan dan kebiasaan kita sendiri. Hal yang sudah kamu pelajari di Pertemuan 5 dan 6, yaitu penimbunan mangrove dan sampah plastik, termasuk di sini.</p>
+<div class="ft">4</div>
+</div></section>
+
+<!-- 5 3R -->
+<section class="page" data-title="Pengelolaan sampah: 3R"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>3R</span></div>
+<h2>Pengelolaan sampah: 3R</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="Piramida terbalik pengelolaan sampah: reduce paling diutamakan di atas, lalu reuse, recycle, pengolahan, dan TPA sebagai pilihan terakhir di bawah">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" font-weight="700">
+<path d="M40 4 H320 L298 32 H62Z" fill="#1E4D3A"/><text x="180" y="23" font-size="12" fill="#fff">Reduce · mengurangi</text>
+<path d="M64 34 H296 L274 62 H86Z" fill="#2F6B4F"/><text x="180" y="53" font-size="11.5" fill="#fff">Reuse · memakai kembali</text>
+<path d="M88 64 H272 L250 92 H110Z" fill="#4E8A6A"/><text x="180" y="83" font-size="11" fill="#fff">Recycle · daur ulang</text>
+<path d="M112 94 H248 L228 120 H132Z" fill="#C9B48A"/><text x="180" y="112" font-size="10.5" fill="#5B3A22">pengolahan</text>
+<path d="M134 122 H226 L210 146 H150Z" fill="#E2DACB"/><text x="180" y="139" font-size="10" fill="#7A5233">TPA</text>
+<text x="338" y="22" font-size="9" fill="#1E4D3A">utama</text><text x="342" y="140" font-size="9" fill="#7A5233">terakhir</text>
+</g>
+</svg>
+</figure>
+<p><em>Reduce</em>: mengurangi sampah sejak awal, misalnya membawa botol minum dan kotak bekal. <em>Reuse</em>: memakai kembali barang yang masih layak. <em>Recycle</em>: mendaur ulang sampah menjadi barang baru. Sampah organik dapat diolah menjadi <em>kompos</em>.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Daur ulang (recycle) bukan langkah utama. Langkah paling efektif adalah reduce, karena sampah yang tidak pernah dibuat tidak perlu diangkut, diolah, atau dibuang.</div>
+<div class="ft">5</div>
+</div></section>
+
+<!-- 6 Memilah + Cek Diri 1 -->
+<section class="page" data-title="Memilah sampah dan Cek Diri 1"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Memilah sampah</span></div>
+<h2>Memilah sampah</h2>
+<p>Sampah perlu dipilah sejak di sumbernya. Sampah yang dicampur sulit didaur ulang dan akhirnya menumpuk di tempat pemrosesan akhir.</p>
+<style>.bin7{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw;font-size:2.8cqw;margin-bottom:2cqw}.bin7 div{border-radius:2cqw;padding:2cqw 2.2cqw}.bin7 b{display:block;font-size:3.2cqw}</style>
+<div class="bin7">
+<div style="background:#DCE8E0"><b style="color:#1E4D3A">Organik</b>sisa makanan, daun</div>
+<div style="background:#E3EEF0"><b style="color:#2F6B74">Anorganik</b>botol plastik, kertas, kaleng</div>
+<div style="background:#F6DCD0"><b style="color:#9A4E1C">B3</b>baterai, lampu, kaleng semprot</div>
+</div>
+<h3 style="margin-top:0">Cek Diri 1</h3>
+<div class="ck" id="ck1"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ckgo" type="button">Periksa</button><button class="pg-btn alt" id="ckre" type="button">Ulangi</button></div>
+<p id="cksc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">6</div>
+</div></section>
+
+<!-- 7 Rehabilitasi -->
+<section class="page" data-title="Rehabilitasi mangrove"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Rehabilitasi</span></div>
+<h2>Rehabilitasi mangrove</h2>
+<p><em>Rehabilitasi mangrove</em> adalah upaya memulihkan hutan mangrove yang rusak, terutama dengan menanam kembali bibit bakau di lokasi yang sesuai.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 120" role="img" aria-label="Tahap rehabilitasi: pembibitan, penanaman di lumpur dengan ajir, perawatan dan pemantauan, hingga tumbuh menjadi pohon">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" font-size="9.5" font-weight="700">
+<rect x="0" y="80" width="360" height="40" rx="0" fill="#C9B48A" opacity=".6"/>
+<g transform="translate(46 0)"><rect x="-18" y="56" width="36" height="24" rx="4" fill="#7A5233"/><path d="M0 56 V36" stroke="#5B3A22" stroke-width="3"/><ellipse cx="0" cy="32" rx="9" ry="5" fill="#4E8A6A"/><text x="0" y="16" fill="#3A443E">pembibitan</text></g>
+<g transform="translate(136 0)"><path d="M-8 84 V44" stroke="#C9B48A" stroke-width="3"/><path d="M2 86 V50" stroke="#5B3A22" stroke-width="3"/><ellipse cx="2" cy="46" rx="10" ry="5" fill="#4E8A6A"/><text x="0" y="16" fill="#3A443E">penanaman</text></g>
+<g transform="translate(226 0)"><path d="M0 86 V40" stroke="#5B3A22" stroke-width="4"/><ellipse cx="0" cy="36" rx="18" ry="10" fill="#4E8A6A"/><circle cx="22" cy="56" r="7" fill="none" stroke="#2F6B74" stroke-width="2"/><path d="M27 61 l6 6" stroke="#2F6B74" stroke-width="2"/><text x="0" y="16" fill="#3A443E">dirawat, dipantau</text></g>
+<g transform="translate(316 0)"><path d="M0 70 V40 M0 58 Q-12 72 -16 86 M0 58 Q12 72 16 86" stroke="#5B3A22" stroke-width="4" fill="none"/><ellipse cx="0" cy="34" rx="26" ry="14" fill="#2F6B4F"/><text x="0" y="16" fill="#3A443E">tumbuh kuat</text></g>
+<g fill="#7A5233"><path d="M84 64 l7 -4 v8z"/><path d="M174 64 l7 -4 v8z"/><path d="M262 64 l7 -4 v8z"/></g>
+</g>
+</svg>
+</figure>
+<p>Di Batam, kegiatan penanaman mangrove sering melibatkan masyarakat pesisir, sekolah, dan komunitas peduli lingkungan. Mangrove yang pulih kembali menjadi rumah bagi kepiting dan ikan, menahan abrasi, dan menyimpan karbon biru.</p>
+<div class="ft">7</div>
+</div></section>
+
+<!-- 8 Menanam berhasil -->
+<section class="page" data-title="Menanam mangrove yang berhasil"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Rehabilitasi</span></div>
+<h2>Menanam saja tidak cukup</h2>
+<p style="margin-bottom:1.6cqw">Agar bibit bertahan hidup:</p>
+<style>.ok7{display:grid;gap:1.6cqw;margin-bottom:2.4cqw;font-size:3.1cqw}.ok7>div{display:flex;gap:2.4cqw;align-items:flex-start;background:#F1EADF;border-radius:2cqw;padding:2cqw 2.6cqw}.ok7>div>span{flex:none;width:6cqw;height:6cqw;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center;font-size:3cqw}</style>
+<div class="ok7">
+<div><span>1</span><div>Tanam di <em>zona pasang surut</em> yang sesuai dengan jenisnya.</div></div>
+<div><span>2</span><div>Lindungi bibit dari sampah dan arus kuat.</div></div>
+<div><span>3</span><div>Rawat dan pantau sampai tumbuh kuat.</div></div>
+<div><span>4</span><div>Hentikan <em>sumber kerusakan</em>, seperti penimbunan dan pembuangan sampah.</div></div>
+</div>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Menanam pohon sebanyak-banyaknya tidak otomatis memulihkan ekosistem. Jenis yang ditanam harus sesuai dengan tempatnya, dan penyebab kerusakan harus dihentikan, agar bibit dapat bertahan hidup.</div>
+<div class="ft">8</div>
+</div></section>
+
+<!-- 9 Aksi sekolah -->
+<section class="page" data-title="Merancang aksi sekolah"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Aksi sekolah</span></div>
+<h2>Merancang aksi sekolah</h2>
+<style>.st7{display:grid;gap:1.2cqw;font-size:2.95cqw;margin-bottom:2.4cqw}.st7 div{display:grid;grid-template-columns:24cqw 1fr;gap:2cqw;align-items:start;border-bottom:1px solid var(--line);padding-bottom:1.2cqw}.st7 b{color:var(--g)}</style>
+<div class="st7">
+<div><b>1. Temukan masalah</b><span>Kantin banyak menghasilkan gelas plastik.</span></div>
+<div><b>2. Cari penyebab</b><span>Minuman dijual dalam gelas sekali pakai.</span></div>
+<div><b>3. Tentukan aksi</b><span>Kampanye membawa tumbler dan kesepakatan dengan kantin.</span></div>
+<div><b>4. Bagi tugas dan jadwal</b><span>Tugas dan jadwal dibagi per kelas.</span></div>
+<div><b>5. Ukur hasilnya</b><span>Hitung gelas plastik per minggu sebelum dan sesudah aksi.</span></div>
+</div>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Aksi lingkungan tidak harus besar. Aksi kecil yang jelas, dilakukan bersama, dan diukur hasilnya lebih bermakna daripada rencana besar yang tidak berjalan.</div>
+<div class="ft">9</div>
+</div></section>
+
+<!-- 10 Cek Diri 2 -->
+<section class="page" data-title="Cek Diri 2"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Cek Diri 2</span></div>
+<h2>Cek Diri 2</h2>
+<div class="key" style="margin-bottom:2cqw"><b>Kasus.</b> Sebuah kelas ingin mengatasi sampah plastik yang menumpuk. Susun kegiatan berikut menjadi urutan langkah merancang aksi.</div>
+<p style="margin-bottom:1.6cqw">Pilih nomor langkah untuk setiap kegiatan, lalu tekan Periksa.</p>
+<div class="ck" id="ck2"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ck2go" type="button">Periksa</button><button class="pg-btn alt" id="ck2re" type="button">Ulangi</button></div>
+<p id="ck2sc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">10</div>
+</div></section>
+
+<!-- 11 Video -->
+<section class="page" data-title="Video"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Video</span></div>
+<h2>Tonton videonya</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 170" role="img" aria-label="Bingkai pemutar video">
+<rect width="360" height="170" rx="14" fill="#1E4D3A"/>
+<circle cx="180" cy="80" r="30" fill="#FBF8F2"/><path d="M171 64 L198 80 L171 96Z" fill="#1E4D3A"/>
+<rect x="24" y="142" width="312" height="5" rx="3" fill="#2F6B4F"/><rect x="24" y="142" width="96" height="5" rx="3" fill="#C8862A"/>
+</svg>
+</figure>
+<p id="vtxt">Video ±3,5 menit tentang cara mengelola sampah. Setelah itu, tonton juga video kedua tentang tata cara penanaman mangrove (±8 menit) dari Kemenko Infrastruktur dan Pembangunan Kewilayahan.</p>
+<p><em>Saat menonton, pikirkan satu aksi yang paling mungkin dilakukan kelasmu.</em></p>
+<div id="vid"></div>
+<div style="margin-top:2cqw"><a class="pg-btn alt" href="https://www.youtube.com/watch?v=i_R-G6f0wQw" target="_blank" rel="noopener">Video 2: Tata cara menanam mangrove</a></div>
+<div class="ft">11</div>
+</div></section>
+
+<!-- 12 Rangkuman -->
+<section class="page" data-title="Rangkuman"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Rangkuman</span></div>
+<h2>Rangkuman</h2>
+<style>.rs7{display:grid;gap:2.2cqw;font-size:3.05cqw}.rs7 div{border-radius:2cqw;padding:2.6cqw 3cqw}.rs7 b{display:block;font-size:3.5cqw;margin-bottom:.6cqw}</style>
+<div class="rs7">
+<div style="background:#EFE7D9"><b style="color:#7A5233">Penyebab</b>sebagian besar kerusakan lingkungan disebabkan kegiatan manusia.</div>
+<div style="background:#DCE8E0"><b style="color:#1E4D3A">Upaya</b>kurangi sampah (<em>reduce</em> lebih dahulu), pilah sejak sumber, olah sampah organik, rehabilitasi mangrove yang tepat, dan hentikan sumber kerusakan.</div>
+<div style="background:#E3EEF0"><b style="color:#2F6B74">Aksi sekolah</b>dirancang dari masalah nyata, dibagi tugasnya, dan diukur hasilnya.</div>
+</div>
+<div class="ft">12</div>
+</div></section>
+
+<!-- 13 Glosarium -->
+<section class="page" data-title="Glosarium"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Glosarium</span></div>
+<h2>Glosarium</h2>
+<style>.gl{margin:0}.gl dt{font-weight:800;color:var(--g);margin-top:1.8cqw}.gl dd{margin:.4cqw 0 0}</style>
+<dl class="gl">
+<dt>3R</dt><dd>Reduce (mengurangi), reuse (memakai kembali), recycle (mendaur ulang).</dd>
+<dt>Kompos</dt><dd>Pupuk hasil penguraian sampah organik.</dd>
+<dt>Rehabilitasi</dt><dd>Upaya memulihkan kondisi lingkungan yang rusak.</dd>
+<dt>Sampah B3</dt><dd>Sampah yang mengandung bahan berbahaya dan beracun.</dd>
+<dt>TPA</dt><dd>Tempat pemrosesan akhir sampah.</dd>
+<dt>Zona pasang surut</dt><dd>Wilayah pantai yang tergenang saat pasang dan kering saat surut.</dd>
+</dl>
+<div class="ft">13</div>
+</div></section>
+
+<!-- 14 Refleksi -->
+<section class="page" data-density="hard" data-title="Refleksi Diri"><div class="pc">
+<div class="hd"><span>Pertemuan 7</span><span>Refleksi Diri</span></div>
+<h2>Refleksi Diri</h2>
+<p style="font-size:3.2cqw">Jawab di fitur Pertanyaan Google Classroom paling lambat <b>pukul 23.59</b> hari ini.</p>
+<ol style="padding-left:5cqw;margin:0 0 3cqw;font-size:3.2cqw">
+<li>Seberapa yakin kamu memahami tujuan pembelajaran hari ini (1–4)? Apa buktinya?</li>
+<li>Bagian atau konsep mana yang masih membingungkanmu? Tuliskan secara spesifik.</li>
+<li>Bandingkan jawabanmu tentang membuang sampah ke tempat sampah sebelum kelas dengan pemahamanmu sekarang. Apa yang berubah atau ternyata keliru?</li>
+<li>Cara belajar mana yang paling membantumu hari ini (flipbook, video, aktivitas, atau diskusi)? Mengapa?</li>
+<li>Setelah tujuh pertemuan, apa yang akan kamu lakukan untuk terus memperbaiki cara belajarmu dan menjaga lingkungan di sekitarmu?</li>
+</ol>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Buka Google Classroom</a></div>
+<div class="ft">14</div>
+</div></section>
+
+</div></div>
+<nav class="ctrl" aria-label="Navigasi halaman">
+<button id="prev" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+<span class="n" id="num" aria-live="polite">1 / 14</span>
+<button id="next" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+/* Tautan video dari guru. Kosongkan bila video dilampirkan langsung di Materi Classroom. */
+const VIDEO_URL='https://www.youtube.com/watch?v=CGd3lgxReFE';
+const KEY='flip-p7-page';
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.page')];
+const N=pages.length;
+
+/* Cek Diri */
+const mk=(box,go,re,sc,CK,L,hint)=>{const pick={};
+$(box).innerHTML=CK.map((c,i)=>`<div class="it" id="${box}i${i}"><div class="q">${c.q}</div><div class="op" role="group" aria-label="${c.q}">${L.map(l=>`<button type="button" data-i="${i}" data-l="${l}" aria-pressed="false">${l}</button>`).join('')}</div><div class="fb" id="${box}f${i}"></div></div>`).join('');
+$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.i]=b.dataset.l;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$(box+'i'+b.dataset.i).className='it'});
+$(go).addEventListener('click',()=>{let ok=0;CK.forEach((c,i)=>{const p=pick[i];const r=p===c.a;ok+=r;$(box+'i'+i).className='it '+(r?'ok':'no');$(box+'f'+i).textContent=!p?'Belum dipilih.':r?'Tepat. '+c.w:'Belum tepat. '+hint});$(sc).textContent=ok+' dari '+CK.length+' tepat'});
+$(re).addEventListener('click',()=>{for(const k in pick)delete pick[k];CK.forEach((c,i)=>{$(box+'i'+i).className='it'});$(box).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));$(sc).textContent=''})};
+mk('ck1','ckgo','ckre','cksc',[{q:'(a) Kulit pisang',a:'Organik',w:'Kulit pisang mudah terurai dan dapat dijadikan kompos.'},{q:'(b) Baterai bekas',a:'B3',w:'Baterai mengandung logam berat sehingga harus dipisahkan.'},{q:'(c) Botol plastik',a:'Anorganik',w:'Botol plastik dapat dikumpulkan untuk didaur ulang.'},{q:'(d) Kertas fotokopi',a:'Anorganik',w:'Kertas bekas yang bersih dapat didaur ulang.'},{q:'(e) Daun kering',a:'Organik',w:'Daun kering mudah terurai dan bagus untuk kompos.'}],['Organik','Anorganik','B3'],'Apakah sampah ini mudah terurai, dapat didaur ulang, atau berbahaya?');
+mk('ck2','ck2go','ck2re','ck2sc',[{q:'(a) Menghitung jumlah sampah plastik setelah satu bulan',a:'Langkah 4',w:'Hasil aksi diukur di akhir.'},{q:'(b) Menemukan bahwa sampah plastik menumpuk di belakang kelas',a:'Langkah 1',w:'Aksi dimulai dari masalah nyata yang dilihat sendiri.'},{q:'(c) Membuat jadwal piket memilah sampah',a:'Langkah 3',w:'Aksi, tugas, dan jadwal disusun setelah penyebab diketahui.'},{q:'(d) Mencari tahu bahwa tidak ada tempat sampah terpilah',a:'Langkah 2',w:'Ini penyebab masalahnya.'}],['Langkah 1','Langkah 2','Langkah 3','Langkah 4'],'Urutannya: masalah, penyebab, aksi dan jadwal, lalu ukur hasil.');
+/* Video */
+$('vid').innerHTML=VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)?`<a class="pg-btn" href="${VIDEO_URL.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">Putar video di YouTube</a>`:'<p style="font-size:3.1cqw;color:#5A645E">Video dilampirkan guru di Materi Pertemuan 7 pada Google Classroom.</p>';
+{const fg=document.querySelector('svg[aria-label="Bingkai pemutar video"]');if(fg&&VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)){const a=document.createElement('a');a.href=VIDEO_URL;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Putar video di YouTube');a.style.display='block';fg.parentNode.insertBefore(a,fg);a.appendChild(fg)}}
+
+/* Daftar isi */
+$('toc').innerHTML=pages.map((p,i)=>`<option value="${i}">${i+1}. ${p.dataset.title}</option>`).join('');
+
+/* Buku */
+let start=0;try{start=Math.min(N-1,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){}
+const book=$('book');const stage=document.querySelector('.stage');
+const dims=()=>{const W=stage.clientWidth-20,H=window.innerHeight-document.querySelector('.bar').offsetHeight-document.querySelector('.ctrl').offsetHeight-34;const single=W<760;let w=Math.min(single?W:W/2,H*420/620,560);w=Math.max(240,Math.floor(w));return{w,h:Math.floor(w*620/420),single}};
+const D=dims();book.style.width=(D.single?D.w:D.w*2)+'px';book.style.height=D.h+'px';
+let pf=null;
+const sync=i=>{$('num').textContent=(i+1)+' / '+N;$('toc').value=String(i);$('prev').disabled=i<=0;$('next').disabled=i>=N-1;try{localStorage.setItem(KEY,String(i))}catch(e){}};
+if(window.St&&St.PageFlip){
+const touch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+document.body.classList.add('pf');
+pf=new St.PageFlip(book,{width:D.w,height:D.h,size:'fixed',showCover:true,usePortrait:true,autoSize:false,maxShadowOpacity:.35,mobileScrollSupport:false,disableFlipByClick:true,flippingTime:touch?550:700,startPage:start,useMouseEvents:!touch});
+if(touch){let sx=0,sy=0,on=false;
+book.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,select,input,textarea,a')){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?pf.flipNext():back()}},{passive:true});}
+pf.loadFromHTML(pages);pf.on('flip',e=>sync(e.data));sync(pf.getCurrentPageIndex());
+}else{book.style.width='min(560px,100%)';pages.forEach(p=>{p.style.aspectRatio='420/620';p.style.marginBottom='12px'});$('prev').hidden=$('next').hidden=true}
+const back=()=>{if(!pf)return;if(pf.getCurrentPageIndex()<=0)return;try{if(pf.getOrientation()==='portrait'){const r=pf.getRender().getRect();pf.flipController.flip({x:r.left+10,y:1})}else pf.flipPrev()}catch(e){pf.turnToPage(pf.getCurrentPageIndex()-1);sync(pf.getCurrentPageIndex())}};
+$('prev').addEventListener('click',back);
+$('next').addEventListener('click',()=>pf&&pf.flipNext());
+$('toc').addEventListener('change',()=>{const i=+$('toc').value;if(pf){pf.turnToPage(i);sync(i)}else pages[i].scrollIntoView()});
+document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.key==='ArrowRight'&&pf)pf.flipNext();if(e.key==='ArrowLeft')back()});
+const W0=window.innerWidth;let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(window.innerWidth-W0)>60)location.reload()},500)});
+}
+</script>
+</body>
+</html>

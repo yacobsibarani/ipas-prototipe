@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipbook Pertemuan 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 15–16-year-old SMK murid: calm, adult, clear
+   IDEA a printed field booklet about Batam's coast, bound like a real book with turning pages
+   PICTURE the open book itself; inside, flat line-and-fill diagrams (rings, coast section, table), no cartoons
+   COLOUR paper #FBF8F2, mangrove green #1E4D3A, mud brown #7A5233, one mango accent #C8862A
+   TYPE Plus Jakarta Sans 800 for titles, 400/500 for text
+   LAYOUT slim toolbar on top, book centred and as large as the screen allows, page controls under it; single page on phones */
+:root{color-scheme:light dark;--bg:light-dark(#E9E4DA,#151B17);--bar:light-dark(#ffffff,#1D2621);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--g:#1E4D3A;--b:#7A5233;--m:#C8862A;--paper:#FBF8F2;--pink:#1B241F;--line:#E2DACB}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body.pf{height:100dvh;overflow:hidden;overscroll-behavior:none}
+body.pf #book{touch-action:pan-y}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:var(--bar);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar b{font-weight:800;color:light-dark(var(--g),#8FC6A8)}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t span{color:var(--soft);font-size:14px}
+.bar select{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bar);color:var(--ink);max-width:46vw}
+.stage{flex:1;display:grid;place-items:center;padding:14px 10px 6px;min-height:0;overflow:hidden}
+#book{margin:0 auto}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 14px 14px}
+.ctrl button{min-width:48px;min-height:44px;border-radius:999px;border:0;background:var(--g);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl button:focus-visible,.bar select:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.ctrl .n{font-weight:600;color:var(--soft);min-width:9ch;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar .t span{display:none}}
+.ctrl button{white-space:nowrap}
+@media(max-width:430px){.ctrl{gap:8px;padding:8px 10px 12px}.ctrl button{padding:0 14px;font-size:15px}.ctrl .n{min-width:6ch}}
+</style>
+<header class="bar">
+<div class="t"><b>IPAS · Pertemuan 5</b> <span>Daur Biogeokimia</span></div>
+<label for="toc" style="position:absolute;left:-9999px">Pilih halaman</label>
+<select id="toc" aria-label="Daftar isi"></select>
+</header>
+<div class="stage"><div id="book">
+
+<style>
+.page{background:var(--paper);color:var(--pink);overflow:hidden;container-type:size}
+.pc{height:100%;display:flex;flex-direction:column;padding:6.5cqw 7cqw 5cqw;font-size:3.45cqw;line-height:1.5;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+.hd{display:flex;justify-content:space-between;font-size:2.7cqw;color:#7C857F;border-bottom:1px solid var(--line);padding-bottom:1.6cqw;margin-bottom:4cqw;font-weight:500}
+.ft{margin-top:auto;padding-top:2cqw;font-size:2.7cqw;color:#7C857F;text-align:right}
+.page h2{font-size:6.6cqw;line-height:1.12;margin:0 0 3cqw;color:var(--g);font-weight:800;letter-spacing:-.01em}
+.page h3{font-size:4cqw;margin:3cqw 0 1.5cqw;color:var(--b);font-weight:700}
+.page p{margin:0 0 2.6cqw}
+.page em{font-style:normal;font-weight:700;color:var(--g)}
+.warn{border-left:1.2cqw solid var(--m);background:#F6EBDA;padding:2.6cqw 3.4cqw;border-radius:0 2cqw 2cqw 0;margin:2.4cqw 0}
+.warn strong{display:block;color:var(--b);font-size:3.2cqw;margin-bottom:.6cqw}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:2cqw;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:2.4cqw;padding:2.6cqw 4.4cqw;font-size:3.4cqw;border:0;cursor:pointer;min-height:44px}
+.pg-btn.alt{background:#EFE7D9;color:var(--b)}
+.pg-btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.fig{margin:2cqw 0 3cqw}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:2.8cqw;color:#6C756F;margin-top:1.4cqw}
+.meta{display:flex;gap:3cqw;flex-wrap:wrap;font-size:3cqw;color:var(--b);font-weight:600;margin-bottom:3cqw}
+.meta span{background:#EFE7D9;border-radius:99px;padding:1cqw 3cqw}
+</style>
+
+<style>
+.ck{display:grid;gap:2.4cqw;margin:2cqw 0}
+.ck .it{background:#F1EADF;border-radius:2.4cqw;padding:2.6cqw 3cqw}
+.ck .q{font-weight:600;margin-bottom:1.6cqw}
+.ck .op{display:flex;gap:1.6cqw;flex-wrap:wrap}
+.ck button{border:1.5px solid #CDBFA8;background:#fff;color:#3A443E;border-radius:99px;padding:1.4cqw 3.4cqw;font-size:3.1cqw;font-weight:600;cursor:pointer;min-height:36px}
+.ck button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ck .fb{font-size:3cqw;margin-top:1.4cqw;font-weight:600;display:none}
+.ck .it.ok .fb{display:block;color:#2F6B4F}
+.ck .it.no .fb{display:block;color:#9A4E1C}
+.key{background:#EAF1EC;border-radius:2.4cqw;padding:2.8cqw 3.4cqw;margin-bottom:3cqw}
+.key b{color:var(--g)}
+</style>
+<!-- 1 Sampul -->
+<section class="page" data-density="hard" data-title="Sampul">
+<div class="pc" style="padding:0;background:var(--g);color:#fff">
+<div style="padding:7cqw 6cqw 0">
+<svg viewBox="0 0 600 260" role="img" aria-label="Hutan mangrove pada pagi berkabut dengan langit, matahari, dan laut">
+<defs><linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E7D3"/><stop offset="1" stop-color="#E7F0F2"/></linearGradient></defs>
+<rect width="600" height="260" rx="14" fill="url(#sky5)"/>
+<circle cx="470" cy="70" r="30" fill="#E8B866" opacity=".85"/>
+<rect y="170" width="600" height="90" fill="#9CC3BE"/>
+<g fill="#4E8A6A" opacity=".55"><ellipse cx="420" cy="160" rx="120" ry="26"/><ellipse cx="560" cy="164" rx="80" ry="20"/></g>
+<g fill="#2F6B4F"><ellipse cx="110" cy="96" rx="90" ry="44"/><ellipse cx="230" cy="110" rx="70" ry="34"/><ellipse cx="40" cy="120" rx="50" ry="26"/></g>
+<g stroke="#5B3A22" stroke-width="5" fill="none" stroke-linecap="round"><path d="M110 132 V176 M110 146 Q84 168 76 204 M110 146 Q136 168 144 204 M110 160 Q98 184 96 204"/><path d="M230 140 V178 M230 150 Q212 176 206 204 M230 150 Q252 176 258 204"/></g>
+<g fill="#fff" opacity=".55"><rect x="0" y="150" width="600" height="10" rx="5"/><rect x="60" y="182" width="380" height="8" rx="4"/></g>
+<g stroke="#fff" stroke-width="2.5" fill="none" opacity=".9" stroke-linecap="round"><path d="M330 120 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0"/><path d="M372 98 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0"/></g>
+</svg>
+</div>
+<div style="padding:6cqw 8cqw;display:flex;flex-direction:column;flex:1">
+<div style="font-size:3.2cqw;letter-spacing:.02em;color:#BFDCCB;font-weight:600">IPAS · Makhluk Hidup dan Lingkungannya</div>
+<h1 style="font-size:10cqw;line-height:1.04;margin:2.5cqw 0 3cqw;font-weight:800;letter-spacing:-.02em">Atom yang Sama, Berkeliling Tanpa Henti</h1>
+<div style="font-size:4cqw;color:#E9DCC6;font-weight:600">Pertemuan 5 · Daur Biogeokimia</div>
+<div style="margin-top:auto;font-size:3cqw;color:#BFDCCB">Kelas X SMK · SMK Negeri 8 Batam</div>
+</div>
+</div>
+</section>
+
+<!-- 2 Tujuan -->
+<section class="page" data-title="Tujuan dan peta konsep"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Tujuan</span></div>
+<h2>Tujuan dan peta konsep</h2>
+<div class="meta"><span>Waktu baca ±30 menit</span><span>14 halaman</span></div>
+<p>Setelah membaca flipbook ini, kamu dapat menjelaskan:</p>
+<ol style="margin:0 0 3cqw;padding-left:5cqw">
+<li><em>daur air</em>,</li>
+<li><em>daur karbon</em>, dan</li>
+<li><em>daur nitrogen</em>,</li>
+</ol>
+<p style="margin-top:-1cqw">serta peran makhluk hidup dalam setiap daur.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 170" role="img" aria-label="Peta konsep: daur biogeokimia adalah perputaran unsur antara makhluk hidup, bumi, dan proses kimia; terdiri atas daur air, daur karbon, dan daur nitrogen">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="90" y="4" width="180" height="36" rx="10" fill="#1E4D3A"/><text x="180" y="27" fill="#fff" font-size="13.5" font-weight="700">Daur biogeokimia</text>
+<g font-size="10.5" fill="#3A443E"><text x="180" y="58">perputaran unsur antara</text><text x="180" y="72"><tspan font-weight="700" fill="#1E4D3A">bio</tspan> (makhluk hidup) · <tspan font-weight="700" fill="#7A5233">geo</tspan> (bumi) · <tspan font-weight="700" fill="#2F6B74">kimia</tspan></text></g>
+<path d="M180 80 V94 M60 94 H300 M60 94 V108 M180 94 V108 M300 94 V108" stroke="#7A5233" stroke-width="2" fill="none"/>
+<rect x="10" y="108" width="100" height="34" rx="9" fill="#E3EEF0"/><text x="60" y="130" font-size="12.5" font-weight="700" fill="#2F6B74">Daur air</text>
+<rect x="130" y="108" width="100" height="34" rx="9" fill="#DCE8E0"/><text x="180" y="130" font-size="12.5" font-weight="700" fill="#1E4D3A">Daur karbon</text>
+<rect x="250" y="108" width="100" height="34" rx="9" fill="#EFE7D9"/><text x="300" y="130" font-size="12.5" font-weight="700" fill="#7A5233">Daur nitrogen</text>
+<g font-size="9.5" fill="#5A645E"><text x="60" y="160">H₂O</text><text x="180" y="160">CO₂ dan C</text><text x="300" y="160">N₂, amonium, nitrat</text></g>
+</g>
+</svg>
+</figure>
+<div class="ft">2</div>
+</div></section>
+
+<!-- 3 Pemantik -->
+<section class="page" data-title="Pertanyaan pemantik"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Pemantik</span></div>
+<h2>Coba pikirkan dulu</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="Pohon bakau besar dengan tanda tanya: dari mana asal kayu ini, dari tanah, air, atau udara">
+<rect width="360" height="150" rx="12" fill="#EEF3EF"/>
+<rect y="112" width="360" height="38" fill="#9C7D5C"/><rect y="104" width="360" height="10" fill="#8FBDB8"/>
+<ellipse cx="120" cy="44" rx="78" ry="36" fill="#2F6B4F"/>
+<g stroke="#5B3A22" stroke-width="7" fill="none" stroke-linecap="round"><path d="M120 76 V108 M120 88 Q92 108 84 132 M120 88 Q148 108 156 132 M120 98 Q108 118 106 132"/></g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-weight="700" text-anchor="middle">
+<rect x="226" y="22" width="122" height="30" rx="8" fill="#fff" stroke="#C9BCA6"/><text x="287" y="42" font-size="12" fill="#1E4D3A">dari mana kayu ini?</text>
+<g font-size="11"><rect x="226" y="62" width="58" height="22" rx="6" fill="#EFE7D9"/><text x="255" y="77" fill="#7A5233">tanah?</text>
+<rect x="290" y="62" width="58" height="22" rx="6" fill="#E3EEF0"/><text x="319" y="77" fill="#2F6B74">air?</text>
+<rect x="258" y="88" width="58" height="22" rx="6" fill="#DCE8E0"/><text x="287" y="103" fill="#1E4D3A">udara?</text></g>
+</g>
+</svg>
+</figure>
+<p>Pohon bakau yang besar memiliki batang dan akar yang sangat berat.</p>
+<p><em>Menurutmu, dari mana sebagian besar bahan penyusun kayu pohon itu berasal: dari tanah, dari air, atau dari udara? Jelaskan alasanmu.</em></p>
+<p style="font-size:3.1cqw;color:#5A645E">Jawab dengan jujur sesuai pemahamanmu sekarang. Jawabanmu tidak dinilai benar atau salah.</p>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Kirim jawaban di Google Classroom</a></div>
+<div class="ft">3</div>
+</div></section>
+
+<!-- 4 Apa itu -->
+<section class="page" data-title="Apa itu daur biogeokimia?"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Konsep dasar</span></div>
+<h2>Apa itu daur biogeokimia?</h2>
+<p><em>Daur biogeokimia</em> adalah perputaran unsur kimia, seperti karbon, nitrogen, dan hidrogen dalam air, dari lingkungan ke makhluk hidup, lalu kembali lagi ke lingkungan.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="Perbandingan: energi mengalir satu arah dari matahari dan lepas sebagai panas, sedangkan unsur kimia berputar antara lingkungan dan makhluk hidup">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" font-weight="700">
+<rect x="6" y="6" width="168" height="138" rx="12" fill="#F6E6CC"/><text x="90" y="28" font-size="12.5" fill="#7A5233">Energi</text>
+<circle cx="34" cy="72" r="14" fill="#E0A13A"/><path d="M52 72 H134" stroke="#7A5233" stroke-width="3"/><path d="M140 72 l-10 -6 v12z" fill="#7A5233"/>
+<text x="90" y="104" font-size="10.5" fill="#3A443E" font-weight="600">mengalir satu arah,</text><text x="90" y="118" font-size="10.5" fill="#3A443E" font-weight="600">akhirnya lepas sebagai panas</text>
+<rect x="186" y="6" width="168" height="138" rx="12" fill="#DCE8E0"/><text x="270" y="28" font-size="12.5" fill="#1E4D3A">Unsur kimia</text>
+<path d="M232 72 a38 24 0 1 1 76 0" fill="none" stroke="#1E4D3A" stroke-width="3"/><path d="M308 72 l-6 -10 l10 2z" fill="#1E4D3A"/>
+<path d="M308 78 a38 24 0 1 1 -76 0" fill="none" stroke="#1E4D3A" stroke-width="3"/><path d="M232 78 l6 10 l-10 -2z" fill="#1E4D3A"/>
+<text x="270" y="64" font-size="9.5" fill="#1E4D3A">lingkungan</text><text x="270" y="92" font-size="9.5" fill="#1E4D3A">makhluk hidup</text>
+<text x="270" y="118" font-size="10.5" fill="#3A443E" font-weight="600">terus berputar</text>
+</g>
+</svg>
+</figure>
+<p>Berbeda dengan energi yang mengalir satu arah, unsur-unsur ini <em>terus berputar</em>. Atom karbon di tubuhmu hari ini mungkin pernah menjadi bagian dari daun bakau atau gas di udara.</p>
+<div class="ft">4</div>
+</div></section>
+
+<!-- 5 Daur air -->
+<section class="page" data-title="Daur air"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Daur air</span></div>
+<h2>Daur air</h2>
+<figure class="fig" style="margin:1cqw 0 2cqw">
+<svg viewBox="0 0 360 190" role="img" aria-label="Daur air di Batam: air laut menguap (evaporasi), air dari daun menguap (transpirasi), uap mengembun menjadi awan (kondensasi), hujan turun (presipitasi), air mengalir di permukaan dan meresap ke tanah, lalu kembali ke laut">
+<rect width="360" height="190" rx="12" fill="#EEF4F6"/>
+<circle cx="36" cy="30" r="16" fill="#E0A13A"/>
+<path d="M0 140 H150 L170 190 H0Z" fill="#7FB1C2"/>
+<path d="M150 140 Q200 118 360 122 V190 H170Z" fill="#9C7D5C"/>
+<path d="M170 190 L150 140 Q200 118 360 122 V136 Q220 132 176 150Z" fill="#6E9A5E"/>
+<rect x="290" y="96" width="20" height="28" fill="#B9B4AA"/><rect x="314" y="86" width="26" height="38" fill="#A8A398"/>
+<ellipse cx="236" cy="92" rx="26" ry="18" fill="#2F6B4F"/><rect x="233" y="104" width="6" height="22" fill="#5B3A22"/>
+<g fill="#fff"><ellipse cx="250" cy="32" rx="46" ry="16"/><ellipse cx="220" cy="38" rx="26" ry="12"/><ellipse cx="282" cy="38" rx="28" ry="12"/></g>
+<g stroke="#2F6B74" stroke-width="2.2" fill="none" stroke-linecap="round">
+<path d="M70 132 V70" stroke-dasharray="4 4"/><path d="M232 72 Q222 60 216 52" stroke-dasharray="4 4"/>
+<path d="M262 52 L272 72 M278 52 L288 72 M294 52 L304 72"/>
+<path d="M330 140 Q260 150 176 160"/><path d="M260 150 V176" stroke-dasharray="3 3"/>
+</g>
+<g fill="#2F6B74"><path d="M70 64 l-5 9 h10z"/><path d="M214 48 l7 2 l-8 6z"/><path d="M176 160 l9 -6 l1 9z"/><path d="M260 182 l-4 -8 h8z"/></g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="9.8" font-weight="700" fill="#1B241F">
+<text x="78" y="100">evaporasi</text><text x="152" y="66">transpirasi</text><text x="214" y="12">kondensasi (awan)</text><text x="306" y="66">hujan</text><text x="300" y="54" font-size="8.5" fill="#5A645E">(presipitasi)</text>
+<text x="262" y="162">aliran permukaan</text><text x="268" y="186">peresapan</text><text x="10" y="170" fill="#fff">laut</text><text x="300" y="132" font-size="9" fill="#fff">beton</text>
+</g>
+</svg>
+</figure>
+<p style="font-size:3.05cqw">Panas matahari menguapkan air laut dan air dari daun. Uap air naik, mendingin, dan mengembun menjadi awan, lalu turun sebagai hujan. Air hujan mengalir di permukaan atau meresap ke tanah, lalu kembali ke laut.</p>
+<p style="font-size:3.05cqw">Hutan dan tanah terbuka membantu air <em>meresap</em>; permukaan yang tertutup beton membuat air langsung mengalir dan mudah menimbulkan <em>genangan</em>.</p>
+<div class="ft">5</div>
+</div></section>
+
+<!-- 6 Daur karbon -->
+<section class="page" data-title="Daur karbon"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Daur karbon</span></div>
+<h2>Daur karbon</h2>
+<figure class="fig" style="margin:1cqw 0 2cqw">
+<svg viewBox="0 0 360 190" role="img" aria-label="Daur karbon: CO2 di udara diserap tumbuhan melalui fotosintesis; tumbuhan dimakan hewan; respirasi tumbuhan dan hewan mengembalikan CO2; makhluk hidup mati diuraikan pengurai menjadi CO2; sebagian menjadi bahan bakar fosil yang dibakar dan melepaskan CO2">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="120" y="6" width="120" height="32" rx="10" fill="#E3EEF0"/><text x="180" y="27" font-size="13" font-weight="800" fill="#2F6B74">CO₂ di udara</text>
+<rect x="10" y="84" width="88" height="34" rx="9" fill="#DCE8E0"/><text x="54" y="105" font-size="11" font-weight="700" fill="#1E4D3A">Tumbuhan</text>
+<rect x="136" y="84" width="88" height="34" rx="9" fill="#F1EADF"/><text x="180" y="105" font-size="11" font-weight="700" fill="#7A5233">Hewan</text>
+<rect x="262" y="84" width="88" height="34" rx="9" fill="#EFE7D9"/><text x="306" y="101" font-size="10.5" font-weight="700" fill="#7A5233">Pembakaran</text><text x="306" y="113" font-size="9" fill="#5A645E">kendaraan, pabrik</text>
+<rect x="70" y="150" width="96" height="30" rx="9" fill="#E9E2D4"/><text x="118" y="169" font-size="10.5" font-weight="700" fill="#5A645E">Pengurai</text>
+<rect x="210" y="150" width="120" height="30" rx="9" fill="#E9E2D4"/><text x="270" y="169" font-size="10.5" font-weight="700" fill="#5A645E">Bahan bakar fosil</text>
+<g stroke-width="2.2" fill="none">
+<path d="M128 38 Q60 50 50 82" stroke="#1E4D3A"/><path d="M68 84 Q90 60 136 38" stroke="#7A5233" stroke-dasharray="4 3"/>
+<path d="M98 101 H134" stroke="#1E4D3A"/><path d="M190 84 Q196 60 196 40" stroke="#7A5233" stroke-dasharray="4 3"/>
+<path d="M306 84 Q300 50 238 30" stroke="#7A5233" stroke-dasharray="4 3"/>
+<path d="M54 118 Q60 140 80 150" stroke="#5A645E"/><path d="M180 118 Q170 140 150 150" stroke="#5A645E"/>
+<path d="M118 150 Q140 70 168 40" stroke="#7A5233" stroke-dasharray="4 3"/>
+<path d="M270 150 V120" stroke="#5A645E"/>
+</g>
+<g fill="#1E4D3A"><path d="M50 82 l-4 -9 l9 1z"/><path d="M134 101 l-9 -5 v10z"/></g>
+<g fill="#7A5233"><path d="M136 38 l-10 1 l5 8z"/><path d="M196 40 l-4 9 h8z"/><path d="M238 30 l9 6 l-10 4z"/><path d="M168 40 l-2 10 l-7 -6z"/></g>
+<g fill="#5A645E"><path d="M80 150 l-10 -1 l6 -7z"/><path d="M150 150 l10 -1 l-6 -7z"/><path d="M270 120 l-4 9 h8z"/></g>
+<g font-size="9.3" font-weight="700"><text x="40" y="56" fill="#1E4D3A">fotosintesis</text><text x="116" y="96" fill="#1E4D3A">dimakan</text><text x="112" y="70" fill="#7A5233">respirasi</text><text x="222" y="64" fill="#7A5233">respirasi</text><text x="292" y="52" fill="#7A5233">CO₂</text><text x="92" y="132" fill="#7A5233" font-size="8.8">penguraian</text><text x="40" y="146" fill="#5A645E">mati</text></g>
+</g>
+</svg>
+</figure>
+<p style="font-size:3.05cqw">Tumbuhan mengambil CO₂ dari udara melalui <em>fotosintesis</em> dan mengubahnya menjadi glukosa, lalu menjadi kayu, daun, dan akar. Hewan memperoleh karbon dengan memakan tumbuhan. <em>Respirasi</em>, penguraian, dan pembakaran bahan bakar fosil mengembalikan CO₂ ke udara.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Sebagian besar bahan kayu pohon tidak berasal dari tanah, tetapi dari CO₂ di udara yang diubah melalui fotosintesis. Dari tanah, tumbuhan terutama mengambil air dan sedikit zat hara.</div>
+<div class="ft">6</div>
+</div></section>
+
+<!-- 7 Karbon biru -->
+<section class="page" data-title="Mangrove, gudang karbon"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Karbon biru</span></div>
+<h2>Mangrove, gudang karbon di pesisir</h2>
+<figure class="fig" style="margin:1cqw 0 2cqw">
+<svg viewBox="0 0 360 150" role="img" aria-label="Penampang mangrove: karbon tersimpan di daun, batang, akar, dan lumpur di bawahnya yang miskin oksigen">
+<rect width="360" height="150" rx="12" fill="#EEF4F6"/>
+<rect y="70" width="360" height="16" fill="#9CC3BE"/>
+<rect y="84" width="360" height="66" fill="#7A6148"/>
+<ellipse cx="110" cy="30" rx="70" ry="24" fill="#2F6B4F"/>
+<g stroke="#5B3A22" stroke-width="5" fill="none" stroke-linecap="round"><path d="M110 50 V84 M110 60 Q86 76 80 92 M110 60 Q134 76 140 92 M110 70 Q100 82 98 92"/></g>
+<g fill="#2B1E12" opacity=".75"><circle cx="40" cy="104" r="3"/><circle cx="70" cy="120" r="3.5"/><circle cx="104" cy="110" r="3"/><circle cx="130" cy="132" r="3.5"/><circle cx="160" cy="114" r="3"/><circle cx="190" cy="128" r="3.5"/><circle cx="58" cy="138" r="3"/><circle cx="96" cy="140" r="3"/><circle cx="150" cy="142" r="3"/><circle cx="20" cy="124" r="3"/></g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="10.5">
+<text x="196" y="28" fill="#1E4D3A">karbon di daun, batang, akar</text>
+<text x="210" y="112" fill="#fff">karbon di lumpur</text><text x="210" y="126" fill="#E9DCC6" font-size="9.5" font-weight="600">miskin oksigen, terurai lambat</text>
+<text x="244" y="80" fill="#2F6B74" font-size="9.5">air payau</text>
+</g>
+<path d="M190 30 H176" stroke="#1E4D3A" stroke-width="2"/><path d="M206 108 H196" stroke="#fff" stroke-width="2"/>
+</svg>
+</figure>
+<p style="font-size:3.05cqw">Hutan mangrove menyimpan karbon di batang dan daunnya, juga di <em>lumpur</em> di bawahnya. Lumpur yang tergenang miskin oksigen, sehingga sisa daun dan akar terurai sangat lambat dan karbonnya tersimpan lama. Karbon di ekosistem pesisir seperti mangrove dan lamun disebut <em>karbon biru</em>. Jika mangrove ditebang dan lumpurnya ditimbun, karbon itu dapat terlepas kembali sebagai CO₂.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Tumbuhan juga bernapas (respirasi) dan mengeluarkan CO₂, siang dan malam. Hanya saja, pada siang hari CO₂ yang diserap untuk fotosintesis lebih banyak daripada yang dikeluarkan.</div>
+<div class="ft">7</div>
+</div></section>
+
+<!-- 8 Cek Diri 1 -->
+<section class="page" data-title="Cek Diri 1"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Cek Diri 1</span></div>
+<h2>Cek Diri 1</h2>
+<p style="margin-bottom:1.6cqw">Ke mana proses ini memindahkan karbon? Pilih, lalu tekan Periksa.</p>
+<div class="ck" id="ck1"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ckgo" type="button">Periksa</button><button class="pg-btn alt" id="ckre" type="button">Ulangi</button></div>
+<p id="cksc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">8</div>
+</div></section>
+
+<!-- 9 Daur nitrogen -->
+<section class="page" data-title="Daur nitrogen"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Daur nitrogen</span></div>
+<h2>Daur nitrogen</h2>
+<figure class="fig" style="margin:1cqw 0 2cqw">
+<svg viewBox="0 0 360 200" role="img" aria-label="Daur nitrogen: N2 di udara diikat bakteri Rhizobium di bintil akar dan oleh petir menjadi amonium; nitrifikasi oleh bakteri mengubah amonium menjadi nitrat; nitrat diserap akar tumbuhan menjadi protein; hewan memakan tumbuhan; sisa makhluk hidup dan urine diuraikan menjadi amonium (amonifikasi); denitrifikasi mengubah nitrat kembali menjadi N2">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="120" y="4" width="120" height="30" rx="10" fill="#E3EEF0"/><text x="180" y="24" font-size="12.5" font-weight="800" fill="#2F6B74">N₂ di udara (±78%)</text>
+<rect x="14" y="80" width="100" height="40" rx="9" fill="#DCE8E0"/><text x="64" y="97" font-size="11" font-weight="700" fill="#1E4D3A">Tumbuhan</text><text x="64" y="111" font-size="9" fill="#3A443E">membentuk protein</text>
+<rect x="14" y="150" width="100" height="40" rx="9" fill="#F1EADF"/><text x="64" y="167" font-size="11" font-weight="700" fill="#7A5233">Hewan</text><text x="64" y="181" font-size="9" fill="#3A443E">sisa tubuh, urine</text>
+<rect x="150" y="150" width="88" height="40" rx="9" fill="#EFE7D9"/><text x="194" y="167" font-size="11" font-weight="700" fill="#7A5233">Amonium</text><text x="194" y="181" font-size="9" fill="#3A443E">NH₄⁺ di tanah</text>
+<rect x="262" y="96" width="88" height="40" rx="9" fill="#EFE7D9"/><text x="306" y="113" font-size="11" font-weight="700" fill="#7A5233">Nitrat</text><text x="306" y="127" font-size="9" fill="#3A443E">NO₃⁻ di tanah</text>
+<g stroke-width="2.2" fill="none">
+<path d="M150 30 Q130 90 168 150" stroke="#1E4D3A"/>
+<path d="M238 160 Q270 150 292 138" stroke="#7A5233"/>
+<path d="M262 116 H116" stroke="#1E4D3A"/>
+<path d="M64 120 V150" stroke="#1E4D3A"/>
+<path d="M114 170 H150" stroke="#5A645E"/>
+<path d="M314 96 Q300 40 240 22" stroke="#2F6B74" stroke-dasharray="4 3"/>
+</g>
+<g fill="#1E4D3A"><path d="M168 150 l-2 -10 l-6 6z"/><path d="M116 116 l9 -5 v10z"/><path d="M64 150 l-5 -9 h10z"/></g>
+<path d="M292 138 l-10 1 l5 -8z" fill="#7A5233"/><path d="M150 170 l-9 -5 v10z" fill="#5A645E"/><path d="M240 22 l9 7 l-10 3z" fill="#2F6B74"/>
+<g font-size="9.3" font-weight="700"><text x="184" y="62" fill="#1E4D3A">fiksasi</text><text x="184" y="74" fill="#5A645E" font-weight="600" font-size="8.5">bakteri, petir</text><text x="300" y="164" fill="#7A5233">nitrifikasi</text><text x="190" y="110" fill="#1E4D3A">diserap akar</text><text x="132" y="196" fill="#5A645E">amonifikasi</text><text x="88" y="140" fill="#1E4D3A">dimakan</text><text x="320" y="56" fill="#2F6B74">denitrifikasi</text></g>
+</g>
+</svg>
+</figure>
+<p style="font-size:3cqw">Udara mengandung sekitar 78% gas N₂, tetapi tumbuhan tidak dapat memakainya langsung. Bakteri pengikat nitrogen, misalnya <i>Rhizobium</i> di bintil akar kacang-kacangan, mengubah N₂ menjadi amonium. Bakteri lain mengubah amonium menjadi nitrat yang diserap akar. Pengurai mengembalikan nitrogen dari sisa makhluk hidup, dan bakteri denitrifikasi melepaskannya lagi ke udara.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Tumbuhan tidak menyerap nitrogen dari udara melalui daun. Tumbuhan menyerap nitrogen dalam bentuk nitrat atau amonium dari tanah melalui akar, dengan bantuan bakteri.</div>
+<div class="ft">9</div>
+</div></section>
+
+<!-- 10 Cek Diri 2 -->
+<section class="page" data-title="Cek Diri 2"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Cek Diri 2</span></div>
+<h2>Cek Diri 2</h2>
+<div class="key" style="margin-bottom:2cqw"><b>Kasus.</b> Petani menanam kacang tanah di sela-sela tanaman jagung, dan tanahnya menjadi lebih subur. Proses apa saja yang terjadi?</div>
+<p style="margin-bottom:1.6cqw">Tentukan nama prosesnya, lalu tekan Periksa.</p>
+<div class="ck" id="ck2"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ck2go" type="button">Periksa</button><button class="pg-btn alt" id="ck2re" type="button">Ulangi</button></div>
+<p id="ck2sc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">10</div>
+</div></section>
+
+<!-- 11 Video -->
+<section class="page" data-title="Video"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Video</span></div>
+<h2>Tonton videonya</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 170" role="img" aria-label="Bingkai pemutar video">
+<rect width="360" height="170" rx="14" fill="#1E4D3A"/>
+<circle cx="180" cy="80" r="30" fill="#FBF8F2"/><path d="M171 64 L198 80 L171 96Z" fill="#1E4D3A"/>
+<rect x="24" y="142" width="312" height="5" rx="3" fill="#2F6B4F"/><rect x="24" y="142" width="96" height="5" rx="3" fill="#C8862A"/>
+</svg>
+</figure>
+<p id="vtxt">Video ±23 menit dari GIA Academy. Fokuskan pada bagian <b>daur air</b>, <b>daur karbon</b>, dan <b>daur nitrogen</b>; bagian daur lain boleh ditonton sebagai tambahan.</p>
+<p><em>Saat menonton, tandai bagian mana yang melibatkan makhluk hidup.</em></p>
+<div id="vid"></div>
+<div class="ft">11</div>
+</div></section>
+
+<!-- 12 Rangkuman -->
+<section class="page" data-title="Rangkuman"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Rangkuman</span></div>
+<h2>Rangkuman</h2>
+<style>.rs5{display:grid;gap:2.2cqw;font-size:3.05cqw}.rs5 div{border-radius:2cqw;padding:2.6cqw 3cqw}.rs5 b{display:block;font-size:3.5cqw;margin-bottom:.6cqw}</style>
+<div class="rs5">
+<div style="background:#E3EEF0"><b style="color:#2F6B74">Daur air</b>evaporasi, transpirasi, kondensasi, presipitasi, lalu air mengalir dan meresap kembali.</div>
+<div style="background:#DCE8E0"><b style="color:#1E4D3A">Daur karbon</b>fotosintesis menyerap CO₂; respirasi, penguraian, dan pembakaran melepaskannya; mangrove menyimpan <em>karbon biru</em>.</div>
+<div style="background:#EFE7D9"><b style="color:#7A5233">Daur nitrogen</b>fiksasi, nitrifikasi, penyerapan, amonifikasi, denitrifikasi, dengan bakteri sebagai pemeran utama.</div>
+</div>
+<p style="font-size:3.05cqw;margin-top:3cqw">Energi mengalir satu arah, sedangkan <em>unsur kimia terus berputar</em>.</p>
+<div class="ft">12</div>
+</div></section>
+
+<!-- 13 Glosarium -->
+<section class="page" data-title="Glosarium"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Glosarium</span></div>
+<h2>Glosarium</h2>
+<style>.gl{margin:0}.gl dt{font-weight:800;color:var(--g);margin-top:1.8cqw}.gl dd{margin:.4cqw 0 0}</style>
+<dl class="gl">
+<dt>Denitrifikasi</dt><dd>Pengubahan nitrat kembali menjadi gas N₂.</dd>
+<dt>Fiksasi nitrogen</dt><dd>Pengubahan gas N₂ menjadi senyawa nitrogen yang dapat dimanfaatkan makhluk hidup.</dd>
+<dt>Fotosintesis</dt><dd>Proses tumbuhan membuat glukosa dari CO₂ dan air dengan bantuan cahaya.</dd>
+<dt>Karbon biru</dt><dd>Karbon yang tersimpan di ekosistem pesisir dan laut, seperti mangrove dan lamun.</dd>
+<dt>Respirasi</dt><dd>Proses pemecahan makanan untuk menghasilkan energi yang melepaskan CO₂.</dd>
+<dt>Transpirasi</dt><dd>Penguapan air melalui daun.</dd>
+</dl>
+<div class="ft">13</div>
+</div></section>
+
+<!-- 14 Refleksi -->
+<section class="page" data-density="hard" data-title="Refleksi Diri"><div class="pc">
+<div class="hd"><span>Pertemuan 5</span><span>Refleksi Diri</span></div>
+<h2>Refleksi Diri</h2>
+<p style="font-size:3.2cqw">Jawab di fitur Pertanyaan Google Classroom paling lambat <b>pukul 23.59</b> hari ini.</p>
+<ol style="padding-left:5cqw;margin:0 0 3cqw;font-size:3.2cqw">
+<li>Seberapa yakin kamu memahami tujuan pembelajaran hari ini (1–4)? Apa buktinya?</li>
+<li>Bagian atau konsep mana yang masih membingungkanmu? Tuliskan secara spesifik.</li>
+<li>Bandingkan jawabanmu tentang asal bahan kayu pohon bakau sebelum kelas dengan pemahamanmu sekarang. Apa yang berubah atau ternyata keliru?</li>
+<li>Cara belajar mana yang paling membantumu hari ini (flipbook, video, aktivitas, atau diskusi)? Mengapa?</li>
+<li>Apa yang akan kamu lakukan sebelum pertemuan berikutnya untuk memperbaiki bagian yang belum kamu pahami?</li>
+</ol>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Buka Google Classroom</a></div>
+<div class="ft">14</div>
+</div></section>
+
+</div></div>
+<nav class="ctrl" aria-label="Navigasi halaman">
+<button id="prev" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+<span class="n" id="num" aria-live="polite">1 / 14</span>
+<button id="next" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+/* Tautan video dari guru. Kosongkan bila video dilampirkan langsung di Materi Classroom. */
+const VIDEO_URL='https://www.youtube.com/watch?v=vQHu01MhHFg';
+const KEY='flip-p5-page';
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.page')];
+const N=pages.length;
+
+/* Cek Diri */
+const mk=(box,go,re,sc,CK,L,hint)=>{const pick={};
+$(box).innerHTML=CK.map((c,i)=>`<div class="it" id="${box}i${i}"><div class="q">${c.q}</div><div class="op" role="group" aria-label="${c.q}">${L.map(l=>`<button type="button" data-i="${i}" data-l="${l}" aria-pressed="false">${l}</button>`).join('')}</div><div class="fb" id="${box}f${i}"></div></div>`).join('');
+$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.i]=b.dataset.l;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$(box+'i'+b.dataset.i).className='it'});
+$(go).addEventListener('click',()=>{let ok=0;CK.forEach((c,i)=>{const p=pick[i];const r=p===c.a;ok+=r;$(box+'i'+i).className='it '+(r?'ok':'no');$(box+'f'+i).textContent=!p?'Belum dipilih.':r?'Tepat. '+c.w:'Belum tepat. '+hint});$(sc).textContent=ok+' dari '+CK.length+' tepat'});
+$(re).addEventListener('click',()=>{for(const k in pick)delete pick[k];CK.forEach((c,i)=>{$(box+'i'+i).className='it'});$(box).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));$(sc).textContent=''})};
+mk('ck1','ckgo','ckre','cksc',[{q:'(a) Fotosintesis',a:'Ke makhluk hidup',w:'Tumbuhan menyerap CO₂ dari udara dan menyimpannya sebagai glukosa.'},{q:'(b) Makan-dimakan',a:'Ke makhluk hidup',w:'Karbon berpindah dari tumbuhan ke hewan lewat makanan.'},{q:'(c) Respirasi',a:'Ke udara',w:'Respirasi memecah makanan dan melepaskan CO₂.'},{q:'(d) Penguraian sisa makhluk hidup',a:'Ke udara',w:'Pengurai melepaskan CO₂ saat menguraikan sisa makhluk hidup.'},{q:'(e) Pembakaran bahan bakar fosil',a:'Ke udara',w:'Pembakaran bensin, solar, dan batu bara melepaskan CO₂.'}],['Ke makhluk hidup','Ke udara'],'Apakah karbon diambil dari udara, atau dikembalikan ke udara?');
+mk('ck2','ck2go','ck2re','ck2sc',[{q:'(a) Bakteri Rhizobium di bintil akar kacang mengubah N₂ menjadi amonium',a:'Fiksasi',w:'Pengikatan N₂ udara oleh bakteri disebut fiksasi nitrogen. Inilah yang membuat tanah lebih subur.'},{q:'(b) Bakteri tanah mengubah amonium menjadi nitrat',a:'Nitrifikasi',w:'Nitrat adalah bentuk nitrogen yang mudah diserap akar jagung.'},{q:'(c) Daun kacang yang gugur diuraikan menjadi amonium',a:'Amonifikasi',w:'Pengurai mengembalikan nitrogen dari sisa makhluk hidup ke tanah.'},{q:'(d) Sebagian nitrat diubah kembali menjadi N₂',a:'Denitrifikasi',w:'Bakteri denitrifikasi melepaskan nitrogen kembali ke udara.'}],['Fiksasi','Nitrifikasi','Amonifikasi','Denitrifikasi'],'Ingat urutannya: N₂ → amonium → nitrat, dan sisa makhluk hidup → amonium.');
+/* Video */
+$('vid').innerHTML=VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)?`<a class="pg-btn" href="${VIDEO_URL.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">Putar video di YouTube</a>`:'<p style="font-size:3.1cqw;color:#5A645E">Video dilampirkan guru di Materi Pertemuan 5 pada Google Classroom.</p>';
+{const fg=document.querySelector('svg[aria-label="Bingkai pemutar video"]');if(fg&&VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)){const a=document.createElement('a');a.href=VIDEO_URL;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Putar video di YouTube');a.style.display='block';fg.parentNode.insertBefore(a,fg);a.appendChild(fg)}}
+
+/* Daftar isi */
+$('toc').innerHTML=pages.map((p,i)=>`<option value="${i}">${i+1}. ${p.dataset.title}</option>`).join('');
+
+/* Buku */
+let start=0;try{start=Math.min(N-1,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){}
+const book=$('book');const stage=document.querySelector('.stage');
+const dims=()=>{const W=stage.clientWidth-20,H=window.innerHeight-document.querySelector('.bar').offsetHeight-document.querySelector('.ctrl').offsetHeight-34;const single=W<760;let w=Math.min(single?W:W/2,H*420/620,560);w=Math.max(240,Math.floor(w));return{w,h:Math.floor(w*620/420),single}};
+const D=dims();book.style.width=(D.single?D.w:D.w*2)+'px';book.style.height=D.h+'px';
+let pf=null;
+const sync=i=>{$('num').textContent=(i+1)+' / '+N;$('toc').value=String(i);$('prev').disabled=i<=0;$('next').disabled=i>=N-1;try{localStorage.setItem(KEY,String(i))}catch(e){}};
+if(window.St&&St.PageFlip){
+const touch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+document.body.classList.add('pf');
+pf=new St.PageFlip(book,{width:D.w,height:D.h,size:'fixed',showCover:true,usePortrait:true,autoSize:false,maxShadowOpacity:.35,mobileScrollSupport:false,disableFlipByClick:true,flippingTime:touch?550:700,startPage:start,useMouseEvents:!touch});
+if(touch){let sx=0,sy=0,on=false;
+book.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,select,input,textarea,a')){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?pf.flipNext():back()}},{passive:true});}
+pf.loadFromHTML(pages);pf.on('flip',e=>sync(e.data));sync(pf.getCurrentPageIndex());
+}else{book.style.width='min(560px,100%)';pages.forEach(p=>{p.style.aspectRatio='420/620';p.style.marginBottom='12px'});$('prev').hidden=$('next').hidden=true}
+const back=()=>{if(!pf)return;if(pf.getCurrentPageIndex()<=0)return;try{if(pf.getOrientation()==='portrait'){const r=pf.getRender().getRect();pf.flipController.flip({x:r.left+10,y:1})}else pf.flipPrev()}catch(e){pf.turnToPage(pf.getCurrentPageIndex()-1);sync(pf.getCurrentPageIndex())}};
+$('prev').addEventListener('click',back);
+$('next').addEventListener('click',()=>pf&&pf.flipNext());
+$('toc').addEventListener('change',()=>{const i=+$('toc').value;if(pf){pf.turnToPage(i);sync(i)}else pages[i].scrollIntoView()});
+document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.key==='ArrowRight'&&pf)pf.flipNext();if(e.key==='ArrowLeft')back()});
+const W0=window.innerWidth;let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(window.innerWidth-W0)>60)location.reload()},500)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipbook Pertemuan 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 15–16-year-old SMK murid: calm, adult, clear
+   IDEA a printed field booklet about Batam's coast, bound like a real book with turning pages
+   PICTURE the open book itself; inside, flat line-and-fill diagrams (rings, coast section, table), no cartoons
+   COLOUR paper #FBF8F2, mangrove green #1E4D3A, mud brown #7A5233, one mango accent #C8862A
+   TYPE Plus Jakarta Sans 800 for titles, 400/500 for text
+   LAYOUT slim toolbar on top, book centred and as large as the screen allows, page controls under it; single page on phones */
+:root{color-scheme:light dark;--bg:light-dark(#E9E4DA,#151B17);--bar:light-dark(#ffffff,#1D2621);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--g:#1E4D3A;--b:#7A5233;--m:#C8862A;--paper:#FBF8F2;--pink:#1B241F;--line:#E2DACB}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body.pf{height:100dvh;overflow:hidden;overscroll-behavior:none}
+body.pf #book{touch-action:pan-y}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:var(--bar);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar b{font-weight:800;color:light-dark(var(--g),#8FC6A8)}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t span{color:var(--soft);font-size:14px}
+.bar select{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bar);color:var(--ink);max-width:46vw}
+.stage{flex:1;display:grid;place-items:center;padding:14px 10px 6px;min-height:0;overflow:hidden}
+#book{margin:0 auto}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 14px 14px}
+.ctrl button{min-width:48px;min-height:44px;border-radius:999px;border:0;background:var(--g);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl button:focus-visible,.bar select:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.ctrl .n{font-weight:600;color:var(--soft);min-width:9ch;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar .t span{display:none}}
+.ctrl button{white-space:nowrap}
+@media(max-width:430px){.ctrl{gap:8px;padding:8px 10px 12px}.ctrl button{padding:0 14px;font-size:15px}.ctrl .n{min-width:6ch}}
+</style>
+<header class="bar">
+<div class="t"><b>IPAS · Pertemuan 6</b> <span>Pencemaran Lingkungan</span></div>
+<label for="toc" style="position:absolute;left:-9999px">Pilih halaman</label>
+<select id="toc" aria-label="Daftar isi"></select>
+</header>
+<div class="stage"><div id="book">
+
+<style>
+.page{background:var(--paper);color:var(--pink);overflow:hidden;container-type:size}
+.pc{height:100%;display:flex;flex-direction:column;padding:6.5cqw 7cqw 5cqw;font-size:3.45cqw;line-height:1.5;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+.hd{display:flex;justify-content:space-between;font-size:2.7cqw;color:#7C857F;border-bottom:1px solid var(--line);padding-bottom:1.6cqw;margin-bottom:4cqw;font-weight:500}
+.ft{margin-top:auto;padding-top:2cqw;font-size:2.7cqw;color:#7C857F;text-align:right}
+.page h2{font-size:6.6cqw;line-height:1.12;margin:0 0 3cqw;color:var(--g);font-weight:800;letter-spacing:-.01em}
+.page h3{font-size:4cqw;margin:3cqw 0 1.5cqw;color:var(--b);font-weight:700}
+.page p{margin:0 0 2.6cqw}
+.page em{font-style:normal;font-weight:700;color:var(--g)}
+.warn{border-left:1.2cqw solid var(--m);background:#F6EBDA;padding:2.6cqw 3.4cqw;border-radius:0 2cqw 2cqw 0;margin:2.4cqw 0}
+.warn strong{display:block;color:var(--b);font-size:3.2cqw;margin-bottom:.6cqw}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:2cqw;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:2.4cqw;padding:2.6cqw 4.4cqw;font-size:3.4cqw;border:0;cursor:pointer;min-height:44px}
+.pg-btn.alt{background:#EFE7D9;color:var(--b)}
+.pg-btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.fig{margin:2cqw 0 3cqw}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:2.8cqw;color:#6C756F;margin-top:1.4cqw}
+.meta{display:flex;gap:3cqw;flex-wrap:wrap;font-size:3cqw;color:var(--b);font-weight:600;margin-bottom:3cqw}
+.meta span{background:#EFE7D9;border-radius:99px;padding:1cqw 3cqw}
+</style>
+
+<style>
+.ck{display:grid;gap:2.4cqw;margin:2cqw 0}
+.ck .it{background:#F1EADF;border-radius:2.4cqw;padding:2.6cqw 3cqw}
+.ck .q{font-weight:600;margin-bottom:1.6cqw}
+.ck .op{display:flex;gap:1.6cqw;flex-wrap:wrap}
+.ck button{border:1.5px solid #CDBFA8;background:#fff;color:#3A443E;border-radius:99px;padding:1.4cqw 3.4cqw;font-size:3.1cqw;font-weight:600;cursor:pointer;min-height:36px}
+.ck button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ck .fb{font-size:3cqw;margin-top:1.4cqw;font-weight:600;display:none}
+.ck .it.ok .fb{display:block;color:#2F6B4F}
+.ck .it.no .fb{display:block;color:#9A4E1C}
+.key{background:#EAF1EC;border-radius:2.4cqw;padding:2.8cqw 3.4cqw;margin-bottom:3cqw}
+.key b{color:var(--g)}
+</style>
+<!-- 1 Sampul -->
+<section class="page" data-density="hard" data-title="Sampul">
+<div class="pc" style="padding:0;background:var(--g);color:#fff">
+<div style="padding:7cqw 6cqw 0">
+<svg viewBox="0 0 600 260" role="img" aria-label="Akar bakau di pesisir dengan sampah plastik tersangkut di antaranya">
+<rect width="600" height="260" rx="14" fill="#EAE6DC"/>
+<rect y="168" width="600" height="92" fill="#A8C6C0"/>
+<rect y="206" width="600" height="54" fill="#9C7D5C"/>
+<g fill="#2F6B4F"><ellipse cx="150" cy="70" rx="130" ry="52"/><ellipse cx="380" cy="60" rx="120" ry="46"/><ellipse cx="540" cy="80" rx="80" ry="40"/></g>
+<g stroke="#5B3A22" stroke-width="6" fill="none" stroke-linecap="round">
+<path d="M150 110 V150 M150 128 Q110 160 96 214 M150 128 Q190 160 204 214 M150 140 Q132 176 128 214 M150 140 Q170 176 174 214"/>
+<path d="M380 100 V146 M380 120 Q344 160 332 214 M380 120 Q416 160 430 214 M380 134 Q366 176 362 214"/>
+</g>
+<g>
+<rect x="104" y="176" width="34" height="14" rx="6" fill="#E9F1F6" stroke="#8FA9B8" stroke-width="2" transform="rotate(-18 121 183)"/>
+<path d="M168 184 q14 -10 26 2 q-6 14 -24 10z" fill="#D9534F" opacity=".85"/>
+<rect x="344" y="182" width="30" height="12" rx="5" fill="#F2E6B8" stroke="#B9A35C" stroke-width="2" transform="rotate(12 359 188)"/>
+<path d="M404 190 q16 -12 30 0 q-8 12 -28 8z" fill="#4A90C2" opacity=".8"/>
+<circle cx="250" cy="196" r="4" fill="#E9F1F6" stroke="#8FA9B8"/><circle cx="270" cy="200" r="3" fill="#D9534F"/><circle cx="292" cy="194" r="2.5" fill="#4A90C2"/>
+</g>
+</svg>
+</div>
+<div style="padding:6cqw 8cqw;display:flex;flex-direction:column;flex:1">
+<div style="font-size:3.2cqw;letter-spacing:.02em;color:#BFDCCB;font-weight:600">IPAS · Makhluk Hidup dan Lingkungannya</div>
+<h1 style="font-size:9.4cqw;line-height:1.05;margin:2.5cqw 0 3cqw;font-weight:800;letter-spacing:-.02em">Yang Terbuang Tidak Pernah Benar-benar Hilang</h1>
+<div style="font-size:4cqw;color:#E9DCC6;font-weight:600">Pertemuan 6 · Pencemaran Lingkungan</div>
+<div style="margin-top:auto;font-size:3cqw;color:#BFDCCB">Kelas X SMK · SMK Negeri 8 Batam</div>
+</div>
+</div>
+</section>
+
+<!-- 2 Tujuan -->
+<section class="page" data-title="Tujuan dan peta konsep"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Tujuan</span></div>
+<h2>Tujuan dan peta konsep</h2>
+<div class="meta"><span>Waktu baca ±25 menit</span><span>14 halaman</span></div>
+<p>Setelah membaca flipbook ini, kamu dapat:</p>
+<ol style="margin:0 0 3cqw;padding-left:5cqw">
+<li>menjelaskan pengertian <em>pencemaran</em> dan <em>polutan</em>,</li>
+<li>membedakan pencemaran <em>air</em>, <em>tanah</em>, dan <em>udara</em> beserta sumbernya, dan</li>
+<li>menjelaskan dampaknya bagi ekosistem dan manusia.</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 360 178" role="img" aria-label="Peta konsep: pencemaran disebabkan polutan alami dan buatan manusia; jenisnya pencemaran air, tanah, dan udara; masing-masing punya sumber dan dampak">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="110" y="4" width="140" height="32" rx="10" fill="#1E4D3A"/><text x="180" y="25" font-size="13" font-weight="800" fill="#fff">Pencemaran</text>
+<path d="M180 36 V50" stroke="#7A5233" stroke-width="2"/>
+<rect x="96" y="50" width="168" height="30" rx="9" fill="#EFE7D9"/><text x="180" y="65" font-size="11" font-weight="700" fill="#7A5233">disebabkan polutan</text><text x="180" y="76" font-size="8.5" fill="#3A443E">alami atau buatan manusia</text>
+<path d="M180 80 V92 M60 92 H300 M60 92 V102 M180 92 V102 M300 92 V102" stroke="#7A5233" stroke-width="2" fill="none"/>
+<rect x="14" y="102" width="92" height="30" rx="9" fill="#E3EEF0"/><text x="60" y="122" font-size="11.5" font-weight="700" fill="#2F6B74">Air</text>
+<rect x="134" y="102" width="92" height="30" rx="9" fill="#EFE2CF"/><text x="180" y="122" font-size="11.5" font-weight="700" fill="#7A5233">Tanah</text>
+<rect x="254" y="102" width="92" height="30" rx="9" fill="#E6E9EE"/><text x="300" y="122" font-size="11.5" font-weight="700" fill="#4A5566">Udara</text>
+<path d="M60 132 V144 M180 132 V144 M300 132 V144" stroke="#7A5233" stroke-width="2"/>
+<rect x="14" y="144" width="332" height="30" rx="9" fill="#DCE8E0"/><text x="180" y="164" font-size="11" font-weight="700" fill="#1E4D3A">masing-masing punya sumber dan dampak</text>
+</g>
+</svg>
+</figure>
+<div class="ft">2</div>
+</div></section>
+
+<!-- 3 Pemantik -->
+<section class="page" data-title="Pertanyaan pemantik"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Pemantik</span></div>
+<h2>Coba pikirkan dulu</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="Botol plastik di tepi pantai dengan ikan kecil di dekatnya dan tanda tanya: sudah hilang?">
+<rect width="360" height="150" rx="12" fill="#EEF3EF"/>
+<rect y="88" width="360" height="62" fill="#8FBDB8"/>
+<path d="M0 88 Q60 80 120 88 T240 88 T360 88 V150 H0z" fill="#7FB0AB"/>
+<rect x="0" y="122" width="360" height="28" fill="#D9C7A6"/>
+<g transform="rotate(-14 120 110)"><rect x="96" y="100" width="54" height="20" rx="8" fill="#E9F1F6" stroke="#8FA9B8" stroke-width="2"/><rect x="150" y="105" width="10" height="10" rx="2" fill="#4A90C2"/></g>
+<g fill="#C8862A"><path d="M210 106 q12 -8 24 0 q-12 8 -24 0z"/><path d="M234 106 l8 -6 v12z"/></g>
+<g fill="#C8862A" opacity=".7"><path d="M250 116 q8 -5 16 0 q-8 5 -16 0z"/><path d="M266 116 l5 -4 v8z"/></g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-weight="700" text-anchor="middle">
+<rect x="222" y="20" width="124" height="30" rx="8" fill="#fff" stroke="#C9BCA6"/><text x="284" y="40" font-size="12" fill="#1E4D3A">sudah hilang?</text>
+</g>
+</svg>
+</figure>
+<p>Sebuah botol plastik dibuang ke selokan di Batam. Beberapa bulan kemudian botol itu sudah tidak terlihat lagi di pantai.</p>
+<p><em>Menurutmu, apakah botol plastik itu sudah hilang dan tidak berbahaya lagi? Jelaskan alasanmu.</em></p>
+<p style="font-size:3.1cqw;color:#5A645E">Jawab dengan jujur sesuai pemahamanmu sekarang. Jawabanmu tidak dinilai benar atau salah.</p>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Kirim jawaban di Google Classroom</a></div>
+<div class="ft">3</div>
+</div></section>
+
+<!-- 4 Polutan -->
+<section class="page" data-title="Pencemaran dan polutan"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Konsep dasar</span></div>
+<h2>Pencemaran dan polutan</h2>
+<p><em>Pencemaran lingkungan</em> adalah masuknya zat, energi, atau komponen lain ke lingkungan sehingga kualitas lingkungan turun dan tidak lagi sesuai peruntukannya. Zat atau bahan penyebabnya disebut <em>polutan</em>.</p>
+<p style="margin-bottom:1.6cqw">Suatu bahan menjadi polutan jika:</p>
+<figure class="fig">
+<svg viewBox="0 0 360 96" role="img" aria-label="Tiga syarat bahan menjadi polutan: jumlahnya melebihi batas, berada di tempat yang salah, atau muncul pada waktu yang tidak tepat">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="4" y="4" width="112" height="88" rx="12" fill="#F6E6CC"/><text x="60" y="34" font-size="22" font-weight="800" fill="#C8862A">1</text><text x="60" y="58" font-size="10.5" font-weight="700" fill="#7A5233">jumlahnya</text><text x="60" y="72" font-size="10.5" font-weight="700" fill="#7A5233">melebihi batas</text>
+<rect x="124" y="4" width="112" height="88" rx="12" fill="#E3EEF0"/><text x="180" y="34" font-size="22" font-weight="800" fill="#2F6B74">2</text><text x="180" y="58" font-size="10.5" font-weight="700" fill="#2F6B74">berada di</text><text x="180" y="72" font-size="10.5" font-weight="700" fill="#2F6B74">tempat yang salah</text>
+<rect x="244" y="4" width="112" height="88" rx="12" fill="#DCE8E0"/><text x="300" y="34" font-size="22" font-weight="800" fill="#1E4D3A">3</text><text x="300" y="58" font-size="10.5" font-weight="700" fill="#1E4D3A">muncul pada waktu</text><text x="300" y="72" font-size="10.5" font-weight="700" fill="#1E4D3A">yang tidak tepat</text>
+</g>
+</svg>
+</figure>
+<p>Contohnya, pupuk berguna di kebun, tetapi menjadi polutan ketika terbawa hujan ke laut dalam jumlah besar.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Polutan tidak selalu berupa sampah yang terlihat. Panas buangan pabrik, kebisingan, dan pupuk berlebih yang larut dalam air juga dapat menjadi polutan.</div>
+<div class="ft">4</div>
+</div></section>
+
+<!-- 5 Air -->
+<section class="page" data-title="Pencemaran air"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Pencemaran air</span></div>
+<h2>Pencemaran air</h2>
+<p><b>Sumber:</b> limbah rumah tangga (detergen, minyak, sampah), limbah industri, tumpahan minyak kapal, dan pupuk yang terbawa air hujan.</p>
+<p><b>Dampak:</b> kadar oksigen dalam air turun, ikan mati, dan terjadi <em>eutrofikasi</em>, yaitu ledakan pertumbuhan alga akibat zat hara berlebih.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 120" role="img" aria-label="Urutan eutrofikasi: pupuk masuk perairan, alga tumbuh pesat, alga mati, pengurai memakai banyak oksigen, ikan mati">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" font-size="9.5" font-weight="700">
+<rect x="2" y="10" width="64" height="62" rx="10" fill="#EFE7D9"/><text x="34" y="36" fill="#7A5233">pupuk</text><text x="34" y="49" fill="#7A5233">masuk</text><text x="34" y="62" fill="#7A5233">perairan</text>
+<rect x="74" y="10" width="64" height="62" rx="10" fill="#DCE8E0"/><text x="106" y="36" fill="#1E4D3A">alga</text><text x="106" y="49" fill="#1E4D3A">tumbuh</text><text x="106" y="62" fill="#1E4D3A">pesat</text>
+<rect x="146" y="10" width="64" height="62" rx="10" fill="#E6E2D6"/><text x="178" y="42" fill="#5A645E">alga</text><text x="178" y="55" fill="#5A645E">mati</text>
+<rect x="218" y="10" width="64" height="62" rx="10" fill="#E3EEF0"/><text x="250" y="36" fill="#2F6B74">pengurai</text><text x="250" y="49" fill="#2F6B74">memakai</text><text x="250" y="62" fill="#2F6B74">banyak O₂</text>
+<rect x="290" y="10" width="64" height="62" rx="10" fill="#F6DCD0"/><text x="322" y="42" fill="#9A4E1C">ikan</text><text x="322" y="55" fill="#9A4E1C">mati</text>
+<g fill="#7A5233"><path d="M66 41 l7 -4 v8z"/><path d="M138 41 l7 -4 v8z"/><path d="M210 41 l7 -4 v8z"/><path d="M282 41 l7 -4 v8z"/></g>
+<text x="180" y="98" font-size="10" font-weight="600" fill="#3A443E">Kadar oksigen terlarut turun dari kiri ke kanan</text>
+<rect x="40" y="106" width="280" height="6" rx="3" fill="#E3EEF0"/><rect x="40" y="106" width="70" height="6" rx="3" fill="#2F6B74"/>
+</g>
+</svg>
+</figure>
+<p>Di pesisir Batam, sampah plastik dan limbah yang terbawa ke laut <em>tersangkut di akar bakau</em> dan menghambat pertumbuhannya.</p>
+<div class="ft">5</div>
+</div></section>
+
+<!-- 6 Mikroplastik -->
+<section class="page" data-title="Sampah plastik dan mikroplastik"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Plastik</span></div>
+<h2>Sampah plastik dan mikroplastik</h2>
+<p>Plastik tidak terurai seperti daun. Sinar matahari dan gelombang memecahnya menjadi potongan sangat kecil yang disebut <em>mikroplastik</em> (kurang dari 5 mm).</p>
+<figure class="fig">
+<svg viewBox="0 0 360 120" role="img" aria-label="Botol plastik pecah menjadi potongan kecil lalu mikroplastik kurang dari 5 milimeter, termakan plankton, ikan, lalu manusia">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" font-size="9.5" font-weight="700">
+<rect x="14" y="20" width="44" height="18" rx="7" fill="#E9F1F6" stroke="#8FA9B8" stroke-width="2"/>
+<g fill="#E9F1F6" stroke="#8FA9B8" stroke-width="1.5"><rect x="86" y="18" width="14" height="8" rx="2"/><rect x="104" y="30" width="12" height="7" rx="2"/><rect x="90" y="36" width="9" height="6" rx="2"/></g>
+<g fill="#8FA9B8"><circle cx="146" cy="24" r="2"/><circle cx="154" cy="32" r="1.6"/><circle cx="142" cy="36" r="1.4"/><circle cx="160" cy="22" r="1.2"/><circle cx="150" cy="42" r="1.5"/></g>
+<text x="36" y="58" fill="#3A443E">botol</text><text x="100" y="58" fill="#3A443E">pecahan</text><text x="152" y="58" fill="#2F6B74">&lt; 5 mm</text>
+<g fill="#7A5233"><path d="M62 29 l7 -4 v8z"/><path d="M122 29 l7 -4 v8z"/></g>
+<path d="M14 74 H346" stroke="#E2DACB" stroke-width="1.5"/>
+<g fill="#2F6B74"><circle cx="190" cy="98" r="4"/></g><text x="190" y="118" fill="#3A443E">plankton</text>
+<path d="M226 98 q10 -7 20 0 q-10 7 -20 0z" fill="#C8862A"/><path d="M246 98 l6 -5 v10z" fill="#C8862A"/><text x="238" y="118" fill="#3A443E">ikan</text>
+<circle cx="300" cy="90" r="6" fill="#7A5233"/><path d="M292 108 q8 -12 16 0z" fill="#7A5233"/><text x="300" y="118" fill="#3A443E">manusia</text>
+<g fill="#1E4D3A"><path d="M206 98 l7 -4 v8z"/><path d="M264 98 l7 -4 v8z"/></g>
+<text x="96" y="98" fill="#1E4D3A" font-size="10">berpindah lewat</text><text x="96" y="111" fill="#1E4D3A" font-size="10">rantai makanan</text>
+</g>
+</svg>
+</figure>
+<p>Mikroplastik termakan plankton dan ikan, lalu dapat berpindah melalui rantai makanan hingga ke manusia yang memakan ikan.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Plastik yang tidak terlihat lagi belum tentu hilang. Plastik hanya terpecah menjadi mikroplastik yang tetap ada di lingkungan selama puluhan hingga ratusan tahun.</div>
+<div class="ft">6</div>
+</div></section>
+
+<!-- 7 Tanah + Cek Diri 1 -->
+<section class="page" data-title="Pencemaran tanah dan Cek Diri 1"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Pencemaran tanah</span></div>
+<h2>Pencemaran tanah</h2>
+<p><b>Sumber:</b> sampah yang sulit terurai, limbah logam berat, serta pestisida dan pupuk kimia yang berlebihan.</p>
+<p><b>Dampak:</b> tanah kehilangan kesuburan, organisme tanah seperti cacing berkurang, dan zat beracun dapat terserap tanaman.</p>
+<h3 style="margin-top:1cqw">Cek Diri 1</h3>
+<p style="margin-bottom:1.4cqw;font-size:3.2cqw">Tentukan jenis pencemaran utamanya, lalu tekan Periksa.</p>
+<div class="ck" id="ck1"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ckgo" type="button">Periksa</button><button class="pg-btn alt" id="ckre" type="button">Ulangi</button></div>
+<p id="cksc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">7</div>
+</div></section>
+
+<!-- 8 Udara -->
+<section class="page" data-title="Pencemaran udara"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Pencemaran udara</span></div>
+<h2>Pencemaran udara</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 112" role="img" aria-label="Sumber pencemaran udara: kendaraan, pabrik, pembakaran sampah, kebakaran hutan; polutannya CO, SO2, NOx, dan debu halus">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" font-size="9.5" font-weight="700">
+<rect x="2" y="4" width="84" height="70" rx="10" fill="#E6E9EE"/>
+<rect x="16" y="34" width="44" height="16" rx="5" fill="#4A5566"/><circle cx="26" cy="52" r="5" fill="#1B241F"/><circle cx="52" cy="52" r="5" fill="#1B241F"/><circle cx="68" cy="44" r="6" fill="#B8BEC8"/><circle cx="76" cy="36" r="4" fill="#CDD2D9"/>
+<text x="44" y="68" fill="#4A5566">kendaraan</text>
+<rect x="92" y="4" width="84" height="70" rx="10" fill="#E6E9EE"/>
+<rect x="108" y="30" width="50" height="22" fill="#7C857F"/><rect x="146" y="14" width="8" height="20" fill="#7C857F"/><circle cx="152" cy="10" r="6" fill="#B8BEC8"/>
+<text x="134" y="68" fill="#4A5566">pabrik</text>
+<rect x="182" y="4" width="84" height="70" rx="10" fill="#E6E9EE"/>
+<path d="M206 50 q18 -30 36 0z" fill="#C8862A"/><path d="M214 50 q10 -16 20 0z" fill="#E8B866"/><circle cx="226" cy="22" r="8" fill="#B8BEC8"/>
+<text x="224" y="68" fill="#4A5566">bakar sampah</text>
+<rect x="272" y="4" width="84" height="70" rx="10" fill="#E6E9EE"/>
+<g fill="#2F6B4F"><path d="M290 52 l8 -22 l8 22z"/><path d="M312 52 l8 -26 l8 26z"/></g><path d="M304 52 q8 -14 16 0z" fill="#C8862A"/><circle cx="318" cy="18" r="8" fill="#B8BEC8"/>
+<text x="314" y="68" fill="#4A5566">kebakaran hutan</text>
+<rect x="2" y="82" width="354" height="26" rx="9" fill="#F1EADF"/><text x="179" y="99" fill="#7A5233">Polutan: CO · SO₂ · NOₓ · partikel debu halus</text>
+</g>
+</svg>
+</figure>
+<p><b>Dampak:</b> gangguan pernapasan, <em>hujan asam</em> (akibat SO₂ dan NOₓ), dan meningkatnya <em>gas rumah kaca</em>.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Pemanasan global bukan disebabkan oleh lubang ozon. Pemanasan global terjadi karena gas rumah kaca, seperti CO₂, menahan panas di atmosfer. Lubang ozon adalah masalah lain yang membuat lebih banyak sinar ultraviolet sampai ke bumi.</div>
+<div class="ft">8</div>
+</div></section>
+
+<!-- 9 Biomagnifikasi -->
+<section class="page" data-title="Dampak pada ekosistem dan manusia"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Dampak</span></div>
+<h2>Racun yang makin pekat</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="Biomagnifikasi: limbah logam berat di laut, plankton, ikan kecil, ikan besar, manusia; jumlah titik racun makin banyak di tingkat trofik atas">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" font-size="9.5" font-weight="700">
+<rect x="2" y="70" width="64" height="56" rx="10" fill="#E3EEF0"/><text x="34" y="140" fill="#3A443E">plankton</text>
+<rect x="74" y="60" width="64" height="66" rx="10" fill="#E3EEF0"/><text x="106" y="140" fill="#3A443E">ikan kecil</text>
+<rect x="146" y="46" width="64" height="80" rx="10" fill="#E3EEF0"/><text x="178" y="140" fill="#3A443E">ikan besar</text>
+<rect x="218" y="30" width="64" height="96" rx="10" fill="#F6DCD0"/><text x="250" y="140" fill="#9A4E1C">manusia</text>
+<g fill="#9A4E1C"><circle cx="34" cy="98" r="3"/>
+<circle cx="98" cy="90" r="3"/><circle cx="114" cy="100" r="3"/>
+<circle cx="166" cy="76" r="3"/><circle cx="182" cy="88" r="3"/><circle cx="170" cy="102" r="3"/><circle cx="190" cy="110" r="3"/>
+<circle cx="236" cy="56" r="3"/><circle cx="252" cy="66" r="3"/><circle cx="266" cy="58" r="3"/><circle cx="240" cy="80" r="3"/><circle cx="258" cy="88" r="3"/><circle cx="244" cy="102" r="3"/><circle cx="264" cy="108" r="3"/><circle cx="252" cy="114" r="3"/></g>
+<g fill="#7A5233"><path d="M66 98 l7 -4 v8z"/><path d="M138 92 l7 -4 v8z"/><path d="M210 86 l7 -4 v8z"/></g>
+<text x="322" y="58" fill="#9A4E1C" font-size="10">kadar</text><text x="322" y="72" fill="#9A4E1C" font-size="10">racun</text><text x="322" y="86" fill="#9A4E1C" font-size="10">makin</text><text x="322" y="100" fill="#9A4E1C" font-size="10">tinggi</text>
+<text x="180" y="16" fill="#1E4D3A" font-size="10.5">● = zat beracun yang menumpuk (misalnya merkuri)</text>
+</g>
+</svg>
+</figure>
+<p>Zat beracun seperti merkuri dan pestisida dapat menumpuk di tubuh makhluk hidup dan makin pekat di tingkat trofik yang lebih tinggi. Peristiwa ini disebut <em>biomagnifikasi</em>. Karena itu, pemangsa puncak, termasuk manusia, menanggung risiko paling besar.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Air yang tampak jernih belum tentu bersih. Logam berat dan bakteri berbahaya tidak terlihat dengan mata telanjang.</div>
+<div class="ft">9</div>
+</div></section>
+
+<!-- 10 Cek Diri 2 -->
+<section class="page" data-title="Cek Diri 2"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Cek Diri 2</span></div>
+<h2>Cek Diri 2</h2>
+<div class="key" style="margin-bottom:2cqw"><b>Kasus.</b> Hasil uji menunjukkan kadar merkuri pada ikan tuna jauh lebih tinggi daripada kadar merkuri pada plankton di laut yang sama.</div>
+<p style="margin-bottom:1.6cqw">Tentukan apakah setiap pernyataan benar atau keliru, lalu tekan Periksa.</p>
+<div class="ck" id="ck2"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ck2go" type="button">Periksa</button><button class="pg-btn alt" id="ck2re" type="button">Ulangi</button></div>
+<p id="ck2sc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">10</div>
+</div></section>
+
+<!-- 11 Video -->
+<section class="page" data-title="Video"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Video</span></div>
+<h2>Tonton videonya</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 170" role="img" aria-label="Bingkai pemutar video">
+<rect width="360" height="170" rx="14" fill="#1E4D3A"/>
+<circle cx="180" cy="80" r="30" fill="#FBF8F2"/><path d="M171 64 L198 80 L171 96Z" fill="#1E4D3A"/>
+<rect x="24" y="142" width="312" height="5" rx="3" fill="#2F6B4F"/><rect x="24" y="142" width="96" height="5" rx="3" fill="#C8862A"/>
+</svg>
+</figure>
+<p id="vtxt">Video ±8 menit dari kanal Belajar 43 tentang pencemaran air, udara, dan tanah. Perhatikan sumber dan dampak setiap jenis pencemaran.</p>
+<p><em>Saat menonton, catat satu kebiasaan di rumahmu yang ikut menyumbang sampah plastik.</em></p>
+<div id="vid"></div>
+<div class="ft">11</div>
+</div></section>
+
+<!-- 12 Rangkuman -->
+<section class="page" data-title="Rangkuman"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Rangkuman</span></div>
+<h2>Rangkuman</h2>
+<style>.rt6{width:100%;border-collapse:collapse;font-size:2.95cqw}.rt6 th{background:var(--g);color:#fff;text-align:left;padding:1.6cqw 2cqw}.rt6 td{padding:1.8cqw 2cqw;border-bottom:1px solid var(--line);vertical-align:top}.rt6 td:first-child{font-weight:800;color:var(--g)}</style>
+<table class="rt6">
+<thead><tr><th>Jenis</th><th>Sumber</th><th>Dampak</th></tr></thead>
+<tbody>
+<tr><td>Air</td><td>limbah rumah tangga dan industri, minyak, pupuk</td><td>oksigen turun, eutrofikasi, ikan mati</td></tr>
+<tr><td>Tanah</td><td>sampah, logam berat, pestisida</td><td>kesuburan turun, organisme tanah berkurang</td></tr>
+<tr><td>Udara</td><td>kendaraan, pabrik, pembakaran</td><td>gangguan napas, hujan asam, gas rumah kaca</td></tr>
+</tbody>
+</table>
+<p style="font-size:3.05cqw;margin-top:3cqw">Plastik pecah menjadi <em>mikroplastik</em>, bukan hilang. Zat beracun menumpuk di rantai makanan melalui <em>biomagnifikasi</em>.</p>
+<div class="ft">12</div>
+</div></section>
+
+<!-- 13 Glosarium -->
+<section class="page" data-title="Glosarium"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Glosarium</span></div>
+<h2>Glosarium</h2>
+<style>.gl{margin:0}.gl dt{font-weight:800;color:var(--g);margin-top:1.8cqw}.gl dd{margin:.4cqw 0 0}</style>
+<dl class="gl">
+<dt>Biomagnifikasi</dt><dd>Meningkatnya kadar zat beracun di setiap tingkat trofik yang lebih tinggi.</dd>
+<dt>Eutrofikasi</dt><dd>Pertumbuhan alga berlebihan akibat zat hara berlebih di perairan.</dd>
+<dt>Gas rumah kaca</dt><dd>Gas yang menahan panas di atmosfer, misalnya CO₂ dan metana.</dd>
+<dt>Hujan asam</dt><dd>Hujan dengan keasaman tinggi akibat SO₂ dan NOₓ di udara.</dd>
+<dt>Mikroplastik</dt><dd>Potongan plastik berukuran kurang dari 5 mm.</dd>
+<dt>Polutan</dt><dd>Zat atau bahan penyebab pencemaran.</dd>
+</dl>
+<div class="ft">13</div>
+</div></section>
+
+<!-- 14 Refleksi -->
+<section class="page" data-density="hard" data-title="Refleksi Diri"><div class="pc">
+<div class="hd"><span>Pertemuan 6</span><span>Refleksi Diri</span></div>
+<h2>Refleksi Diri</h2>
+<p style="font-size:3.2cqw">Jawab di fitur Pertanyaan Google Classroom paling lambat <b>pukul 23.59</b> hari ini.</p>
+<ol style="padding-left:5cqw;margin:0 0 3cqw;font-size:3.2cqw">
+<li>Seberapa yakin kamu memahami tujuan pembelajaran hari ini (1–4)? Apa buktinya?</li>
+<li>Bagian atau konsep mana yang masih membingungkanmu? Tuliskan secara spesifik.</li>
+<li>Bandingkan jawabanmu tentang botol plastik yang “hilang” sebelum kelas dengan pemahamanmu sekarang. Apa yang berubah atau ternyata keliru?</li>
+<li>Cara belajar mana yang paling membantumu hari ini (flipbook, video, aktivitas, atau diskusi)? Mengapa?</li>
+<li>Apa yang akan kamu lakukan sebelum pertemuan berikutnya untuk memperbaiki bagian yang belum kamu pahami?</li>
+</ol>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Buka Google Classroom</a></div>
+<div class="ft">14</div>
+</div></section>
+
+</div></div>
+<nav class="ctrl" aria-label="Navigasi halaman">
+<button id="prev" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+<span class="n" id="num" aria-live="polite">1 / 14</span>
+<button id="next" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+/* Tautan video dari guru. Kosongkan bila video dilampirkan langsung di Materi Classroom. */
+const VIDEO_URL='https://www.youtube.com/watch?v=QsE-_PS43Lo';
+const KEY='flip-p6-page';
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.page')];
+const N=pages.length;
+
+/* Cek Diri */
+const mk=(box,go,re,sc,CK,L,hint)=>{const pick={};
+$(box).innerHTML=CK.map((c,i)=>`<div class="it" id="${box}i${i}"><div class="q">${c.q}</div><div class="op" role="group" aria-label="${c.q}">${L.map(l=>`<button type="button" data-i="${i}" data-l="${l}" aria-pressed="false">${l}</button>`).join('')}</div><div class="fb" id="${box}f${i}"></div></div>`).join('');
+$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.i]=b.dataset.l;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$(box+'i'+b.dataset.i).className='it'});
+$(go).addEventListener('click',()=>{let ok=0;CK.forEach((c,i)=>{const p=pick[i];const r=p===c.a;ok+=r;$(box+'i'+i).className='it '+(r?'ok':'no');$(box+'f'+i).textContent=!p?'Belum dipilih.':r?'Tepat. '+c.w:'Belum tepat. '+hint});$(sc).textContent=ok+' dari '+CK.length+' tepat'});
+$(re).addEventListener('click',()=>{for(const k in pick)delete pick[k];CK.forEach((c,i)=>{$(box+'i'+i).className='it'});$(box).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));$(sc).textContent=''})};
+mk('ck1','ckgo','ckre','cksc',[{q:'(a) Pestisida berlebih di kebun sayur',a:'Tanah',w:'Pestisida meresap ke tanah, dan sebagian dapat terbawa air hujan ke sungai.'},{q:'(b) Asap knalpot di jalan raya',a:'Udara',w:'Asap kendaraan mengandung CO, NOₓ, dan debu halus.'},{q:'(c) Tumpahan minyak dari kapal',a:'Air',w:'Minyak menutupi permukaan laut sehingga oksigen sulit masuk ke air.'},{q:'(d) Air bekas cucian berdetergen dialirkan ke selokan',a:'Air',w:'Detergen dan sisa sabun termasuk limbah rumah tangga yang mencemari air.'},{q:'(e) Membakar tumpukan sampah di halaman',a:'Udara',w:'Pembakaran sampah menghasilkan asap dan gas berbahaya.'}],['Air','Tanah','Udara'],'Perhatikan ke mana polutan itu pertama kali masuk.');
+mk('ck2','ck2go','ck2re','ck2sc',[{q:'(a) Merkuri menumpuk di tubuh ikan karena sulit dikeluarkan dari tubuh.',a:'Benar',w:'Merkuri tidak terurai dan tidak mudah dibuang tubuh, sehingga menumpuk.'},{q:'(b) Tuna menyerap merkuri lebih banyak karena berenang di air yang lebih kotor.',a:'Keliru',w:'Lautnya sama. Perbedaannya berasal dari makanan yang dimakan tuna.'},{q:'(c) Setiap kali memakan mangsa, ikan pemangsa menerima merkuri yang sudah menumpuk di tubuh mangsanya.',a:'Benar',w:'Inilah biomagnifikasi: kadar racun makin tinggi di tingkat trofik atas.'},{q:'(d) Manusia yang sering makan ikan pemangsa besar tidak berisiko, karena merkuri hanya berbahaya bagi ikan.',a:'Keliru',w:'Manusia berada di puncak rantai makanan sehingga risikonya paling besar.'}],['Benar','Keliru'],'Ingat: racun berpindah lewat makanan dan menumpuk di tingkat trofik atas.');
+/* Video */
+$('vid').innerHTML=VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)?`<a class="pg-btn" href="${VIDEO_URL.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">Putar video di YouTube</a>`:'<p style="font-size:3.1cqw;color:#5A645E">Video dilampirkan guru di Materi Pertemuan 6 pada Google Classroom.</p>';
+{const fg=document.querySelector('svg[aria-label="Bingkai pemutar video"]');if(fg&&VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)){const a=document.createElement('a');a.href=VIDEO_URL;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Putar video di YouTube');a.style.display='block';fg.parentNode.insertBefore(a,fg);a.appendChild(fg)}}
+
+/* Daftar isi */
+$('toc').innerHTML=pages.map((p,i)=>`<option value="${i}">${i+1}. ${p.dataset.title}</option>`).join('');
+
+/* Buku */
+let start=0;try{start=Math.min(N-1,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){}
+const book=$('book');const stage=document.querySelector('.stage');
+const dims=()=>{const W=stage.clientWidth-20,H=window.innerHeight-document.querySelector('.bar').offsetHeight-document.querySelector('.ctrl').offsetHeight-34;const single=W<760;let w=Math.min(single?W:W/2,H*420/620,560);w=Math.max(240,Math.floor(w));return{w,h:Math.floor(w*620/420),single}};
+const D=dims();book.style.width=(D.single?D.w:D.w*2)+'px';book.style.height=D.h+'px';
+let pf=null;
+const sync=i=>{$('num').textContent=(i+1)+' / '+N;$('toc').value=String(i);$('prev').disabled=i<=0;$('next').disabled=i>=N-1;try{localStorage.setItem(KEY,String(i))}catch(e){}};
+if(window.St&&St.PageFlip){
+const touch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+document.body.classList.add('pf');
+pf=new St.PageFlip(book,{width:D.w,height:D.h,size:'fixed',showCover:true,usePortrait:true,autoSize:false,maxShadowOpacity:.35,mobileScrollSupport:false,disableFlipByClick:true,flippingTime:touch?550:700,startPage:start,useMouseEvents:!touch});
+if(touch){let sx=0,sy=0,on=false;
+book.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,select,input,textarea,a')){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?pf.flipNext():back()}},{passive:true});}
+pf.loadFromHTML(pages);pf.on('flip',e=>sync(e.data));sync(pf.getCurrentPageIndex());
+}else{book.style.width='min(560px,100%)';pages.forEach(p=>{p.style.aspectRatio='420/620';p.style.marginBottom='12px'});$('prev').hidden=$('next').hidden=true}
+const back=()=>{if(!pf)return;if(pf.getCurrentPageIndex()<=0)return;try{if(pf.getOrientation()==='portrait'){const r=pf.getRender().getRect();pf.flipController.flip({x:r.left+10,y:1})}else pf.flipPrev()}catch(e){pf.turnToPage(pf.getCurrentPageIndex()-1);sync(pf.getCurrentPageIndex())}};
+$('prev').addEventListener('click',back);
+$('next').addEventListener('click',()=>pf&&pf.flipNext());
+$('toc').addEventListener('change',()=>{const i=+$('toc').value;if(pf){pf.turnToPage(i);sync(i)}else pages[i].scrollIntoView()});
+document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.key==='ArrowRight'&&pf)pf.flipNext();if(e.key==='ArrowLeft')back()});
+const W0=window.innerWidth;let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(window.innerWidth-W0)>60)location.reload()},500)});
+}
+</script>
+</body>
+</html>

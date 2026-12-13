@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipbook Pertemuan 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 15–16-year-old SMK murid: calm, adult, clear
+   IDEA a printed field booklet about Batam's coast, bound like a real book with turning pages
+   PICTURE the open book itself; inside, flat line-and-fill diagrams (rings, coast section, table), no cartoons
+   COLOUR paper #FBF8F2, mangrove green #1E4D3A, mud brown #7A5233, one mango accent #C8862A
+   TYPE Plus Jakarta Sans 800 for titles, 400/500 for text
+   LAYOUT slim toolbar on top, book centred and as large as the screen allows, page controls under it; single page on phones */
+:root{color-scheme:light dark;--bg:light-dark(#E9E4DA,#151B17);--bar:light-dark(#ffffff,#1D2621);--ink:light-dark(#1B241F,#E6ECE7);--soft:light-dark(#5A645E,#A9B5AD);--g:#1E4D3A;--b:#7A5233;--m:#C8862A;--paper:#FBF8F2;--pink:#1B241F;--line:#E2DACB}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body.pf{height:100dvh;overflow:hidden;overscroll-behavior:none}
+body.pf #book{touch-action:pan-y}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:var(--bar);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar b{font-weight:800;color:light-dark(var(--g),#8FC6A8)}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t span{color:var(--soft);font-size:14px}
+.bar select{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bar);color:var(--ink);max-width:46vw}
+.stage{flex:1;display:grid;place-items:center;padding:14px 10px 6px;min-height:0;overflow:hidden}
+#book{margin:0 auto}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 14px 14px}
+.ctrl button{min-width:48px;min-height:44px;border-radius:999px;border:0;background:var(--g);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl button:focus-visible,.bar select:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.ctrl .n{font-weight:600;color:var(--soft);min-width:9ch;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar .t span{display:none}}
+.ctrl button{white-space:nowrap}
+@media(max-width:430px){.ctrl{gap:8px;padding:8px 10px 12px}.ctrl button{padding:0 14px;font-size:15px}.ctrl .n{min-width:6ch}}
+</style>
+<header class="bar">
+<div class="t"><b>IPAS · Pertemuan 2</b> <span>Keanekaragaman Hayati Indonesia</span></div>
+<label for="toc" style="position:absolute;left:-9999px">Pilih halaman</label>
+<select id="toc" aria-label="Daftar isi"></select>
+</header>
+<div class="stage"><div id="book">
+
+<style>
+.page{background:var(--paper);color:var(--pink);overflow:hidden;container-type:size}
+.pc{height:100%;display:flex;flex-direction:column;padding:6.5cqw 7cqw 5cqw;font-size:3.45cqw;line-height:1.5;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+.hd{display:flex;justify-content:space-between;font-size:2.7cqw;color:#7C857F;border-bottom:1px solid var(--line);padding-bottom:1.6cqw;margin-bottom:4cqw;font-weight:500}
+.ft{margin-top:auto;padding-top:2cqw;font-size:2.7cqw;color:#7C857F;text-align:right}
+.page h2{font-size:6.6cqw;line-height:1.12;margin:0 0 3cqw;color:var(--g);font-weight:800;letter-spacing:-.01em}
+.page h3{font-size:4cqw;margin:3cqw 0 1.5cqw;color:var(--b);font-weight:700}
+.page p{margin:0 0 2.6cqw}
+.page em{font-style:normal;font-weight:700;color:var(--g)}
+.warn{border-left:1.2cqw solid var(--m);background:#F6EBDA;padding:2.6cqw 3.4cqw;border-radius:0 2cqw 2cqw 0;margin:2.4cqw 0}
+.warn strong{display:block;color:var(--b);font-size:3.2cqw;margin-bottom:.6cqw}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:2cqw;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:2.4cqw;padding:2.6cqw 4.4cqw;font-size:3.4cqw;border:0;cursor:pointer;min-height:44px}
+.pg-btn.alt{background:#EFE7D9;color:var(--b)}
+.pg-btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.fig{margin:2cqw 0 3cqw}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:2.8cqw;color:#6C756F;margin-top:1.4cqw}
+.meta{display:flex;gap:3cqw;flex-wrap:wrap;font-size:3cqw;color:var(--b);font-weight:600;margin-bottom:3cqw}
+.meta span{background:#EFE7D9;border-radius:99px;padding:1cqw 3cqw}
+</style>
+
+<style>
+.ck{display:grid;gap:2.4cqw;margin:2cqw 0}
+.ck .it{background:#F1EADF;border-radius:2.4cqw;padding:2.6cqw 3cqw}
+.ck .q{font-weight:600;margin-bottom:1.6cqw}
+.ck .op{display:flex;gap:1.6cqw;flex-wrap:wrap}
+.ck button{border:1.5px solid #CDBFA8;background:#fff;color:#3A443E;border-radius:99px;padding:1.4cqw 3.4cqw;font-size:3.1cqw;font-weight:600;cursor:pointer;min-height:36px}
+.ck button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ck .fb{font-size:3cqw;margin-top:1.4cqw;font-weight:600;display:none}
+.ck .it.ok .fb{display:block;color:#2F6B4F}
+.ck .it.no .fb{display:block;color:#9A4E1C}
+.key{background:#EAF1EC;border-radius:2.4cqw;padding:2.8cqw 3.4cqw;margin-bottom:3cqw}
+.key b{color:var(--g)}
+</style>
+<!-- 1 Sampul -->
+<section class="page" data-density="hard" data-title="Sampul">
+<div class="pc" style="padding:0;background:var(--g);color:#fff">
+<div style="padding:7cqw 6cqw 0"><svg viewBox="0 0 600 260" role="img" aria-label="Peta skematis kepulauan Indonesia"><rect width="600" height="260" fill="#E7F0F2"/><polygon points="4,6 46,31 117,107 143,182 117,177 65,107 13,46" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><polygon points="137,184 170,187 209,191 254,210 253,224 195,216 143,205" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="265" cy="220" rx="5" ry="4" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><polygon points="183,61 209,69 261,23 287,8 313,77 274,145 248,145 196,138 183,107" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><polygon points="320,176 313,138 326,84 339,77 391,69 385,84 352,87 359,107 378,107 359,130 365,161 339,153 332,177" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="279" cy="224" rx="7" ry="5" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="301" cy="222" rx="17" ry="6" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="342" cy="225" rx="30" ry="5" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="322" cy="245" rx="14" ry="5" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="382" cy="241" rx="24" ry="6" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="432" cy="85" rx="9" ry="22" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="452" cy="141" rx="22" ry="6" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="411" cy="144" rx="9" ry="6" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><polygon points="469,107 489,99 522,138 561,116 600,131 600,229 574,214 554,168 509,153 489,138 482,127" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="517" cy="184" rx="6" ry="10" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><circle cx="117" cy="75" r="5" fill="#C8862A" stroke="#fff" stroke-width="2"/><text x="125" y="72" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="#1B241F" paint-order="stroke" stroke="#E7F0F2" stroke-width="4">Batam</text></svg></div>
+<div style="padding:6cqw 8cqw;display:flex;flex-direction:column;flex:1">
+<div style="font-size:3.2cqw;letter-spacing:.02em;color:#BFDCCB;font-weight:600">IPAS · Makhluk Hidup dan Lingkungannya</div>
+<h1 style="font-size:10cqw;line-height:1.04;margin:2.5cqw 0 3cqw;font-weight:800;letter-spacing:-.02em">Garis Tak Terlihat di Peta Indonesia</h1>
+<div style="font-size:4cqw;color:#E9DCC6;font-weight:600">Pertemuan 2 · Keanekaragaman Hayati Indonesia</div>
+<div style="margin-top:auto;font-size:3cqw;color:#BFDCCB">Kelas X SMK · SMK Negeri 8 Batam</div>
+</div>
+</div>
+</section>
+
+<!-- 2 Tujuan -->
+<section class="page" data-title="Tujuan dan peta konsep"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Tujuan</span></div>
+<h2>Tujuan dan peta konsep</h2>
+<div class="meta"><span>Waktu baca ±25 menit</span><span>14 halaman</span></div>
+<p>Setelah membaca flipbook ini, kamu dapat:</p>
+<ol style="margin:0 0 3cqw;padding-left:5cqw">
+<li>menjelaskan <em>persebaran fauna dan flora</em> Indonesia,</li>
+<li>menyebutkan <em>ancaman</em> terhadap keanekaragaman hayati, dan</li>
+<li>membedakan pelestarian <em>in situ</em> dan <em>ex situ</em>.</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 360 200" role="img" aria-label="Peta konsep keanekaragaman hayati Indonesia: persebaran, ancaman, pelestarian">
+<g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+<rect x="70" y="4" width="220" height="40" rx="10" fill="#1E4D3A"/><text x="180" y="29" fill="#fff" font-size="13.5" font-weight="700">Keanekaragaman hayati Indonesia</text>
+<path d="M180 44 V64 M60 64 H300 M60 64 V82 M180 64 V82 M300 64 V82" stroke="#7A5233" stroke-width="2" fill="none"/>
+<rect x="8" y="82" width="104" height="36" rx="9" fill="#EFE7D9"/><text x="60" y="105" font-size="13" font-weight="700" fill="#7A5233">Persebaran</text>
+<rect x="128" y="82" width="104" height="36" rx="9" fill="#EFE7D9"/><text x="180" y="105" font-size="13" font-weight="700" fill="#7A5233">Ancaman</text>
+<rect x="248" y="82" width="104" height="36" rx="9" fill="#EFE7D9"/><text x="300" y="105" font-size="13" font-weight="700" fill="#7A5233">Pelestarian</text>
+<g font-size="11" fill="#3A443E">
+<text x="60" y="138">fauna Asiatis,</text><text x="60" y="153">peralihan, Australis;</text><text x="60" y="168">flora Malesiana</text>
+<text x="180" y="138">alih fungsi lahan,</text><text x="180" y="153">perburuan, pencemaran,</text><text x="180" y="168">invasif, iklim</text>
+<text x="300" y="138">in situ</text><text x="300" y="153">(di habitat asli)</text><text x="300" y="173">ex situ</text><text x="300" y="188">(di luar habitat asli)</text>
+</g></g>
+</svg>
+</figure>
+<div class="ft">2</div>
+</div></section>
+
+<!-- 3 Pemantik -->
+<section class="page" data-title="Pertanyaan pemantik"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Pemantik</span></div>
+<h2>Coba pikirkan dulu</h2>
+<figure class="fig"><svg viewBox="0 0 600 260" role="img" aria-label="Peta skematis kepulauan Indonesia"><rect width="600" height="260" fill="#E7F0F2"/><polygon points="4,6 46,31 117,107 143,182 117,177 65,107 13,46" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><polygon points="137,184 170,187 209,191 254,210 253,224 195,216 143,205" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="265" cy="220" rx="5" ry="4" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><polygon points="183,61 209,69 261,23 287,8 313,77 274,145 248,145 196,138 183,107" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><polygon points="320,176 313,138 326,84 339,77 391,69 385,84 352,87 359,107 378,107 359,130 365,161 339,153 332,177" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="279" cy="224" rx="7" ry="5" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="301" cy="222" rx="17" ry="6" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="342" cy="225" rx="30" ry="5" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="322" cy="245" rx="14" ry="5" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="382" cy="241" rx="24" ry="6" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="432" cy="85" rx="9" ry="22" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="452" cy="141" rx="22" ry="6" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><ellipse cx="411" cy="144" rx="9" ry="6" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><polygon points="469,107 489,99 522,138 561,116 600,131 600,229 574,214 554,168 509,153 489,138 482,127" fill="#B9B2A4" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="517" cy="184" rx="6" ry="10" fill="#B9B2A4" stroke="#ffffff" stroke-width="1"/><circle cx="117" cy="75" r="5" fill="#C8862A" stroke="#fff" stroke-width="2"/><text x="125" y="72" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="#1B241F" paint-order="stroke" stroke="#E7F0F2" stroke-width="4">Batam</text></svg><figcaption>Harimau hidup di barat, kanguru pohon di timur.</figcaption></figure>
+<p>Harimau hidup di Sumatra, tetapi tidak pernah ditemukan hidup liar di Papua. Sebaliknya, kanguru pohon hidup di Papua, tetapi tidak ada di Sumatra.</p>
+<p><em>Mengapa hewan-hewan itu tidak tersebar merata di seluruh Indonesia?</em></p>
+<p style="font-size:3.1cqw;color:#5A645E">Jawab dengan jujur sesuai pemahamanmu sekarang. Jawabanmu tidak dinilai benar atau salah.</p>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Kirim jawaban di Google Classroom</a></div>
+<div class="ft">3</div>
+</div></section>
+
+<!-- 4 Tiga wilayah fauna -->
+<section class="page" data-title="Tiga wilayah fauna Indonesia"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Persebaran fauna</span></div>
+<h2>Tiga wilayah fauna Indonesia</h2>
+<figure class="fig"><svg viewBox="0 0 600 260" role="img" aria-label="Peta skematis Indonesia dengan tiga wilayah fauna: Asiatis di barat, peralihan di tengah, Australis di timur, dipisahkan Garis Wallace dan Garis Weber; Batam ditandai"><rect width="600" height="260" fill="#E7F0F2"/><polygon points="4,6 46,31 117,107 143,182 117,177 65,107 13,46" fill="#5E8F6E" stroke="#ffffff" stroke-width="1.5"/><polygon points="137,184 170,187 209,191 254,210 253,224 195,216 143,205" fill="#5E8F6E" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="265" cy="220" rx="5" ry="4" fill="#5E8F6E" stroke="#ffffff" stroke-width="1"/><polygon points="183,61 209,69 261,23 287,8 313,77 274,145 248,145 196,138 183,107" fill="#5E8F6E" stroke="#ffffff" stroke-width="1.5"/><polygon points="320,176 313,138 326,84 339,77 391,69 385,84 352,87 359,107 378,107 359,130 365,161 339,153 332,177" fill="#C49A5A" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="279" cy="224" rx="7" ry="5" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="301" cy="222" rx="17" ry="6" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="342" cy="225" rx="30" ry="5" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="322" cy="245" rx="14" ry="5" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="382" cy="241" rx="24" ry="6" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="432" cy="85" rx="9" ry="22" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="452" cy="141" rx="22" ry="6" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="411" cy="144" rx="9" ry="6" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><polygon points="469,107 489,99 522,138 561,116 600,131 600,229 574,214 554,168 509,153 489,138 482,127" fill="#4F8E9B" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="517" cy="184" rx="6" ry="10" fill="#4F8E9B" stroke="#ffffff" stroke-width="1"/><polyline points="319,4 303,77 287,153 274,214 271,256" fill="none" stroke="#7A2E1A" stroke-width="2.5" stroke-dasharray="7 5"/><polyline points="443,30 437,107 456,168 430,214 417,256" fill="none" stroke="#1E3A4D" stroke-width="2.5" stroke-dasharray="7 5"/><g font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" paint-order="stroke" stroke="#E7F0F2" stroke-width="4"><text x="252" y="14" fill="#7A2E1A">Garis Wallace</text><text x="448" y="40" fill="#1E3A4D">Garis Weber</text></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="800" text-anchor="middle" paint-order="stroke" stroke="#E7F0F2" stroke-width="4"><text x="150" y="250" fill="#2F5C40">Asiatis</text><text x="370" y="205" fill="#7A5233">Peralihan</text><text x="545" y="250" fill="#245F6B">Australis</text></g><circle cx="117" cy="75" r="5" fill="#C8862A" stroke="#fff" stroke-width="2"/><text x="125" y="72" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="#1B241F" paint-order="stroke" stroke="#E7F0F2" stroke-width="4">Batam</text></svg></figure>
+<style>.zl{display:grid;gap:1.6cqw;font-size:3.2cqw}.zl div{padding-left:3cqw;border-left:1.2cqw solid}</style>
+<div class="zl">
+<div style="border-color:#5E8F6E"><b>Asiatis</b> (Sumatra, Jawa, Kalimantan, Bali): harimau, gajah, badak, orang utan.</div>
+<div style="border-color:#C49A5A"><b>Peralihan</b> (Sulawesi, Nusa Tenggara, Maluku): anoa, babirusa, komodo.</div>
+<div style="border-color:#4F8E9B"><b>Australis</b> (Papua, Kepulauan Aru): kanguru pohon, kasuari, cendrawasih.</div>
+</div>
+<p style="margin-top:2.6cqw">Batam dan Kepulauan Riau termasuk wilayah fauna <em>tipe Asiatis</em>.</p>
+<div class="ft">4</div>
+</div></section>
+
+<!-- 5 Mengapa berbeda -->
+<section class="page" data-title="Mengapa berbeda?"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Persebaran fauna</span></div>
+<h2>Mengapa berbeda?</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 120" role="img" aria-label="Pada zaman es, Indonesia barat menyatu dengan Asia lewat Paparan Sunda dan Indonesia timur menyatu dengan Australia lewat Paparan Sahul; di tengah ada laut dalam">
+<rect width="360" height="120" rx="12" fill="#E7F0F2"/>
+<rect x="10" y="30" width="130" height="62" rx="10" fill="#5E8F6E"/>
+<rect x="220" y="30" width="130" height="62" rx="10" fill="#4F8E9B"/>
+<ellipse cx="180" cy="61" rx="22" ry="16" fill="#C49A5A"/>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle"><text x="75" y="58">Paparan Sunda</text><text x="75" y="76" font-size="10.5" font-weight="500">menyatu dengan Asia</text><text x="285" y="58">Paparan Sahul</text><text x="285" y="76" font-size="10.5" font-weight="500">menyatu dengan Australia</text></g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" fill="#1B241F" text-anchor="middle"><text x="180" y="20">laut dalam</text><text x="180" y="108">wilayah tengah tidak pernah menyatu</text></g>
+</svg>
+</figure>
+<p>Pada <em>zaman es</em>, permukaan laut jauh lebih rendah. Indonesia barat menyatu dengan daratan Asia (Paparan Sunda), sedangkan Indonesia timur menyatu dengan Australia (Paparan Sahul). Hewan menyebar melalui daratan itu.</p>
+<p>Ketika es mencair dan laut naik, pulau-pulau terpisah. Hewan tidak bisa menyeberangi laut dalam di antara kedua paparan. Wilayah tengah tidak pernah menyatu dengan keduanya, sehingga hewannya khas.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Garis Wallace bukan pagar atau batas buatan manusia. Garis ini batas imajiner yang ditarik ilmuwan berdasarkan perbedaan jenis hewan yang ditemukan.</div>
+<div class="ft">5</div>
+</div></section>
+
+<!-- 6 Flora + Cek Diri 1 -->
+<section class="page" data-title="Flora Indonesia dan Cek Diri 1"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Flora dan Cek Diri 1</span></div>
+<h2>Flora Indonesia</h2>
+<p>Flora Indonesia termasuk kawasan <em>Malesiana</em> yang kaya hutan hujan tropis. Contoh flora khas: <i>Rafflesia arnoldii</i> di Sumatra, anggrek hitam di Kalimantan, dan matoa di Papua. Hutan mangrove tersebar di pesisir hampir seluruh pulau, termasuk Batam.</p>
+<h3>Cek Diri 1</h3>
+<p style="margin-bottom:1.6cqw">Termasuk tipe fauna apakah hewan berikut?</p>
+<div class="ck" id="ck1"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ckgo" type="button">Periksa</button><button class="pg-btn alt" id="ckre" type="button">Ulangi</button></div>
+<p id="cksc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">6</div>
+</div></section>
+
+<!-- 7 Kunci + ancaman -->
+<section class="page" data-title="Ancaman keanekaragaman hayati"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Ancaman</span></div>
+<div class="key"><b>Pembahasan Cek Diri 1.</b> (a) Komodo: peralihan (Nusa Tenggara). (b) Orang utan: Asiatis (Sumatra dan Kalimantan). (c) Burung cendrawasih: Australis (Papua).</div>
+<h2>Ancaman keanekaragaman hayati</h2>
+<style>.th{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2cqw;font-size:3.1cqw}.th div{background:#F1EADF;border-radius:2cqw;padding:2.2cqw 2.6cqw}.th b{display:block;color:var(--b)}</style>
+<div class="th">
+<div><b>Alih fungsi lahan</b>Hutan dibuka untuk permukiman, industri, atau tambak.</div>
+<div><b>Perburuan</b>Penangkapan dan perdagangan satwa liar.</div>
+<div><b>Pencemaran</b>Limbah dan sampah merusak habitat.</div>
+<div><b>Spesies invasif</b>Jenis pendatang mendesak jenis asli.</div>
+<div style="grid-column:1/-1"><b>Perubahan iklim</b>Suhu dan muka laut berubah lebih cepat daripada kemampuan makhluk hidup beradaptasi.</div>
+</div>
+<div class="ft">7</div>
+</div></section>
+
+<!-- 8 Mangrove Batam -->
+<section class="page" data-title="Mangrove Batam yang terancam"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Contoh Batam</span></div>
+<h2>Mangrove Batam yang terancam</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 110" role="img" aria-label="Hutan mangrove di sisi kiri, lahan timbunan dengan bangunan di sisi kanan">
+<rect width="360" height="110" rx="12" fill="#EAF2EF"/>
+<rect y="78" width="360" height="32" fill="#7DB3B0"/>
+<g fill="#2F6B4F"><ellipse cx="40" cy="52" rx="26" ry="14"/><ellipse cx="88" cy="48" rx="28" ry="15"/><ellipse cx="136" cy="54" rx="24" ry="13"/></g>
+<g stroke="#5B3A22" stroke-width="3" fill="none"><path d="M40 64 V80 M40 70 L30 84 M40 70 L50 84 M88 62 V80 M88 68 L76 84 M88 68 L100 84 M136 66 V80 M136 72 L126 84 M136 72 L146 84"/></g>
+<path d="M190 80 L190 60 L360 60 L360 80 Z" fill="#B89A78"/>
+<g fill="#9AA3A0"><rect x="220" y="30" width="34" height="30"/><rect x="262" y="20" width="26" height="40"/><rect x="296" y="36" width="44" height="24"/></g>
+<path d="M175 20 V96" stroke="#7A5233" stroke-width="2" stroke-dasharray="4 4"/>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#1B241F"><text x="60" y="18">mangrove</text><text x="232" y="14">lahan timbunan</text></g>
+</svg>
+</figure>
+<p>Hutan mangrove di pesisir Batam <em>menahan abrasi</em>, menjadi <em>tempat pemijahan</em> ikan dan udang, dan <em>menyimpan karbon</em>. Pembangunan kawasan industri, permukiman, dan penimbunan pantai mengurangi luas mangrove.</p>
+<p>Ketika mangrove hilang, bukan hanya pohon bakau yang lenyap, tetapi juga kepiting, ikan, dan burung yang bergantung padanya.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Hewan yang kehilangan tempat hidup tidak selalu bisa pindah. Banyak jenis hanya dapat hidup di ekosistem tertentu, sehingga hilangnya habitat dapat berujung pada kepunahan.</div>
+<div class="ft">8</div>
+</div></section>
+
+<!-- 9 In situ ex situ -->
+<section class="page" data-title="Pelestarian in situ dan ex situ"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Pelestarian</span></div>
+<h2>Pelestarian in situ dan ex situ</h2>
+<style>.ix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4cqw;margin-bottom:3cqw;font-size:3.1cqw}.ix div{border-radius:2.4cqw;padding:2.6cqw 3cqw}.ix b{display:block;font-size:3.6cqw;margin-bottom:1cqw}.ix ul{margin:0;padding-left:4cqw}</style>
+<div class="ix">
+<div style="background:#DCE8E0"><b style="color:#1E4D3A">In situ</b>di habitat asli<ul><li>taman nasional</li><li>cagar alam</li><li>suaka margasatwa</li><li>hutan lindung mangrove</li></ul></div>
+<div style="background:#F1EADF"><b style="color:#7A5233">Ex situ</b>di luar habitat asli<ul><li>kebun raya</li><li>kebun binatang</li><li>penangkaran</li><li>bank biji</li></ul></div>
+</div>
+<p>Contoh in situ: Taman Nasional Ujung Kulon untuk badak jawa dan kawasan hutan lindung mangrove. Contoh ex situ: Kebun Raya Bogor dan penangkaran penyu.</p>
+<div class="warn"><strong>Hati-hati, sering keliru!</strong>Ex situ bukan pengganti in situ. Ex situ membantu jenis yang sangat terancam, tetapi tujuan akhirnya tetap mengembalikannya ke habitat asli.</div>
+<div class="ft">9</div>
+</div></section>
+
+<!-- 10 Cek Diri 2 -->
+<section class="page" data-title="Cek Diri 2"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Cek Diri 2</span></div>
+<h2>Cek Diri 2</h2>
+<p>Tentukan <em>in situ</em> atau <em>ex situ</em>, lalu tekan Periksa.</p>
+<div class="ck" id="ck2"></div>
+<div style="display:flex;gap:2cqw;flex-wrap:wrap"><button class="pg-btn" id="ck2go" type="button">Periksa</button><button class="pg-btn alt" id="ck2re" type="button">Ulangi</button></div>
+<p id="ck2sc" style="margin-top:2cqw;font-weight:700;color:var(--g)" aria-live="polite"></p>
+<div class="ft">10</div>
+</div></section>
+
+<!-- 11 Video -->
+<section class="page" data-title="Video"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Video</span></div>
+<h2>Tonton videonya</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 170" role="img" aria-label="Bingkai pemutar video">
+<rect width="360" height="170" rx="14" fill="#1E4D3A"/>
+<circle cx="180" cy="80" r="30" fill="#FBF8F2"/><path d="M171 64 L198 80 L171 96Z" fill="#1E4D3A"/>
+<rect x="24" y="142" width="312" height="5" rx="3" fill="#2F6B4F"/><rect x="24" y="142" width="96" height="5" rx="3" fill="#C8862A"/>
+</svg>
+</figure>
+<p>Video ±7 menit tentang Garis Wallace, Garis Weber, dan persebaran flora serta fauna Indonesia.</p>
+<p><em>Saat menonton, catat satu hewan dari setiap tipe fauna:</em> Asiatis, peralihan, dan Australis.</p>
+<div id="vid"></div>
+<div class="ft">11</div>
+</div></section>
+
+<!-- 12 Rangkuman -->
+<section class="page" data-title="Rangkuman"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Rangkuman</span></div>
+<h2>Rangkuman</h2>
+<figure class="fig" style="margin-bottom:2cqw"><svg viewBox="0 0 600 260" role="img" aria-label="Peta skematis Indonesia dengan tiga wilayah fauna: Asiatis di barat, peralihan di tengah, Australis di timur, dipisahkan Garis Wallace dan Garis Weber; Batam ditandai"><rect width="600" height="260" fill="#E7F0F2"/><polygon points="4,6 46,31 117,107 143,182 117,177 65,107 13,46" fill="#5E8F6E" stroke="#ffffff" stroke-width="1.5"/><polygon points="137,184 170,187 209,191 254,210 253,224 195,216 143,205" fill="#5E8F6E" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="265" cy="220" rx="5" ry="4" fill="#5E8F6E" stroke="#ffffff" stroke-width="1"/><polygon points="183,61 209,69 261,23 287,8 313,77 274,145 248,145 196,138 183,107" fill="#5E8F6E" stroke="#ffffff" stroke-width="1.5"/><polygon points="320,176 313,138 326,84 339,77 391,69 385,84 352,87 359,107 378,107 359,130 365,161 339,153 332,177" fill="#C49A5A" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="279" cy="224" rx="7" ry="5" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="301" cy="222" rx="17" ry="6" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="342" cy="225" rx="30" ry="5" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="322" cy="245" rx="14" ry="5" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="382" cy="241" rx="24" ry="6" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="432" cy="85" rx="9" ry="22" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="452" cy="141" rx="22" ry="6" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><ellipse cx="411" cy="144" rx="9" ry="6" fill="#C49A5A" stroke="#ffffff" stroke-width="1"/><polygon points="469,107 489,99 522,138 561,116 600,131 600,229 574,214 554,168 509,153 489,138 482,127" fill="#4F8E9B" stroke="#ffffff" stroke-width="1.5"/><ellipse cx="517" cy="184" rx="6" ry="10" fill="#4F8E9B" stroke="#ffffff" stroke-width="1"/><polyline points="319,4 303,77 287,153 274,214 271,256" fill="none" stroke="#7A2E1A" stroke-width="2.5" stroke-dasharray="7 5"/><polyline points="443,30 437,107 456,168 430,214 417,256" fill="none" stroke="#1E3A4D" stroke-width="2.5" stroke-dasharray="7 5"/><g font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" paint-order="stroke" stroke="#E7F0F2" stroke-width="4"><text x="252" y="14" fill="#7A2E1A">Garis Wallace</text><text x="448" y="40" fill="#1E3A4D">Garis Weber</text></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="800" text-anchor="middle" paint-order="stroke" stroke="#E7F0F2" stroke-width="4"><text x="150" y="250" fill="#2F5C40">Asiatis</text><text x="370" y="205" fill="#7A5233">Peralihan</text><text x="545" y="250" fill="#245F6B">Australis</text></g><circle cx="117" cy="75" r="5" fill="#C8862A" stroke="#fff" stroke-width="2"/><text x="125" y="72" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="#1B241F" paint-order="stroke" stroke="#E7F0F2" stroke-width="4">Batam</text></svg></figure>
+<style>.rs{display:grid;gap:1.8cqw;font-size:3.1cqw}.rs div{background:#F1EADF;border-radius:2cqw;padding:2cqw 2.6cqw}.rs b{color:var(--b)}</style>
+<div class="rs">
+<div><b>Persebaran.</b> Asiatis (barat), peralihan (tengah), Australis (timur), dipisahkan Garis Wallace dan Garis Weber.</div>
+<div><b>Ancaman.</b> Alih fungsi lahan, perburuan, pencemaran, spesies invasif, perubahan iklim.</div>
+<div><b>Pelestarian.</b> In situ di habitat asli; ex situ di luar habitat asli.</div>
+</div>
+<div class="ft">12</div>
+</div></section>
+
+<!-- 13 Glosarium -->
+<section class="page" data-title="Glosarium"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Glosarium</span></div>
+<h2>Glosarium</h2>
+<style>.gl{margin:0}.gl dt{font-weight:800;color:var(--g);margin-top:2.2cqw}.gl dd{margin:.4cqw 0 0}</style>
+<dl class="gl">
+<dt>Endemik</dt><dd>Hanya ditemukan secara alami di satu wilayah tertentu.</dd>
+<dt>Ex situ</dt><dd>Pelestarian di luar habitat asli.</dd>
+<dt>Habitat</dt><dd>Tempat hidup suatu makhluk hidup.</dd>
+<dt>In situ</dt><dd>Pelestarian di habitat asli.</dd>
+<dt>Paparan Sunda / Sahul</dt><dd>Dangkalan benua yang dahulu menyatukan Indonesia barat dengan Asia / Indonesia timur dengan Australia.</dd>
+<dt>Spesies invasif</dt><dd>Jenis pendatang yang berkembang pesat dan mengganggu jenis asli.</dd>
+</dl>
+<div class="ft">13</div>
+</div></section>
+
+<!-- 14 Refleksi -->
+<section class="page" data-density="hard" data-title="Refleksi Diri"><div class="pc">
+<div class="hd"><span>Pertemuan 2</span><span>Refleksi Diri</span></div>
+<h2>Refleksi Diri</h2>
+<p style="font-size:3.2cqw">Jawab di fitur Pertanyaan Google Classroom paling lambat <b>pukul 23.59</b> hari ini.</p>
+<ol style="padding-left:5cqw;margin:0 0 3cqw;font-size:3.2cqw">
+<li>Seberapa yakin kamu memahami tujuan pembelajaran hari ini (1–4)? Apa buktinya?</li>
+<li>Bagian atau konsep mana yang masih membingungkanmu? Tuliskan secara spesifik.</li>
+<li>Bandingkan jawabanmu tentang harimau dan kanguru pohon sebelum kelas dengan pemahamanmu sekarang. Apa yang berubah atau ternyata keliru?</li>
+<li>Cara belajar mana yang paling membantumu hari ini (flipbook, video, aktivitas, atau diskusi)? Mengapa?</li>
+<li>Apa yang akan kamu lakukan sebelum pertemuan berikutnya untuk memperbaiki bagian yang belum kamu pahami?</li>
+</ol>
+<div><a class="pg-btn" href="https://classroom.google.com" target="_blank" rel="noopener">Buka Google Classroom</a></div>
+<div class="ft">14</div>
+</div></section>
+
+</div></div>
+<nav class="ctrl" aria-label="Navigasi halaman">
+<button id="prev" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+<span class="n" id="num" aria-live="polite">1 / 14</span>
+<button id="next" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+/* Tautan video dari guru. Kosongkan bila video dilampirkan langsung di Materi Classroom. */
+const VIDEO_URL='https://www.youtube.com/watch?v=v9XqIMJLxV8';
+const KEY='flip-p2-page';
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.page')];
+const N=pages.length;
+
+/* Cek Diri */
+const mk=(box,go,re,sc,CK,L,hint)=>{const pick={};
+$(box).innerHTML=CK.map((c,i)=>`<div class="it" id="${box}i${i}"><div class="q">${c.q}</div><div class="op" role="group" aria-label="${c.q}">${L.map(l=>`<button type="button" data-i="${i}" data-l="${l}" aria-pressed="false">${l}</button>`).join('')}</div><div class="fb" id="${box}f${i}"></div></div>`).join('');
+$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.i]=b.dataset.l;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$(box+'i'+b.dataset.i).className='it'});
+$(go).addEventListener('click',()=>{let ok=0;CK.forEach((c,i)=>{const p=pick[i];const r=p===c.a;ok+=r;$(box+'i'+i).className='it '+(r?'ok':'no');$(box+'f'+i).textContent=!p?'Belum dipilih.':r?'Tepat. '+c.w:'Belum tepat. '+hint});$(sc).textContent=ok+' dari '+CK.length+' tepat'});
+$(re).addEventListener('click',()=>{for(const k in pick)delete pick[k];CK.forEach((c,i)=>{$(box+'i'+i).className='it'});$(box).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));$(sc).textContent=''})};
+mk('ck1','ckgo','ckre','cksc',[{q:'(a) Komodo',a:'Peralihan',w:'Komodo hidup di Nusa Tenggara (Pulau Komodo dan Flores).'},{q:'(b) Orang utan',a:'Asiatis',w:'Orang utan hidup di Sumatra dan Kalimantan.'},{q:'(c) Burung cendrawasih',a:'Australis',w:'Cendrawasih hidup di Papua dan Kepulauan Aru.'}],['Asiatis','Peralihan','Australis'],'Lihat letak pulau asalnya di peta halaman 4.');
+mk('ck2','ck2go','ck2re','ck2sc',[{q:'(a) Menanam bibit bakau kembali di pesisir Batam',a:'In situ',w:'Dilakukan di habitat asli mangrove.'},{q:'(b) Memelihara rusa di penangkaran',a:'Ex situ',w:'Rusa dipelihara di luar habitat aslinya.'},{q:'(c) Menyimpan biji padi lokal di bank biji',a:'Ex situ',w:'Biji disimpan di luar habitat aslinya.'}],['In situ','Ex situ'],'Apakah makhluk hidup itu tetap di habitat aslinya?');
+/* Video */
+$('vid').innerHTML=VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)?`<a class="pg-btn" href="${VIDEO_URL.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">Putar video di YouTube</a>`:'<p style="font-size:3.1cqw;color:#5A645E">Video dilampirkan guru di Materi Pertemuan 2 pada Google Classroom.</p>';
+{const fg=document.querySelector('svg[aria-label="Bingkai pemutar video"]');if(fg&&VIDEO_URL&&/^https:\/\//.test(VIDEO_URL)){const a=document.createElement('a');a.href=VIDEO_URL;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Putar video di YouTube');a.style.display='block';fg.parentNode.insertBefore(a,fg);a.appendChild(fg)}}
+
+/* Daftar isi */
+$('toc').innerHTML=pages.map((p,i)=>`<option value="${i}">${i+1}. ${p.dataset.title}</option>`).join('');
+
+/* Buku */
+let start=0;try{start=Math.min(N-1,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){}
+const book=$('book');const stage=document.querySelector('.stage');
+const dims=()=>{const W=stage.clientWidth-20,H=window.innerHeight-document.querySelector('.bar').offsetHeight-document.querySelector('.ctrl').offsetHeight-34;const single=W<760;let w=Math.min(single?W:W/2,H*420/620,560);w=Math.max(240,Math.floor(w));return{w,h:Math.floor(w*620/420),single}};
+const D=dims();book.style.width=(D.single?D.w:D.w*2)+'px';book.style.height=D.h+'px';
+let pf=null;
+const sync=i=>{$('num').textContent=(i+1)+' / '+N;$('toc').value=String(i);$('prev').disabled=i<=0;$('next').disabled=i>=N-1;try{localStorage.setItem(KEY,String(i))}catch(e){}};
+if(window.St&&St.PageFlip){
+const touch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+document.body.classList.add('pf');
+pf=new St.PageFlip(book,{width:D.w,height:D.h,size:'fixed',showCover:true,usePortrait:true,autoSize:false,maxShadowOpacity:.35,mobileScrollSupport:false,disableFlipByClick:true,flippingTime:touch?550:700,startPage:start,useMouseEvents:!touch});
+if(touch){let sx=0,sy=0,on=false;
+book.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,select,input,textarea,a')){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?pf.flipNext():back()}},{passive:true});}
+pf.loadFromHTML(pages);pf.on('flip',e=>sync(e.data));sync(pf.getCurrentPageIndex());
+}else{book.style.width='min(560px,100%)';pages.forEach(p=>{p.style.aspectRatio='420/620';p.style.marginBottom='12px'});$('prev').hidden=$('next').hidden=true}
+const back=()=>{if(!pf)return;if(pf.getCurrentPageIndex()<=0)return;try{if(pf.getOrientation()==='portrait'){const r=pf.getRender().getRect();pf.flipController.flip({x:r.left+10,y:1})}else pf.flipPrev()}catch(e){pf.turnToPage(pf.getCurrentPageIndex()-1);sync(pf.getCurrentPageIndex())}};
+$('prev').addEventListener('click',back);
+$('next').addEventListener('click',()=>pf&&pf.flipNext());
+$('toc').addEventListener('change',()=>{const i=+$('toc').value;if(pf){pf.turnToPage(i);sync(i)}else pages[i].scrollIntoView()});
+document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.key==='ArrowRight'&&pf)pf.flipNext();if(e.key==='ArrowLeft')back()});
+const W0=window.innerWidth;let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(window.innerWidth-W0)>60)location.reload()},500)});
+}
+</script>
+</body>
+</html>
